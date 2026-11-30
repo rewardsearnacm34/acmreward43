@@ -310,7 +310,8 @@
             box-shadow: 0 10px 20px -8px rgba(79, 70, 229, 0.45);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .buy-plan-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 24px -8px rgba(79, 70, 229, 0.55); }
+        .buy-plan-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 24px -8px rgba(79, 70, 229, 0.55); }
+        .buy-plan-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
         .active-badge { position: absolute; top: 0; right: 0; background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%); color: white; padding: 4px 15px; font-size: 0.7rem; font-weight: 800; border-bottom-left-radius: 14px; }
 
         /* --- CHECKOUT GATEWAY --- */
@@ -342,6 +343,19 @@
         .acc-info-row span:first-child { color: #475569; font-weight: 700; }
         .acc-info-row span:last-child { color: #0f172a; font-weight: 800; }
         .close-modal-btn { background: #f1f5f9; color: #64748b; border: none; width: 100%; padding: 12px; border-radius: 14px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+
+        /* --- PENDING LOCK NOTICE --- */
+        .pending-lock-notice {
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            color: #92400e;
+            border-radius: 18px;
+            padding: 14px;
+            margin-bottom: 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: none;
+        }
 
         /* --- BATCH VIDEO TASKS, 24H COMPLETION & COLLECT/CLAIM BAR --- */
         .reward-collect-banner {
@@ -485,7 +499,8 @@
         .admin-action-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
         .admin-input-small { padding: 8px 12px; border-radius: 10px; border: 1px solid #cbd5e1; width: 60%; font-size: 0.85rem; }
         .admin-btn-action { background: #2563eb; color: white; border: none; padding: 9px 13px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: transform 0.15s ease; }
-        .admin-btn-action:hover { transform: translateY(-1px); }
+        .admin-btn-action:hover:not(:disabled) { transform: translateY(-1px); }
+        .admin-btn-action:disabled { opacity: 0.5; cursor: not-allowed; }
         .admin-btn-success { background: #10b981 !important; }
         .admin-btn-danger { background: #ef4444 !important; }
         .admin-btn-purple { background: #7c3aed !important; }
@@ -587,6 +602,13 @@
         .status-rejected { background: #fee2e2; color: #dc2626; }
 
         /* --- FORM CONTROLS --- */
+        .form-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+        }
         .input-group { margin-bottom: 16px; }
         .input-group label { display: block; font-size: 0.75rem; font-weight: 800; color: #475569; margin-bottom: 7px; letter-spacing: 0.3px; }
         select, input {
@@ -620,7 +642,8 @@
             box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.45);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 28px -8px rgba(79, 70, 229, 0.55); }
+        .submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 28px -8px rgba(79, 70, 229, 0.55); }
+        .submit-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
 
         /* --- BOTTOM NAVIGATION BAR --- */
         .bottom-nav-bar {
@@ -656,8 +679,8 @@
         <div id="registerView" class="app-view active">
             <div class="auth-container">
                 <div class="auth-logo"><h2>ACM <span>Global</span></h2><p style="font-size:0.8rem; color:#64748b; margin-top:4px;">Create Your Earning Account</p></div>
-                <div class="input-group"><label>MOBILE NUMBER / EMAIL</label><input type="text" id="reg-phone" placeholder="e.g. 03001234567 or Yes244412@gmail.com"></div>
-                <div class="input-group"><label>USER NAME</label><input type="text" id="reg-username" placeholder="Enter full name"></div>
+                <div class="input-group"><label>MOBILE NUMBER OR EMAIL</label><input type="text" id="reg-phone" placeholder="0300000000"></div>
+                <div class="input-group"><label>FULL NAME</label><input type="text" id="reg-username" placeholder="Enter your name"></div>
                 <div class="input-group"><label>PASSWORD</label><input type="password" id="reg-pass" placeholder="Enter password"></div>
                 <button class="submit-btn" onclick="handleRegister()">Register Account</button>
                 <div class="auth-toggle">Already have an account? <span onclick="switchAuth('loginView')">Login Now</span></div>
@@ -666,9 +689,9 @@
 
         <div id="loginView" class="app-view">
             <div class="auth-container">
-                <div class="auth-logo"><h2>Welcome <span>Back</span></h2><p style="font-size:0.8rem; color:#64748b; margin-top:4px;">Login to continue journey</p></div>
-                <div class="input-group"><label>MOBILE NUMBER / EMAIL</label><input type="text" id="login-phone" placeholder="e.g. 03001234567 or Yes244412@gmail.com"></div>
-                <div class="input-group"><label>PASSWORD</label><input type="password" id="login-pass" placeholder="Enter account password"></div>
+                <div class="auth-logo"><h2>Welcome <span>Back</span></h2><p style="font-size:0.8rem; color:#64748b; margin-top:4px;">Login to continue your journey</p></div>
+                <div class="input-group"><label>MOBILE NUMBER OR EMAIL</label><input type="text" id="login-phone" placeholder="0300000000"></div>
+                <div class="input-group"><label>PASSWORD</label><input type="password" id="login-pass" placeholder="Enter your password"></div>
                 <div class="forgot-link-row"><span onclick="switchAuth('forgotPasswordView')"><i class="fa-solid fa-key"></i> Forgot Password?</span></div>
                 <button class="submit-btn" onclick="handleLogin()">Login Account</button>
                 <div class="auth-toggle">Don't have an account? <span onclick="switchAuth('registerView')">Register Here</span></div>
@@ -677,12 +700,12 @@
 
         <div id="forgotPasswordView" class="app-view">
             <div class="auth-container">
-                <div class="auth-logo"><h2>Reset <span>Password</span></h2><p style="font-size:0.8rem; color:#64748b; margin-top:4px;">Enter registered account & new password</p></div>
-                <div class="input-group"><label>REGISTERED MOBILE NUMBER / EMAIL</label><input type="text" id="forgot-phone" placeholder="e.g. 03001234567"></div>
+                <div class="auth-logo"><h2>Reset <span>Password</span></h2><p style="font-size:0.8rem; color:#64748b; margin-top:4px;">Verify your account and set a new password</p></div>
+                <div class="input-group"><label>REGISTERED MOBILE NUMBER OR EMAIL</label><input type="text" id="forgot-phone" placeholder="0300000000"></div>
                 <div class="input-group"><label>NEW PASSWORD</label><input type="password" id="forgot-new-pass" placeholder="Enter new password"></div>
                 <div class="input-group"><label>CONFIRM NEW PASSWORD</label><input type="password" id="forgot-confirm-pass" placeholder="Re-enter new password"></div>
                 <button class="submit-btn" onclick="handleResetPassword()">Update Password & Login</button>
-                <div class="auth-toggle">Remembered password? <span onclick="switchAuth('loginView')">Back to Login</span></div>
+                <div class="auth-toggle">Remembered your password? <span onclick="switchAuth('loginView')">Back to Login</span></div>
             </div>
         </div>
 
@@ -700,11 +723,11 @@
             </div>
 
             <div class="error-lock-banner" id="dashboard-lock-banner" onclick="openLockFeeGateway()">
-                <h4><i class="fa-solid fa-triangle-exclamation"></i> Withdrawal Restricted!</h4>
-                <p id="lock-reason-text">Aapka pichla withdrawal admin ki taraf se reject ho chuka hai.</p>
+                <h4><i class="fa-solid fa-triangle-exclamation"></i> Withdrawal Restricted</h4>
+                <p id="lock-reason-text">Your previous withdrawal request was declined. Please resolve the issue to continue.</p>
                 <div class="fee-highlight" id="lock-fee-text">Required Activation Fee: Rs 0.00</div>
-                <p style="margin-top:6px; font-size:0.85rem; color:#7f1d1d; font-weight:700;">Jab tak aap yeh masla solve nahi karenge tab tak aap naya withdrawal nahi kar sakte.</p>
-                <div class="click-instruction"><i class="fa-solid fa-hand-pointer"></i> Abhi masla hal karne ke liye yahan click karein</div>
+                <p style="margin-top:6px; font-size:0.85rem; color:#7f1d1d; font-weight:700;">New withdrawal requests remain paused until this restriction is resolved.</p>
+                <div class="click-instruction"><i class="fa-solid fa-hand-pointer"></i> Click here to submit resolution verification</div>
             </div>
 
             <div class="main-balance-wrapper">
@@ -745,6 +768,10 @@
                 <h1 class="screen-title">Investment Plans</h1>
             </div>
 
+            <div class="pending-lock-notice" id="plans-pending-notice">
+                <i class="fa-solid fa-clock"></i> You already have a pending deposit or restriction request under review. Please wait until it is processed before submitting another request.
+            </div>
+
             <div id="plans-list-container"></div>
         </div>
 
@@ -758,15 +785,15 @@
                 <div class="wallet-selector-grid" id="checkout-wallet-selector"></div>
                 
                 <div class="account-details-box">
-                    <div class="acc-info-row"><span>Wallet / Bank:</span><span id="checkout-wallet-name">JazzCash</span></div>
-                    <div class="acc-info-row"><span>Account Title:</span><span id="checkout-account-title">Muhammad Israr khan</span></div>
-                    <div class="acc-info-row"><span>Account Number:</span><span id="checkout-account-number" style="color:#4f46e5; font-size:1.05rem;">03173944967</span></div>
+                    <div class="acc-info-row"><span>Wallet / Bank:</span><span id="checkout-wallet-name">Wallet</span></div>
+                    <div class="acc-info-row"><span>Account Title:</span><span id="checkout-account-title">Official Account</span></div>
+                    <div class="acc-info-row"><span>Account Number:</span><span id="checkout-account-number" style="color:#4f46e5; font-size:1.05rem;">0300000000</span></div>
                 </div>
 
                 <div class="input-group"><label id="payment-amount-label">SENT AMOUNT (PKR)</label><input type="number" id="pay-amount" placeholder="Enter exact required amount"></div>
-                <div class="input-group"><label>REAL TRANSACTION SCREENSHOT (PNG / JPG / WEBP)</label><input type="file" id="pay-screenshot" accept="image/png,image/jpeg,image/jpg,image/webp" style="padding:10px;"></div>
+                <div class="input-group"><label>TRANSACTION SCREENSHOT (PNG / JPG / WEBP)</label><input type="file" id="pay-screenshot" accept="image/png,image/jpeg,image/jpg,image/webp" style="padding:10px;"></div>
 
-                <button class="submit-btn" onclick="submitDepositToAdminQueue()">Submit Verification</button>
+                <button class="submit-btn" id="submit-deposit-btn" onclick="submitDepositToAdminQueue()">Submit Verification</button>
                 <button class="close-modal-btn" onclick="closeCheckoutGateway()">Cancel</button>
             </div>
         </div>
@@ -795,12 +822,12 @@
             <div class="tasks-complete-lock-card" id="tasks-24h-complete-card" style="display:none;">
                 <div class="tasks-complete-badge"><i class="fa-solid fa-circle-check"></i> 24-Hour Quota Completed</div>
                 <h2 class="tasks-complete-title">Today Task's Complete</h2>
-                <p class="tasks-complete-sub">Aapne aaj ke plan ke tamaam tasks aur rewards mukammal kar liye hain. Naye tasks 24 hours ka cycle poora hone ke baad open honge.</p>
+                <p class="tasks-complete-sub">You have completed all video tasks and rewards for today's 24-hour cycle. New tasks will unlock automatically when the timer finishes.</p>
                 <div class="hourglass-timer-box">
                     <div class="hourglass-icon">⌛</div>
                     <div class="collect-label" style="color:#c4b5fd;">NEXT TASKS UNLOCK IN</div>
                     <div class="hourglass-countdown" id="tasks-24h-countdown">23:59:59</div>
-                    <div class="hourglass-hint">Timer khatam hotay hi new tasks automatically open ho jayenge</div>
+                    <div class="hourglass-hint">New tasks will open automatically once the countdown reaches zero</div>
                 </div>
             </div>
         </div>
@@ -810,14 +837,19 @@
                 <button class="back-btn" onclick="switchView('homeView')"><i class="fa-solid fa-arrow-left"></i></button>
                 <h1 class="screen-title">Withdraw Funds</h1>
             </div>
+
+            <div class="pending-lock-notice" id="withdraw-pending-notice">
+                <i class="fa-solid fa-clock"></i> Your previous withdrawal request is currently pending review. You cannot submit another withdrawal request until it is processed.
+            </div>
+
             <div class="form-card">
                 <div class="input-group">
                     <label>CHOOSE METHOD</label>
                     <select id="method"><option value="JazzCash">JazzCash</option><option value="EasyPaisa">EasyPaisa</option></select>
                 </div>
-                <div class="input-group"><label>ACCOUNT NUMBER</label><input type="number" id="acc-num" placeholder="e.g. 03001234567"></div>
-                <div class="input-group"><label>WITHDRAW AMOUNT (PKR)</label><input type="number" id="amount" placeholder="Minimum Rs 2000"></div>
-                <button class="submit-btn" onclick="submitWithdrawToAdminQueue()">Submit Request</button>
+                <div class="input-group"><label>ACCOUNT NUMBER</label><input type="number" id="acc-num" placeholder="0300000000"></div>
+                <div class="input-group"><label id="withdraw-amount-label">WITHDRAW AMOUNT (PKR - MINIMUM RS 2,000)</label><input type="number" id="amount" placeholder="Enter withdrawal amount"></div>
+                <button class="submit-btn" id="submit-withdraw-btn" onclick="submitWithdrawToAdminQueue()">Submit Request</button>
             </div>
         </div>
 
@@ -827,28 +859,28 @@
                 <h1 class="screen-title" style="color: #4f46e5;"><i class="fa-solid fa-user-shield"></i> Master Panel</h1>
             </div>
 
-            <div class="admin-section-title"><i class="fa-solid fa-wallet"></i> Deposit & Rewards Control</div>
+            <div class="admin-section-title"><i class="fa-solid fa-wallet"></i> Wallet, Deposit & Rewards Control</div>
             <div class="admin-card" style="border-left: 4px solid #0d9488; display:flex; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
-                    <div class="admin-user-title">Deposit Accounts Manager</div>
-                    <div style="font-size:0.78rem; color:#64748b;">Ek saath 3–4+ wallets/banks add, edit ya remove karein</div>
+                    <div class="admin-user-title">Wallet & Deposit Settings</div>
+                    <div style="font-size:0.78rem; color:#64748b;">Manage multiple deposit wallets and set minimum withdrawal amount</div>
                 </div>
                 <button class="admin-btn-action admin-btn-teal" onclick="openDepositSettingsPage()">
-                    <i class="fa-solid fa-building-columns"></i> Deposit
+                    <i class="fa-solid fa-building-columns"></i> Wallet
                 </button>
             </div>
 
             <div class="admin-card" style="border-left: 4px solid #7c3aed; display:flex; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
                     <div class="admin-user-title">Plan Prizes, Rewards & Videos</div>
-                    <div style="font-size:0.78rem; color:#64748b;">Har plan ki buy price, videos, rewards, offer aur plans add/delete karein</div>
+                    <div style="font-size:0.78rem; color:#64748b;">Configure plan buy prices, 24h video counts, rewards, offers, and plans</div>
                 </div>
                 <button class="admin-btn-action admin-btn-purple" onclick="openRewardsPlansView()">
                     <i class="fa-solid fa-sliders"></i> Rewards
                 </button>
             </div>
             
-            <div class="admin-section-title"><i class="fa-solid fa-hourglass-half"></i> Pending Plan Deposits / Restriction Fees</div>
+            <div class="admin-section-title"><i class="fa-solid fa-hourglass-half"></i> Pending Plan Deposits & Restriction Fees</div>
             <div id="admin-deposits-queue"></div>
 
             <div class="admin-section-title"><i class="fa-solid fa-money-bill-wave"></i> Pending Withdrawals</div>
@@ -858,14 +890,24 @@
             <div id="admin-users-list-container"></div>
         </div>
 
-        <!-- Admin Multi-Account Deposit Settings Page -->
+        <!-- Admin Multi-Account Deposit & Minimum Withdrawal Settings Page -->
         <div id="adminDepositSettingsView" class="app-view">
             <div class="screen-header">
                 <button class="back-btn" onclick="switchView('adminPanelView')"><i class="fa-solid fa-arrow-left"></i></button>
-                <h1 class="screen-title" style="color:#0d9488;">Deposit Accounts</h1>
+                <h1 class="screen-title" style="color:#0d9488;">Wallet & Deposit Settings</h1>
             </div>
 
             <div class="deposit-settings-box">
+                <div class="input-group">
+                    <label>MINIMUM WITHDRAWAL AMOUNT (PKR)</label>
+                    <input type="number" id="min-withdrawal-input" min="1" step="1" placeholder="e.g. 2000">
+                </div>
+                <button class="submit-btn" style="background:linear-gradient(135deg, #2563eb 0%, #4f46e5 100%); margin-bottom:18px;" onclick="saveMinimumWithdrawalSetting()">
+                    <i class="fa-solid fa-check-circle"></i> Save Minimum Withdrawal Limit
+                </button>
+
+                <hr style="border:none; border-top:1px dashed #cbd5e1; margin-bottom:18px;">
+
                 <div class="input-group">
                     <label>ACCOUNT NAME / WALLET TYPE (e.g. JazzCash, EasyPaisa, Bank)</label>
                     <input type="text" id="deposit-wallet-input" placeholder="e.g. JazzCash or EasyPaisa">
@@ -873,20 +915,20 @@
 
                 <div class="input-group">
                     <label>ACCOUNT TITLE</label>
-                    <input type="text" id="deposit-title-input" placeholder="e.g. Muhammad Israr khan">
+                    <input type="text" id="deposit-title-input" placeholder="e.g. Account Holder Name">
                 </div>
 
                 <div class="input-group">
                     <label>ACCOUNT NUMBER</label>
-                    <input type="text" id="deposit-number-input" placeholder="e.g. 03173944967">
+                    <input type="text" id="deposit-number-input" placeholder="0300000000">
                 </div>
 
                 <button class="submit-btn" style="background:linear-gradient(135deg, #0d9488 0%, #0f766e 100%);" onclick="addDepositAccountToList()">
-                    <i class="fa-solid fa-plus-circle"></i> Add / Save Account
+                    <i class="fa-solid fa-plus-circle"></i> Add / Save Deposit Account
                 </button>
             </div>
 
-            <div class="admin-section-title"><i class="fa-solid fa-list-check"></i> Active Deposit Accounts (Users Ko Show Honge)</div>
+            <div class="admin-section-title"><i class="fa-solid fa-list-check"></i> Active Deposit Accounts</div>
             <div id="admin-saved-wallets-list"></div>
         </div>
 
@@ -896,7 +938,7 @@
                 <button class="back-btn" onclick="switchView('adminPanelView')"><i class="fa-solid fa-arrow-left"></i></button>
                 <h1 class="screen-title" style="color:#7c3aed;">Rewards - All Plans</h1>
             </div>
-            <p style="font-size:0.82rem; color:#64748b; margin-bottom:14px;">Kisi bhi plan par click karein uski prize, setting ya offer edit karne ke liye, ya Delete / Add New Plan karein:</p>
+            <p style="font-size:0.82rem; color:#64748b; margin-bottom:14px;">Select any plan to edit its buy price, 24-hour videos, rewards, or discount offer, or add/delete plans:</p>
             <div id="admin-rewards-plans-list"></div>
             <button class="add-new-plan-btn" onclick="openAddNewPlanEditor()">
                 <i class="fa-solid fa-plus-circle"></i> Add New Plan
@@ -917,7 +959,7 @@
                 </div>
 
                 <div class="input-group" id="plan-buy-price-group">
-                    <label>PLAN BUY PRIZE / PRICE (PKR - User Kitne Mein Buy Karega)</label>
+                    <label>PLAN BUY PRICE (PKR)</label>
                     <input type="number" id="edit-plan-buy-price" min="0" placeholder="e.g. 1500 or 5000">
                 </div>
 
@@ -933,7 +975,7 @@
                 </div>
 
                 <div class="input-group">
-                    <label>PLAN VIDEOS COUNT (Is plan mein kitni videos hon)</label>
+                    <label>24-HOUR PLAN VIDEOS COUNT</label>
                     <input type="number" id="edit-plan-videos" min="1" placeholder="e.g. 10 or 15" oninput="autoCalculateDailyReward()">
                 </div>
 
@@ -943,7 +985,7 @@
                 </div>
 
                 <div class="input-group">
-                    <label>TOTAL PER DAY REWARD / EARNING (PKR - Auto Calculated)</label>
+                    <label>TOTAL 24-HOUR REWARD / EARNING (PKR - Auto Calculated)</label>
                     <input type="number" id="edit-per-day-reward" min="0" step="0.01" placeholder="e.g. 1500">
                 </div>
 
@@ -985,13 +1027,17 @@
         let pendingCheckout = null;
         let editingPlanId = null;
         let isAddingNewPlan = false;
+        let hasPendingDepositOrFee = false;
+        let hasPendingWithdrawal = false;
+        let minimumWithdrawalAmount = 2000;
+
         const ADMIN_GATEWAY_EMAIL = "Yes244412@gmail.com";
         const SESSION_STORAGE_KEY = "acm_persistent_session_phone";
         const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
         // Multiple Deposit Accounts Configuration (overridden from Firestore -> depositSettings/active)
         const DEFAULT_DEPOSIT_ACCOUNTS = [
-            { id: "acc_1", walletName: "JazzCash", accountTitle: "Muhammad Israr khan", accountNumber: "03173944967" }
+            { id: "acc_1", walletName: "JazzCash", accountTitle: "Official Wallet", accountNumber: "0300000000" }
         ];
         let depositAccountsList = JSON.parse(JSON.stringify(DEFAULT_DEPOSIT_ACCOUNTS));
         let selectedCheckoutWalletIndex = 0;
@@ -1034,6 +1080,7 @@
         window.adminClearUserRestriction = adminClearUserRestriction;
         window.toggleLiveFeedExpand = toggleLiveFeedExpand;
         window.openDepositSettingsPage = openDepositSettingsPage;
+        window.saveMinimumWithdrawalSetting = saveMinimumWithdrawalSetting;
         window.addDepositAccountToList = addDepositAccountToList;
         window.removeDepositAccount = removeDepositAccount;
         window.openRewardsPlansView = openRewardsPlansView;
@@ -1067,6 +1114,83 @@
             } catch (e) {
                 return "";
             }
+        }
+
+        function updateWithdrawLimitUI() {
+            const labelEl = document.getElementById('withdraw-amount-label');
+            const inputEl = document.getElementById('amount');
+            const formattedMin = Number(minimumWithdrawalAmount).toLocaleString();
+            if (labelEl) {
+                labelEl.innerText = `WITHDRAW AMOUNT (PKR - MINIMUM RS ${formattedMin})`;
+            }
+            if (inputEl) {
+                inputEl.placeholder = `Minimum Rs ${formattedMin}`;
+            }
+        }
+
+        function applyPendingStateLocks() {
+            const plansNotice = document.getElementById('plans-pending-notice');
+            if (plansNotice) {
+                plansNotice.style.display = hasPendingDepositOrFee ? 'block' : 'none';
+            }
+            document.querySelectorAll('.buy-plan-btn').forEach(btn => {
+                btn.disabled = hasPendingDepositOrFee;
+                btn.innerText = hasPendingDepositOrFee ? "REQUEST PENDING" : "BUY PLAN";
+            });
+
+            const withdrawNotice = document.getElementById('withdraw-pending-notice');
+            const withdrawBtn = document.getElementById('submit-withdraw-btn');
+            const methodSelect = document.getElementById('method');
+            const accInput = document.getElementById('acc-num');
+            const amtInput = document.getElementById('amount');
+
+            if (withdrawNotice) {
+                withdrawNotice.style.display = hasPendingWithdrawal ? 'block' : 'none';
+            }
+            if (withdrawBtn) {
+                withdrawBtn.disabled = hasPendingWithdrawal;
+                withdrawBtn.innerText = hasPendingWithdrawal ? "Request Pending Review" : "Submit Request";
+            }
+            if (methodSelect) methodSelect.disabled = hasPendingWithdrawal;
+            if (accInput) accInput.disabled = hasPendingWithdrawal;
+            if (amtInput) amtInput.disabled = hasPendingWithdrawal;
+        }
+
+        async function refreshUserPendingFlags() {
+            if (!currentSession) {
+                hasPendingDepositOrFee = false;
+                hasPendingWithdrawal = false;
+                applyPendingStateLocks();
+                return;
+            }
+            try {
+                const [depSnap, witSnap] = await Promise.all([
+                    getDocs(collection(db, "deposits")),
+                    getDocs(collection(db, "withdrawals"))
+                ]);
+
+                let pendingDep = false;
+                depSnap.forEach(d => {
+                    const data = d.data();
+                    if (data.userPhone === currentSession.phone && data.status === "pending") {
+                        pendingDep = true;
+                    }
+                });
+
+                let pendingWit = false;
+                witSnap.forEach(w => {
+                    const data = w.data();
+                    if (data.userPhone === currentSession.phone && data.status === "pending") {
+                        pendingWit = true;
+                    }
+                });
+
+                hasPendingDepositOrFee = pendingDep;
+                hasPendingWithdrawal = pendingWit;
+            } catch (e) {
+                console.error("Failed to check pending requests:", e);
+            }
+            applyPendingStateLocks();
         }
 
         function renderCheckoutWalletsUI() {
@@ -1115,14 +1239,18 @@
                         depositAccountsList = [{
                             id: "acc_1",
                             walletName: data.walletName || "JazzCash",
-                            accountTitle: data.accountTitle || "Muhammad Israr khan",
-                            accountNumber: data.accountNumber || "03173944967"
+                            accountTitle: data.accountTitle || "Official Wallet",
+                            accountNumber: data.accountNumber || "0300000000"
                         }];
+                    }
+                    if (typeof data.minWithdrawal === "number" && data.minWithdrawal > 0) {
+                        minimumWithdrawalAmount = data.minWithdrawal;
                     }
                 }
             } catch (e) {
-                console.error("Error loading deposit settings:", e);
+                console.error("Error loading wallet settings:", e);
             }
+            updateWithdrawLimitUI();
             renderCheckoutWalletsUI();
         }
 
@@ -1180,6 +1308,7 @@
             }
             renderPlansCatalog();
             renderPlansHighlight();
+            applyPendingStateLocks();
         }
 
         function getActivePlanConfig() {
@@ -1236,6 +1365,7 @@
                     </div>
                 `;
             }).join("");
+            applyPendingStateLocks();
         }
 
         function updateUI() {
@@ -1248,7 +1378,7 @@
             const banner = document.getElementById('dashboard-lock-banner');
             if(currentSession.isLocked === true) {
                 banner.style.display = 'block';
-                document.getElementById('lock-reason-text').innerText = `Reason: ${currentSession.lockReason || 'N/A'}`;
+                document.getElementById('lock-reason-text').innerText = `Reason: ${currentSession.lockReason || 'Verification required'}`;
                 document.getElementById('lock-fee-text').innerText = `Required Activation Fee: Rs ${currentSession.lockFee || '0.00'}`;
             } else {
                 banner.style.display = 'none';
@@ -1355,14 +1485,14 @@
             const user = document.getElementById('reg-username').value.trim();
             const pass = document.getElementById('reg-pass').value.trim();
 
-            if(!user || !phone || !pass) { alert("Sari fields fill karein!"); return; }
+            if(!user || !phone || !pass) { alert("Please fill in all fields."); return; }
 
             try {
                 const userRef = doc(db, "users", phone);
                 const userSnap = await getDoc(userRef);
 
                 if (userSnap.exists()) {
-                    alert("Yeh account pehle se registered hai!");
+                    alert("This account is already registered.");
                     return;
                 }
 
@@ -1380,28 +1510,30 @@
                 savePersistentSession(phone);
                 await loadPlansConfigFromDB();
                 await loadDepositConfigFromDB();
+                await refreshUserPendingFlags();
                 enterAppDashboard();
-            } catch (error) { alert("Registration failed!"); }
+            } catch (error) { alert("Registration failed. Please try again."); }
         }
 
         async function handleLogin() {
             const phone = document.getElementById('login-phone').value.trim();
             const pass = document.getElementById('login-pass').value.trim();
-            if(!phone || !pass) { alert("Credentials enter karein!"); return; }
+            if(!phone || !pass) { alert("Please enter your account number/email and password."); return; }
 
             try {
                 const userRef = doc(db, "users", phone);
                 const userSnap = await getDoc(userRef);
                 if(!userSnap.exists() || userSnap.data().password !== pass) {
-                    alert("Wrong Mobile Number / Email or Password!");
+                    alert("Invalid credentials. Please check your account and password.");
                     return;
                 }
                 currentSession = userSnap.data();
                 savePersistentSession(phone);
                 await loadPlansConfigFromDB();
                 await loadDepositConfigFromDB();
+                await refreshUserPendingFlags();
                 enterAppDashboard();
-            } catch (error) { alert("Login Error!"); }
+            } catch (error) { alert("Login failed. Please try again."); }
         }
 
         async function handleResetPassword() {
@@ -1410,15 +1542,15 @@
             const confirmPass = document.getElementById('forgot-confirm-pass').value.trim();
 
             if (!phone || !newPass || !confirmPass) {
-                alert("Registered account aur dono password fields fill karein!");
+                alert("Please enter your registered account and both password fields.");
                 return;
             }
             if (newPass.length < 4) {
-                alert("New password kam az kam 4 characters ka rakhein!");
+                alert("New password must be at least 4 characters long.");
                 return;
             }
             if (newPass !== confirmPass) {
-                alert("New password aur confirm password match nahi kar rahe!");
+                alert("New password and confirm password do not match.");
                 return;
             }
 
@@ -1426,7 +1558,7 @@
                 const userRef = doc(db, "users", phone);
                 const userSnap = await getDoc(userRef);
                 if (!userSnap.exists()) {
-                    alert("Yeh mobile number ya email kisi registered account se match nahi karta!");
+                    alert("No account found with this mobile number or email.");
                     return;
                 }
 
@@ -1436,16 +1568,17 @@
                 savePersistentSession(phone);
                 await loadPlansConfigFromDB();
                 await loadDepositConfigFromDB();
+                await refreshUserPendingFlags();
 
                 document.getElementById('forgot-phone').value = "";
                 document.getElementById('forgot-new-pass').value = "";
                 document.getElementById('forgot-confirm-pass').value = "";
 
-                alert("✅ Password update ho gaya! Aapka account login kar diya gaya hai.");
+                alert("Password updated successfully. You are now logged in.");
                 enterAppDashboard();
             } catch (e) {
                 console.error(e);
-                alert("Password reset karne mein error aaya!");
+                alert("Failed to reset password.");
             }
         }
 
@@ -1458,10 +1591,12 @@
         }
 
         function handleLogout() {
-            if (!confirm("Logout karna chahte hain? Dobara login karne par password darj karna hoga.")) return;
+            if (!confirm("Are you sure you want to log out?")) return;
             clearPersistentSession();
             stop24HourCountdown();
             currentSession = null;
+            hasPendingDepositOrFee = false;
+            hasPendingWithdrawal = false;
             document.getElementById('appNavigation').style.display = 'none';
             document.getElementById('homeView').style.display = 'none';
             document.getElementById('plansView').style.display = 'none';
@@ -1504,15 +1639,19 @@
                 document.getElementById('nav-home').classList.add('active');
                 await loadPlansConfigFromDB();
                 await loadDepositConfigFromDB();
+                await refreshUserPendingFlags();
                 updateUI();
             }
             if(viewId === 'plansView') {
                 document.getElementById('nav-plans').classList.add('active');
                 await loadPlansConfigFromDB();
                 await loadDepositConfigFromDB();
+                await refreshUserPendingFlags();
             }
             if(viewId === 'withdrawView') {
                 document.getElementById('nav-withdraw').classList.add('active');
+                await loadDepositConfigFromDB();
+                await refreshUserPendingFlags();
             }
             if(viewId === 'adminPanelView') {
                 document.getElementById('nav-admin-link').classList.add('active');
@@ -1571,7 +1710,7 @@
 
         async function checkPlanBeforeTasks() {
             if(!currentSession.activePlanName || currentSession.activePlanPrice === 0) {
-                alert("Pehle koi plan buy karein ya approval ka wait karein!");
+                alert("Please purchase a plan first or wait for plan approval.");
                 switchView('plansView');
                 return;
             }
@@ -1592,6 +1731,11 @@
         }
 
         async function openCheckoutGateway(name, price, videosCount, perVideoReward, dailyEarning) {
+            await refreshUserPendingFlags();
+            if (hasPendingDepositOrFee) {
+                alert("You already have a pending request under review. Duplicate requests are not allowed while pending.");
+                return;
+            }
             await loadDepositConfigFromDB();
             selectedCheckoutWalletIndex = 0;
             renderCheckoutWalletsUI();
@@ -1612,11 +1756,16 @@
 
         async function openLockFeeGateway() {
             if(!currentSession.isLocked) return;
+            await refreshUserPendingFlags();
+            if (hasPendingDepositOrFee) {
+                alert("Your restriction fee verification is already pending review.");
+                return;
+            }
             await loadDepositConfigFromDB();
             selectedCheckoutWalletIndex = 0;
             renderCheckoutWalletsUI();
             pendingCheckout = { type: "unblock_fee", name: "Unblock Activation Fee", price: currentSession.lockFee, videosCount: 0, perVideoReward: 0, dailyEarning: 0 };
-            document.getElementById('checkout-plan-name').innerText = `Solve Error - Pay Rs ${currentSession.lockFee}`;
+            document.getElementById('checkout-plan-name').innerText = `Unlock Account - Pay Rs ${currentSession.lockFee}`;
             document.getElementById('payment-amount-label').innerText = "PAID ACTIVATION FEE (PKR)";
             document.getElementById('pay-amount').value = currentSession.lockFee;
             document.getElementById('pay-screenshot').value = "";
@@ -1631,20 +1780,20 @@
         function validateRealScreenshotFile(file) {
             return new Promise((resolve) => {
                 if (!file) {
-                    resolve({ valid: false, reason: "Screenshot file select karein!" });
+                    resolve({ valid: false, reason: "Please select a screenshot image file." });
                     return;
                 }
                 const allowedTypes = ["image/png", "image/jpeg", "image/jpg", "image/webp"];
                 if (!allowedTypes.includes(file.type)) {
-                    resolve({ valid: false, reason: "Fake ya invalid file! Sirf asli PNG, JPG ya WEBP screenshot upload karein." });
+                    resolve({ valid: false, reason: "Invalid file format. Please upload a real PNG, JPG, or WEBP screenshot." });
                     return;
                 }
                 if (file.size < 12000) {
-                    resolve({ valid: false, reason: "File bohot choti ya blank/fake lag rahi hai! Real payment screenshot upload karein." });
+                    resolve({ valid: false, reason: "Image file is too small or appears invalid. Please upload a genuine payment screenshot." });
                     return;
                 }
                 if (file.size > 10 * 1024 * 1024) {
-                    resolve({ valid: false, reason: "Screenshot size 10MB se kam hona chahiye." });
+                    resolve({ valid: false, reason: "Screenshot size must be under 10 MB." });
                     return;
                 }
 
@@ -1656,34 +1805,44 @@
                     URL.revokeObjectURL(objectUrl);
 
                     if (width < 200 || height < 200) {
-                        resolve({ valid: false, reason: "Image resolution bohot kam hai! Asli mobile payment screenshot upload karein." });
+                        resolve({ valid: false, reason: "Screenshot resolution is too low. Please upload a clear payment screenshot." });
                         return;
                     }
                     resolve({ valid: true });
                 };
                 img.onerror = () => {
                     URL.revokeObjectURL(objectUrl);
-                    resolve({ valid: false, reason: "Corrupt ya fake image file! Real screenshot select karein." });
+                    resolve({ valid: false, reason: "Corrupted or invalid image file. Please select a real screenshot." });
                 };
                 img.src = objectUrl;
             });
         }
 
         async function submitDepositToAdminQueue() {
+            if (!pendingCheckout) return;
+            await refreshUserPendingFlags();
+            if (hasPendingDepositOrFee) {
+                alert("A pending request already exists for your account.");
+                return;
+            }
+
             const enteredAmount = parseFloat(document.getElementById('pay-amount').value);
             const fileInput = document.getElementById('pay-screenshot').files[0];
 
             if(!enteredAmount || enteredAmount <= 0 || !fileInput) {
-                alert("Meherbani karke amount aur real screenshot attach karein!");
+                alert("Please enter the sent amount and attach a real payment screenshot.");
                 return;
             }
 
             const imgCheck = await validateRealScreenshotFile(fileInput);
             if (!imgCheck.valid) {
-                alert(`❌ ${imgCheck.reason}`);
+                alert(imgCheck.reason);
                 document.getElementById('pay-screenshot').value = "";
                 return;
             }
+
+            const submitBtn = document.getElementById('submit-deposit-btn');
+            if (submitBtn) submitBtn.disabled = true;
 
             const chosenWallet = depositAccountsList[selectedCheckoutWalletIndex] || DEFAULT_DEPOSIT_ACCOUNTS[0];
 
@@ -1707,10 +1866,16 @@
                         type: pendingCheckout.type,
                         status: "pending"
                     });
+                    hasPendingDepositOrFee = true;
                     closeCheckoutGateway();
-                    alert(`🎉 Real screenshot verified & submitted! Wait for admin review.`);
+                    applyPendingStateLocks();
+                    alert("Verification screenshot submitted. Your request is now pending review.");
                     switchView('homeView');
-                } catch (e) { alert("Submission failed."); }
+                } catch (e) {
+                    alert("Submission failed. Please try again.");
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
+                }
             }
             reader.readAsDataURL(fileInput);
         }
@@ -1865,7 +2030,7 @@
             }
             if (note) {
                 note.className = "video-status-note";
-                note.innerText = "Timer chal raha hai... 25 seconds baad reward collect hoga";
+                note.innerText = "Timer running... Reward will be collected after 25 seconds";
             }
 
             state.timerId = setInterval(() => {
@@ -1892,7 +2057,7 @@
                     }
                     if (noteAfter) {
                         noteAfter.className = "video-status-note done";
-                        noteAfter.innerText = `Rs ${state.reward.toFixed(2)} collected! CLAIM ALL se wallet mein bhejein`;
+                        noteAfter.innerText = `Rs ${state.reward.toFixed(2)} collected. Tap CLAIM ALL to transfer to wallet`;
                     }
 
                     updateCollectSummaryUI();
@@ -1937,16 +2102,22 @@
             updateUI();
 
             if (allTasksDone) {
-                alert(`🎉 Rs ${amountToClaim.toFixed(2)} wallet mein add ho gaya! Today Task's Complete — ab 24 hours ka timer chalega.`);
+                alert(`Rs ${amountToClaim.toFixed(2)} has been added to your wallet. Today Task's Complete — your 24-hour timer has started.`);
                 renderPlanVideoBatch();
             } else {
-                alert(`🎉 Rs ${amountToClaim.toFixed(2)} aapke main wallet balance mein add ho gaya hai!`);
+                alert(`Rs ${amountToClaim.toFixed(2)} has been added to your wallet balance.`);
             }
         }
 
         async function submitWithdrawToAdminQueue() {
+            await refreshUserPendingFlags();
+            if (hasPendingWithdrawal) {
+                alert("You already have a pending withdrawal request. Please wait until it is processed.");
+                return;
+            }
+
             if(currentSession.isLocked === true) {
-                alert(`⚠️ Naya withdrawal tab tak nahi lag sakta jab tak aapka error issue solve nahi ho jata! Home screen par red banner par click karke fee pay karein.`);
+                alert("New withdrawals are paused until your account restriction is resolved.");
                 return;
             }
 
@@ -1954,12 +2125,18 @@
             const number = document.getElementById('acc-num').value.trim();
             const amount = parseFloat(document.getElementById('amount').value);
 
-            if(!number || !amount) { alert("Please fill all details completely."); return; }
-            if(amount < 2000) { alert("Minimum withdrawal limit is Rs 2,000!"); return; }
-            if(amount > currentSession.balance) { alert("Insufficient balance!"); return; }
+            if(!number || !amount) { alert("Please fill in all withdrawal fields."); return; }
+            if(amount < minimumWithdrawalAmount) {
+                alert(`Minimum withdrawal amount is Rs ${Number(minimumWithdrawalAmount).toLocaleString()}.`);
+                return;
+            }
+            if(amount > currentSession.balance) { alert("Insufficient wallet balance."); return; }
+
+            const withdrawBtn = document.getElementById('submit-withdraw-btn');
+            if (withdrawBtn) withdrawBtn.disabled = true;
 
             try {
-                currentSession.balance -= amount;
+                currentSession.balance = parseFloat((currentSession.balance - amount).toFixed(2));
                 await saveCurrentSessionToDatabase();
 
                 await addDoc(collection(db, "withdrawals"), {
@@ -1971,11 +2148,17 @@
                     status: "pending"
                 });
 
-                alert(`Withdrawal request of Rs ${amount} submitted!`);
+                hasPendingWithdrawal = true;
+                applyPendingStateLocks();
+                alert(`Withdrawal request for Rs ${amount.toLocaleString()} submitted.`);
                 document.getElementById('acc-num').value = "";
                 document.getElementById('amount').value = "";
                 switchView('homeView');
-            } catch (e) { alert("Failed."); }
+            } catch (e) {
+                alert("Failed to submit withdrawal request.");
+            } finally {
+                if (withdrawBtn && !hasPendingWithdrawal) withdrawBtn.disabled = false;
+            }
         }
 
         async function loadUserTransactionLogs() {
@@ -2000,7 +2183,7 @@
             } catch (err) {}
         }
 
-        // ================= ADMIN MULTI-ACCOUNT DEPOSIT CONTROLLER =================
+        // ================= ADMIN WALLET, MULTI-ACCOUNT DEPOSIT & MIN WITHDRAWAL CONTROLLER =================
         async function openDepositSettingsPage() {
             if(!isAdminAccount(currentSession.phone)) return;
             await loadDepositConfigFromDB();
@@ -2008,10 +2191,36 @@
             hideAllViews();
             document.getElementById('adminDepositSettingsView').style.display = 'block';
 
+            document.getElementById('min-withdrawal-input').value = minimumWithdrawalAmount;
             document.getElementById('deposit-wallet-input').value = "";
             document.getElementById('deposit-title-input').value = "";
             document.getElementById('deposit-number-input').value = "";
             renderAdminSavedWallets();
+        }
+
+        async function saveMinimumWithdrawalSetting() {
+            if(!isAdminAccount(currentSession.phone)) return;
+            const minVal = parseFloat(document.getElementById('min-withdrawal-input').value);
+            if (isNaN(minVal) || minVal <= 0) {
+                alert("Please enter a valid minimum withdrawal amount.");
+                return;
+            }
+            try {
+                minimumWithdrawalAmount = minVal;
+                const primaryAcc = depositAccountsList[0] || DEFAULT_DEPOSIT_ACCOUNTS[0];
+                await setDoc(doc(db, "depositSettings", "active"), {
+                    accounts: depositAccountsList,
+                    walletName: primaryAcc.walletName,
+                    accountTitle: primaryAcc.accountTitle,
+                    accountNumber: primaryAcc.accountNumber,
+                    minWithdrawal: minimumWithdrawalAmount
+                }, { merge: true });
+                updateWithdrawLimitUI();
+                alert(`Minimum withdrawal amount updated to Rs ${Number(minimumWithdrawalAmount).toLocaleString()}.`);
+            } catch (e) {
+                console.error(e);
+                alert("Failed to update minimum withdrawal amount.");
+            }
         }
 
         function renderAdminSavedWallets() {
@@ -2037,8 +2246,10 @@
                 accounts: depositAccountsList,
                 walletName: primaryAcc.walletName,
                 accountTitle: primaryAcc.accountTitle,
-                accountNumber: primaryAcc.accountNumber
+                accountNumber: primaryAcc.accountNumber,
+                minWithdrawal: minimumWithdrawalAmount
             }, { merge: true });
+            updateWithdrawLimitUI();
             renderCheckoutWalletsUI();
             renderAdminSavedWallets();
         }
@@ -2051,7 +2262,7 @@
             const accountNumber = document.getElementById('deposit-number-input').value.trim();
 
             if (!walletName || !accountTitle || !accountNumber) {
-                alert("Wallet / Bank Name, Account Title aur Account Number teeno fill karein!");
+                alert("Please fill in Wallet/Bank Name, Account Title, and Account Number.");
                 return;
             }
 
@@ -2076,29 +2287,29 @@
                 document.getElementById('deposit-wallet-input').value = "";
                 document.getElementById('deposit-title-input').value = "";
                 document.getElementById('deposit-number-input').value = "";
-                alert(`✅ ${walletName} account list mein save ho gaya! Ab sabhi users ko nazar aayega.`);
+                alert(`${walletName} deposit account saved.`);
             } catch (e) {
                 console.error(e);
-                alert("Deposit account save karne mein error aaya!");
+                alert("Failed to save deposit account.");
             }
         }
 
         async function removeDepositAccount(index) {
             if(!isAdminAccount(currentSession.phone)) return;
             if (depositAccountsList.length <= 1) {
-                alert("Kam az kam 1 deposit account active rehna zaroori hai!");
+                alert("At least one active deposit account is required.");
                 return;
             }
             const target = depositAccountsList[index];
-            if (!confirm(`Kya aap "${target.walletName} (${target.accountNumber})" ko remove karna chahte hain?`)) return;
+            if (!confirm(`Remove ${target.walletName} (${target.accountNumber})?`)) return;
 
             try {
                 depositAccountsList.splice(index, 1);
                 await persistDepositAccountsList();
-                alert("Account remove ho gaya.");
+                alert("Deposit account removed.");
             } catch (e) {
                 console.error(e);
-                alert("Account remove karne mein error aaya!");
+                alert("Failed to remove deposit account.");
             }
         }
 
@@ -2120,7 +2331,7 @@
                         <div class="reward-plan-clickable" onclick="openPlanRewardEditor('${plan.id}')">
                             <div class="admin-user-title">
                                 ${plan.name}
-                                <span style="color:#4f46e5; font-size:0.85rem;">(Buy Prize: Rs ${Number(effectivePrice).toLocaleString()})</span>
+                                <span style="color:#4f46e5; font-size:0.85rem;">(Price: Rs ${Number(effectivePrice).toLocaleString()})</span>
                                 ${hasOffer ? `<span class="plan-offer-tag">${Number(plan.offerPercent)}% OFF</span>` : ''}
                             </div>
                             <div style="font-size:0.78rem; color:#64748b; margin-top:4px;">
@@ -2204,22 +2415,22 @@
             let perDayVal = parseFloat(document.getElementById('edit-per-day-reward').value);
 
             if (isNaN(planPriceToSave) || planPriceToSave < 0) {
-                alert("Plan buy prize / price durust enter karein!");
+                alert("Please enter a valid plan price.");
                 return;
             }
             if (isNaN(videosVal) || videosVal < 1) {
-                alert("Kam az kam 1 video enter karein!");
+                alert("Please enter at least 1 video.");
                 return;
             }
             if (isNaN(perVideoVal) || perVideoVal < 0) {
-                alert("Durust per-video reward enter karein!");
+                alert("Please enter a valid per-video reward.");
                 return;
             }
             if (isNaN(perDayVal)) {
                 perDayVal = parseFloat((videosVal * perVideoVal).toFixed(2));
             }
             if (perDayVal < 0) {
-                alert("Durust per-day reward enter karein!");
+                alert("Please enter a valid 24-hour reward amount.");
                 return;
             }
 
@@ -2227,7 +2438,7 @@
             if (isAddingNewPlan) {
                 planNameToSave = document.getElementById('edit-new-plan-name').value.trim();
                 if (!planNameToSave) {
-                    alert("Plan ka naam likhein (e.g. Plan 5)!");
+                    alert("Please enter a plan name.");
                     return;
                 }
             } else {
@@ -2282,12 +2493,11 @@
                 renderPlansCatalog();
                 renderPlansHighlight();
 
-                const offerMsg = offerActive ? ` • Offer: ${offerPercent}% OFF` : "";
-                alert(`✅ ${planNameToSave} save aur update ho gaya! Prize: Rs ${planPriceToSave}, Videos: ${videosVal}, Per Video: Rs ${perVideoVal}, 24h: Rs ${perDayVal}${offerMsg}`);
+                alert(`${planNameToSave} saved and updated.`);
                 openRewardsPlansView();
             } catch (e) {
                 console.error(e);
-                alert("Plan save karne mein error aaya!");
+                alert("Failed to save plan settings.");
             }
         }
 
@@ -2296,7 +2506,7 @@
             const targetPlan = plansConfig.find(p => p.id === planId);
             const planLabel = targetPlan ? targetPlan.name : planId;
 
-            if (!confirm(`Kya aap waqai "${planLabel}" ko delete karna chahte hain?`)) return;
+            if (!confirm(`Delete ${planLabel}?`)) return;
 
             try {
                 const isDefault = DEFAULT_PLANS.some(p => p.id === planId);
@@ -2312,11 +2522,11 @@
                 plansConfig = plansConfig.filter(p => p.id !== planId);
                 renderPlansCatalog();
                 renderPlansHighlight();
-                alert(`🗑️ ${planLabel} delete ho gaya hai.`);
+                alert(`${planLabel} deleted.`);
                 openRewardsPlansView();
             } catch (e) {
                 console.error(e);
-                alert("Plan delete karne mein error aaya!");
+                alert("Failed to delete plan.");
             }
         }
 
@@ -2334,7 +2544,7 @@
                 listContainer.innerHTML += `
                     <div class="admin-card">
                         <div class="admin-user-title">${data.username} ${lockStatusText}</div>
-                        <div style="font-size:0.8rem; color:#64748b;">Phone: ${data.phone} | Wallet: Rs ${data.balance}</div>
+                        <div style="font-size:0.8rem; color:#64748b;">Account: ${data.phone} | Wallet: Rs ${data.balance}</div>
                         <div class="admin-action-row">
                             <input type="number" class="admin-input-small" id="input-balance-${data.phone}" placeholder="Update Balance">
                             <button class="admin-btn-action" onclick="adminUpdateUserBalance('${data.phone}')">Save</button>
@@ -2354,16 +2564,16 @@
                     highDepCheck = true;
                     const isFee = data.type === "unblock_fee";
                     depContainer.innerHTML += `
-                        <div class="admin-card" style="border-left: 4px solid ${isFee ? '#6b21a8' : '#d97706'};">
+                        <div class="admin-card" id="dep-card-${docObj.id}" style="border-left: 4px solid ${isFee ? '#6b21a8' : '#d97706'};">
                             <div><span style="background:${isFee ? '#faf5ff' : '#fffbeb'}; color:${isFee ? '#6b21a8' : '#b45309'}; padding:2px 8px; font-size:0.75rem; font-weight:800; border-radius:4px;">${isFee ? 'RESTRICTION FEE' : 'PLAN DEPOSIT'}</span></div>
                             <div style="margin-top:5px;"><b>User:</b> ${data.username} (${data.userPhone})</div>
                             <div><b>Item/Title:</b> ${data.planName}</div>
-                            <div><b>Wallet Used:</b> ${data.walletName || 'JazzCash'} (${data.accountNumber || ''})</div>
+                            <div><b>Wallet Used:</b> ${data.walletName || 'Wallet'} (${data.accountNumber || ''})</div>
                             <div><b>Sent Amount:</b> Rs ${data.amountSent}</div>
                             <div><span class="view-proof-link" onclick="viewProofImage('${docObj.id}')"><i class="fa-solid fa-image"></i> View Screenshot Proof</span></div>
                             <div class="admin-action-row">
-                                <button class="admin-btn-action admin-btn-success" onclick="adminProcessDeposit('${docObj.id}', 'approved')">Approve Request</button>
-                                <button class="admin-btn-action admin-btn-danger" onclick="adminProcessDeposit('${docObj.id}', 'rejected')">Reject</button>
+                                <button class="admin-btn-action admin-btn-success" id="dep-approve-${docObj.id}" onclick="adminProcessDeposit('${docObj.id}', 'approved')">Approve Once</button>
+                                <button class="admin-btn-action admin-btn-danger" id="dep-reject-${docObj.id}" onclick="adminProcessDeposit('${docObj.id}', 'rejected')">Reject Once</button>
                             </div>
                             <div id="proof-container-${docObj.id}" style="display:none; margin-top:10px;"><img src="${data.screenshotData || ''}" style="width:100%; max-height:300px; border-radius:12px; object-fit:contain; border:1px solid #ccc;"/></div>
                         </div>
@@ -2381,13 +2591,13 @@
                 if(data.status === "pending") {
                     highWitCheck = true;
                     witContainer.innerHTML += `
-                        <div class="admin-card" style="border-left: 4px solid #ef4444;">
+                        <div class="admin-card" id="wit-card-${docObj.id}" style="border-left: 4px solid #ef4444;">
                             <div><b>User:</b> ${data.username} (${data.userPhone})</div>
                             <div><b>Payout:</b> ${data.method} -> ${data.accountNumber}</div>
                             <div><b>Amount:</b> Rs ${data.amount}</div>
                             <div class="admin-action-row">
-                                <button class="admin-btn-action admin-btn-success" onclick="adminProcessWithdrawal('${docObj.id}', 'approved')">Accept & Send</button>
-                                <button class="admin-btn-action admin-btn-danger" onclick="adminProcessWithdrawal('${docObj.id}', 'rejected')">Reject & Lock Dashboard</button>
+                                <button class="admin-btn-action admin-btn-success" id="wit-approve-${docObj.id}" onclick="adminProcessWithdrawal('${docObj.id}', 'approved')">Approve Once</button>
+                                <button class="admin-btn-action admin-btn-danger" id="wit-reject-${docObj.id}" onclick="adminProcessWithdrawal('${docObj.id}', 'rejected')">Reject Once</button>
                             </div>
                         </div>
                     `;
@@ -2402,9 +2612,19 @@
         }
 
         async function adminProcessDeposit(id, actionStatus) {
+            const approveBtn = document.getElementById(`dep-approve-${id}`);
+            const rejectBtn = document.getElementById(`dep-reject-${id}`);
+            if (approveBtn) approveBtn.disabled = true;
+            if (rejectBtn) rejectBtn.disabled = true;
+
             try {
                 const depRef = doc(db, "deposits", id);
                 const depSnap = await getDoc(depRef);
+                if (!depSnap.exists() || depSnap.data().status !== "pending") {
+                    alert("This request has already been processed.");
+                    loadAdminMasterDashboard();
+                    return;
+                }
                 const depData = depSnap.data();
                 await updateDoc(depRef, { status: actionStatus });
 
@@ -2418,7 +2638,7 @@
                             isLocked: false, lockReason: "", lockFee: 0,
                             total_deposit: (userData.total_deposit || 0) + depData.amountSent
                         });
-                        alert("User restriction fee approved. Dashboard Unlocked!");
+                        alert("Restriction fee approved and account unlocked.");
                     } else {
                         const matchedPlan = plansConfig.find(p => p.name === depData.planName || p.price === depData.planPrice || getEffectivePlanPrice(p) === depData.planPrice);
                         const finalVideos = matchedPlan ? matchedPlan.videosCount : (depData.videosCount || 30);
@@ -2433,17 +2653,34 @@
                             dailyEarning: finalDaily,
                             total_deposit: (userData.total_deposit || 0) + depData.planPrice
                         });
-                        alert("Plan activated successfully.");
+                        alert("Plan approved and activated.");
                     }
-                } else { alert("Submission rejected."); }
+                } else {
+                    alert("Submission rejected.");
+                }
+                await refreshUserPendingFlags();
                 loadAdminMasterDashboard();
-            } catch(e) { alert("Error handling process."); }
+            } catch(e) {
+                if (approveBtn) approveBtn.disabled = false;
+                if (rejectBtn) rejectBtn.disabled = false;
+                alert("Error processing request.");
+            }
         }
 
         async function adminProcessWithdrawal(id, actionStatus) {
+            const approveBtn = document.getElementById(`wit-approve-${id}`);
+            const rejectBtn = document.getElementById(`wit-reject-${id}`);
+            if (approveBtn) approveBtn.disabled = true;
+            if (rejectBtn) rejectBtn.disabled = true;
+
             try {
                 const witRef = doc(db, "withdrawals", id);
                 const witSnap = await getDoc(witRef);
+                if (!witSnap.exists() || witSnap.data().status !== "pending") {
+                    alert("This withdrawal request has already been processed.");
+                    loadAdminMasterDashboard();
+                    return;
+                }
                 const witData = witSnap.data();
                 await updateDoc(witRef, { status: actionStatus });
 
@@ -2453,22 +2690,27 @@
 
                 if(actionStatus === "approved") {
                     await updateDoc(userRef, { total_withdraw: (userData.total_withdraw || 0) + witData.amount });
-                    alert("Withdrawal successfully approved!");
+                    alert("Withdrawal request approved.");
                 } else {
-                    const reason = prompt("Withdrawal Reject karne ki wajah likhein (User Banner pe show hogi):", "Incorrect account details / Verification failed");
-                    const feeStr = prompt("Is problem ko solve karne ki required solution fee kitni hai? (PKR):", "500");
+                    const reason = prompt("Enter decline reason for user notice:", "Verification failed or account details mismatch");
+                    const feeStr = prompt("Enter required resolution fee (PKR):", "500");
                     const feeVal = parseFloat(feeStr) || 0;
 
                     await updateDoc(userRef, {
                         balance: (userData.balance || 0) + witData.amount,
                         isLocked: true,
-                        lockReason: reason || "Admin Rejected",
+                        lockReason: reason || "Declined by review team",
                         lockFee: feeVal
                     });
-                    alert("Withdrawal rejected! All funds returned to user wallet & dashboard locked.");
+                    alert("Withdrawal declined and balance returned to user wallet.");
                 }
+                await refreshUserPendingFlags();
                 loadAdminMasterDashboard();
-            } catch(e) { alert("Error processing withdrawal."); }
+            } catch(e) {
+                if (approveBtn) approveBtn.disabled = false;
+                if (rejectBtn) rejectBtn.disabled = false;
+                alert("Error processing withdrawal request.");
+            }
         }
 
         async function adminClearUserRestriction(userPhoneId) {
@@ -2476,19 +2718,19 @@
                 await updateDoc(doc(db, "users", userPhoneId), {
                     isLocked: false, lockReason: "", lockFee: 0
                 });
-                alert("User unblocked successfully!");
+                alert("User restriction cleared.");
                 loadAdminMasterDashboard();
             } catch(e) { alert("Failed to clear restriction."); }
         }
 
         async function adminUpdateUserBalance(userPhoneId) {
             const targetVal = parseFloat(document.getElementById(`input-balance-${userPhoneId}`).value);
-            if(isNaN(targetVal)) { alert("Enter proper amount!"); return; }
+            if(isNaN(targetVal)) { alert("Please enter a valid balance amount."); return; }
             try {
                 await updateDoc(doc(db, "users", userPhoneId), { balance: targetVal });
-                alert("Balance updated!");
+                alert("User balance updated.");
                 loadAdminMasterDashboard();
-            } catch (error) { alert("Failed."); }
+            } catch (error) { alert("Failed to update balance."); }
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
@@ -2501,6 +2743,7 @@
                     if (userSnap.exists()) {
                         currentSession = userSnap.data();
                         savePersistentSession(savedPhone);
+                        await refreshUserPendingFlags();
                         enterAppDashboard();
                         return;
                     }
