@@ -79,9 +79,12 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .auth-toggle { text-align: center; margin-top: 18px; font-size: 0.85rem; color: #64748b; }
+        .auth-toggle { text-align: center; margin-top: 16px; font-size: 0.85rem; color: #64748b; }
         .auth-toggle span { color: #4f46e5; font-weight: 800; cursor: pointer; transition: color 0.2s; }
         .auth-toggle span:hover { color: #1d4ed8; text-decoration: underline; }
+        .forgot-link-row { text-align: right; margin-top: -6px; margin-bottom: 14px; }
+        .forgot-link-row span { font-size: 0.8rem; font-weight: 800; color: #4f46e5; cursor: pointer; }
+        .forgot-link-row span:hover { text-decoration: underline; }
 
         /* --- LIVE STATUS COUNTERS --- */
         .live-counters-box {
@@ -340,7 +343,7 @@
         .acc-info-row span:last-child { color: #0f172a; font-weight: 800; }
         .close-modal-btn { background: #f1f5f9; color: #64748b; border: none; width: 100%; padding: 12px; border-radius: 14px; font-weight: 700; cursor: pointer; margin-top: 8px; }
 
-        /* --- BATCH VIDEO TASKS & COLLECT/CLAIM BAR --- */
+        /* --- BATCH VIDEO TASKS, 24H COMPLETION & COLLECT/CLAIM BAR --- */
         .reward-collect-banner {
             background: linear-gradient(135deg, #090d16 0%, #1e1b4b 60%, #0f172a 100%);
             color: white;
@@ -375,6 +378,64 @@
             box-shadow: none;
             cursor: not-allowed;
             opacity: 0.7;
+        }
+
+        .tasks-complete-lock-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
+            border: 2px solid #8b5cf6;
+            border-radius: 28px;
+            padding: 26px 20px;
+            text-align: center;
+            box-shadow: 0 18px 36px -12px rgba(124, 58, 237, 0.2);
+            animation: cardPopIn 0.35s ease;
+        }
+        .tasks-complete-badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #059669;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .tasks-complete-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+        .tasks-complete-sub {
+            font-size: 0.86rem;
+            color: #475569;
+            font-weight: 600;
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+        .hourglass-timer-box {
+            background: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%);
+            color: #ffffff;
+            border-radius: 22px;
+            padding: 18px 14px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+        }
+        .hourglass-icon {
+            font-size: 1.8rem;
+            margin-bottom: 6px;
+            display: inline-block;
+            animation: floatSlow 2.4s ease-in-out infinite;
+        }
+        .hourglass-countdown {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #38bdf8;
+            letter-spacing: 1.5px;
+            margin: 4px 0;
+        }
+        .hourglass-hint {
+            font-size: 0.76rem;
+            color: #cbd5e1;
+            font-weight: 700;
         }
 
         .task-card { background: white; border-radius: 24px; padding: 16px; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(15,23,42,0.05); border: 1px solid #e2e8f0; text-align: center; transition: transform 0.25s ease; }
@@ -608,8 +669,20 @@
                 <div class="auth-logo"><h2>Welcome <span>Back</span></h2><p style="font-size:0.8rem; color:#64748b; margin-top:4px;">Login to continue journey</p></div>
                 <div class="input-group"><label>MOBILE NUMBER / EMAIL</label><input type="text" id="login-phone" placeholder="e.g. 03001234567 or Yes244412@gmail.com"></div>
                 <div class="input-group"><label>PASSWORD</label><input type="password" id="login-pass" placeholder="Enter account password"></div>
+                <div class="forgot-link-row"><span onclick="switchAuth('forgotPasswordView')"><i class="fa-solid fa-key"></i> Forgot Password?</span></div>
                 <button class="submit-btn" onclick="handleLogin()">Login Account</button>
                 <div class="auth-toggle">Don't have an account? <span onclick="switchAuth('registerView')">Register Here</span></div>
+            </div>
+        </div>
+
+        <div id="forgotPasswordView" class="app-view">
+            <div class="auth-container">
+                <div class="auth-logo"><h2>Reset <span>Password</span></h2><p style="font-size:0.8rem; color:#64748b; margin-top:4px;">Enter registered account & new password</p></div>
+                <div class="input-group"><label>REGISTERED MOBILE NUMBER / EMAIL</label><input type="text" id="forgot-phone" placeholder="e.g. 03001234567"></div>
+                <div class="input-group"><label>NEW PASSWORD</label><input type="password" id="forgot-new-pass" placeholder="Enter new password"></div>
+                <div class="input-group"><label>CONFIRM NEW PASSWORD</label><input type="password" id="forgot-confirm-pass" placeholder="Re-enter new password"></div>
+                <button class="submit-btn" onclick="handleResetPassword()">Update Password & Login</button>
+                <div class="auth-toggle">Remembered password? <span onclick="switchAuth('loginView')">Back to Login</span></div>
             </div>
         </div>
 
@@ -691,7 +764,7 @@
                 </div>
 
                 <div class="input-group"><label id="payment-amount-label">SENT AMOUNT (PKR)</label><input type="number" id="pay-amount" placeholder="Enter exact required amount"></div>
-                <div class="input-group"><label>TRANSACTION SCREENSHOT</label><input type="file" id="pay-screenshot" accept="image/*" style="padding:10px;"></div>
+                <div class="input-group"><label>REAL TRANSACTION SCREENSHOT (PNG / JPG / WEBP)</label><input type="file" id="pay-screenshot" accept="image/png,image/jpeg,image/jpg,image/webp" style="padding:10px;"></div>
 
                 <button class="submit-btn" onclick="submitDepositToAdminQueue()">Submit Verification</button>
                 <button class="close-modal-btn" onclick="closeCheckoutGateway()">Cancel</button>
@@ -704,18 +777,32 @@
                 <h1 class="screen-title">Daily Video Tasks</h1>
             </div>
 
-            <div class="reward-collect-banner">
-                <div>
-                    <div class="collect-label">Collected Reward (25s Each)</div>
-                    <div class="collect-amount" id="collected-reward-display">Rs 0.00</div>
-                    <div style="font-size:0.72rem; color:#cbd5e1; margin-top:2px;" id="task-progress-status">Videos: 0 / 0</div>
+            <div id="tasks-active-session-wrapper">
+                <div class="reward-collect-banner">
+                    <div>
+                        <div class="collect-label">Collected Reward (25s Each)</div>
+                        <div class="collect-amount" id="collected-reward-display">Rs 0.00</div>
+                        <div style="font-size:0.72rem; color:#cbd5e1; margin-top:2px;" id="task-progress-status">Videos: 0 / 0</div>
+                    </div>
+                    <button class="claim-all-btn" id="claimCollectedBtn" onclick="claimAllCollectedRewards()" disabled>
+                        <i class="fa-solid fa-coins"></i> CLAIM ALL
+                    </button>
                 </div>
-                <button class="claim-all-btn" id="claimCollectedBtn" onclick="claimAllCollectedRewards()" disabled>
-                    <i class="fa-solid fa-coins"></i> CLAIM ALL
-                </button>
+
+                <div id="dynamic-tasks-box"></div>
             </div>
 
-            <div id="dynamic-tasks-box"></div>
+            <div class="tasks-complete-lock-card" id="tasks-24h-complete-card" style="display:none;">
+                <div class="tasks-complete-badge"><i class="fa-solid fa-circle-check"></i> 24-Hour Quota Completed</div>
+                <h2 class="tasks-complete-title">Today Task's Complete</h2>
+                <p class="tasks-complete-sub">Aapne aaj ke plan ke tamaam tasks aur rewards mukammal kar liye hain. Naye tasks 24 hours ka cycle poora hone ke baad open honge.</p>
+                <div class="hourglass-timer-box">
+                    <div class="hourglass-icon">⌛</div>
+                    <div class="collect-label" style="color:#c4b5fd;">NEXT TASKS UNLOCK IN</div>
+                    <div class="hourglass-countdown" id="tasks-24h-countdown">23:59:59</div>
+                    <div class="hourglass-hint">Timer khatam hotay hi new tasks automatically open ho jayenge</div>
+                </div>
+            </div>
         </div>
 
         <div id="withdrawView" class="app-view">
@@ -899,6 +986,8 @@
         let editingPlanId = null;
         let isAddingNewPlan = false;
         const ADMIN_GATEWAY_EMAIL = "Yes244412@gmail.com";
+        const SESSION_STORAGE_KEY = "acm_persistent_session_phone";
+        const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
         // Multiple Deposit Accounts Configuration (overridden from Firestore -> depositSettings/active)
         const DEFAULT_DEPOSIT_ACCOUNTS = [
@@ -921,10 +1010,12 @@
         const youtubePool = ["dQw4w9WgXcQ", "3JZ_D3ELwOQ", "tgbNymZ7vqY"];
         let videoTaskStates = {}; // { [index]: { status: 'idle'|'playing'|'collected', remaining: 25, reward: 50, timerId: null } }
         let collectedRewardsPool = 0;
+        let twentyFourHourCountdownInterval = null;
 
         window.switchAuth = switchAuth;
         window.handleRegister = handleRegister;
         window.handleLogin = handleLogin;
+        window.handleResetPassword = handleResetPassword;
         window.switchView = switchView;
         window.checkPlanBeforeTasks = checkPlanBeforeTasks;
         window.openCheckoutGateway = openCheckoutGateway;
@@ -954,6 +1045,28 @@
 
         function isAdminAccount(identifier) {
             return String(identifier || "").trim().toLowerCase() === ADMIN_GATEWAY_EMAIL.toLowerCase();
+        }
+
+        function savePersistentSession(phone) {
+            try {
+                localStorage.setItem(SESSION_STORAGE_KEY, phone);
+                sessionStorage.setItem('acm_user_phone', phone);
+            } catch (e) {}
+        }
+
+        function clearPersistentSession() {
+            try {
+                localStorage.removeItem(SESSION_STORAGE_KEY);
+                sessionStorage.removeItem('acm_user_phone');
+            } catch (e) {}
+        }
+
+        function getSavedSessionPhone() {
+            try {
+                return localStorage.getItem(SESSION_STORAGE_KEY) || sessionStorage.getItem('acm_user_phone') || "";
+            } catch (e) {
+                return "";
+            }
         }
 
         function renderCheckoutWalletsUI() {
@@ -1114,8 +1227,8 @@
                             </div>
                         </div>
                         <div class="plan-details">
-                            <div class="plan-row"><p class="p-label">Daily Earning</p><p class="p-val">Rs ${Number(plan.dailyEarning).toLocaleString()}</p></div>
-                            <div class="plan-row"><p class="p-label">Daily Videos</p><p class="p-val">${plan.videosCount} Videos</p></div>
+                            <div class="plan-row"><p class="p-label">24h Earning</p><p class="p-val">Rs ${Number(plan.dailyEarning).toLocaleString()}</p></div>
+                            <div class="plan-row"><p class="p-label">24h Videos</p><p class="p-val">${plan.videosCount} Videos</p></div>
                             <div class="plan-row"><p class="p-label">Per Video Reward</p><p class="p-val">Rs ${Number(plan.perVideoReward).toFixed(2)}</p></div>
                             <div class="plan-row"><p class="p-label">Plan Duration</p><p class="p-val">${plan.durationDays} Days</p></div>
                         </div>
@@ -1127,10 +1240,10 @@
 
         function updateUI() {
             if(!currentSession) return;
-            document.getElementById('rs-balance').innerText = currentSession.balance.toFixed(2);
-            document.getElementById('acc-balance').innerText = currentSession.balance.toFixed(2);
+            document.getElementById('rs-balance').innerText = Number(currentSession.balance || 0).toFixed(2);
+            document.getElementById('acc-balance').innerText = Number(currentSession.balance || 0).toFixed(2);
             document.getElementById('active-plans').innerText = currentSession.activePlanName ? currentSession.activePlanName : "None";
-            document.getElementById('total-withdraw').innerText = currentSession.total_withdraw.toFixed(2);
+            document.getElementById('total-withdraw').innerText = Number(currentSession.total_withdraw || 0).toFixed(2);
             
             const banner = document.getElementById('dashboard-lock-banner');
             if(currentSession.isLocked === true) {
@@ -1233,6 +1346,7 @@
         function switchAuth(targetView) {
             document.getElementById('registerView').classList.remove('active');
             document.getElementById('loginView').classList.remove('active');
+            document.getElementById('forgotPasswordView').classList.remove('active');
             document.getElementById(targetView).classList.add('active');
         }
 
@@ -1257,12 +1371,13 @@
                     activePlanPrice: 0, activePlanName: "", dailyVideosLimit: 0,
                     perVideoReward: 50, dailyEarning: 0,
                     total_withdraw: 0, total_deposit: 0,
-                    isLocked: false, lockReason: "", lockFee: 0 
+                    isLocked: false, lockReason: "", lockFee: 0,
+                    lastTaskCompletedAt: 0, lastTaskPlanName: ""
                 };
 
                 await setDoc(userRef, newUser);
                 currentSession = newUser;
-                sessionStorage.setItem('acm_user_phone', phone);
+                savePersistentSession(phone);
                 await loadPlansConfigFromDB();
                 await loadDepositConfigFromDB();
                 enterAppDashboard();
@@ -1282,23 +1397,70 @@
                     return;
                 }
                 currentSession = userSnap.data();
-                sessionStorage.setItem('acm_user_phone', phone);
+                savePersistentSession(phone);
                 await loadPlansConfigFromDB();
                 await loadDepositConfigFromDB();
                 enterAppDashboard();
             } catch (error) { alert("Login Error!"); }
         }
 
+        async function handleResetPassword() {
+            const phone = document.getElementById('forgot-phone').value.trim();
+            const newPass = document.getElementById('forgot-new-pass').value.trim();
+            const confirmPass = document.getElementById('forgot-confirm-pass').value.trim();
+
+            if (!phone || !newPass || !confirmPass) {
+                alert("Registered account aur dono password fields fill karein!");
+                return;
+            }
+            if (newPass.length < 4) {
+                alert("New password kam az kam 4 characters ka rakhein!");
+                return;
+            }
+            if (newPass !== confirmPass) {
+                alert("New password aur confirm password match nahi kar rahe!");
+                return;
+            }
+
+            try {
+                const userRef = doc(db, "users", phone);
+                const userSnap = await getDoc(userRef);
+                if (!userSnap.exists()) {
+                    alert("Yeh mobile number ya email kisi registered account se match nahi karta!");
+                    return;
+                }
+
+                await updateDoc(userRef, { password: newPass });
+                const updatedSnap = await getDoc(userRef);
+                currentSession = updatedSnap.data();
+                savePersistentSession(phone);
+                await loadPlansConfigFromDB();
+                await loadDepositConfigFromDB();
+
+                document.getElementById('forgot-phone').value = "";
+                document.getElementById('forgot-new-pass').value = "";
+                document.getElementById('forgot-confirm-pass').value = "";
+
+                alert("✅ Password update ho gaya! Aapka account login kar diya gaya hai.");
+                enterAppDashboard();
+            } catch (e) {
+                console.error(e);
+                alert("Password reset karne mein error aaya!");
+            }
+        }
+
         function enterAppDashboard() {
             document.getElementById('registerView').style.display = 'none';
             document.getElementById('loginView').style.display = 'none';
+            document.getElementById('forgotPasswordView').style.display = 'none';
             document.getElementById('appNavigation').style.display = 'flex';
             switchView('homeView');
         }
 
         function handleLogout() {
-            if (!confirm("Logout karna chahte hain?")) return;
-            sessionStorage.removeItem('acm_user_phone');
+            if (!confirm("Logout karna chahte hain? Dobara login karne par password darj karna hoga.")) return;
+            clearPersistentSession();
+            stop24HourCountdown();
             currentSession = null;
             document.getElementById('appNavigation').style.display = 'none';
             document.getElementById('homeView').style.display = 'none';
@@ -1309,8 +1471,8 @@
             document.getElementById('adminDepositSettingsView').style.display = 'none';
             document.getElementById('adminRewardsPlansView').style.display = 'none';
             document.getElementById('adminPlanRewardEditView').style.display = 'none';
-            switchAuth('registerView');
-            document.getElementById('registerView').style.display = 'block';
+            switchAuth('loginView');
+            document.getElementById('loginView').style.display = 'block';
         }
 
         async function saveCurrentSessionToDatabase() {
@@ -1321,6 +1483,7 @@
         }
 
         function hideAllViews() {
+            stop24HourCountdown();
             document.getElementById('homeView').style.display = 'none';
             document.getElementById('plansView').style.display = 'none';
             document.getElementById('tasksView').style.display = 'none';
@@ -1355,6 +1518,55 @@
                 document.getElementById('nav-admin-link').classList.add('active');
                 loadAdminMasterDashboard();
             }
+        }
+
+        function getRemaining24HourMs() {
+            if (!currentSession) return 0;
+            const lastCompleted = Number(currentSession.lastTaskCompletedAt) || 0;
+            if (!lastCompleted) return 0;
+            const diff = (lastCompleted + TWENTY_FOUR_HOURS_MS) - Date.now();
+            return diff > 0 ? diff : 0;
+        }
+
+        function formatCountdownHMS(ms) {
+            const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+            const hrs = Math.floor(totalSeconds / 3600);
+            const mins = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+            return [hrs, mins, secs].map(v => String(v).padStart(2, "0")).join(":");
+        }
+
+        function stop24HourCountdown() {
+            if (twentyFourHourCountdownInterval) {
+                clearInterval(twentyFourHourCountdownInterval);
+                twentyFourHourCountdownInterval = null;
+            }
+        }
+
+        function start24HourCountdown() {
+            stop24HourCountdown();
+            const countdownEl = document.getElementById('tasks-24h-countdown');
+
+            const tick = () => {
+                const rem = getRemaining24HourMs();
+                if (rem <= 0) {
+                    stop24HourCountdown();
+                    if (currentSession) {
+                        currentSession.lastTaskCompletedAt = 0;
+                        saveCurrentSessionToDatabase();
+                    }
+                    if (document.getElementById('tasksView').style.display === 'block') {
+                        renderPlanVideoBatch();
+                    }
+                    return;
+                }
+                if (countdownEl) {
+                    countdownEl.innerText = formatCountdownHMS(rem);
+                }
+            };
+
+            tick();
+            twentyFourHourCountdownInterval = setInterval(tick, 1000);
         }
 
         async function checkPlanBeforeTasks() {
@@ -1416,12 +1628,60 @@
             pendingCheckout = null;
         }
 
+        function validateRealScreenshotFile(file) {
+            return new Promise((resolve) => {
+                if (!file) {
+                    resolve({ valid: false, reason: "Screenshot file select karein!" });
+                    return;
+                }
+                const allowedTypes = ["image/png", "image/jpeg", "image/jpg", "image/webp"];
+                if (!allowedTypes.includes(file.type)) {
+                    resolve({ valid: false, reason: "Fake ya invalid file! Sirf asli PNG, JPG ya WEBP screenshot upload karein." });
+                    return;
+                }
+                if (file.size < 12000) {
+                    resolve({ valid: false, reason: "File bohot choti ya blank/fake lag rahi hai! Real payment screenshot upload karein." });
+                    return;
+                }
+                if (file.size > 10 * 1024 * 1024) {
+                    resolve({ valid: false, reason: "Screenshot size 10MB se kam hona chahiye." });
+                    return;
+                }
+
+                const objectUrl = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    const width = img.naturalWidth;
+                    const height = img.naturalHeight;
+                    URL.revokeObjectURL(objectUrl);
+
+                    if (width < 200 || height < 200) {
+                        resolve({ valid: false, reason: "Image resolution bohot kam hai! Asli mobile payment screenshot upload karein." });
+                        return;
+                    }
+                    resolve({ valid: true });
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    resolve({ valid: false, reason: "Corrupt ya fake image file! Real screenshot select karein." });
+                };
+                img.src = objectUrl;
+            });
+        }
+
         async function submitDepositToAdminQueue() {
             const enteredAmount = parseFloat(document.getElementById('pay-amount').value);
             const fileInput = document.getElementById('pay-screenshot').files[0];
 
-            if(!enteredAmount || !fileInput) {
-                alert("Meherbani karke saari details aur screenshot attach karein!");
+            if(!enteredAmount || enteredAmount <= 0 || !fileInput) {
+                alert("Meherbani karke amount aur real screenshot attach karein!");
+                return;
+            }
+
+            const imgCheck = await validateRealScreenshotFile(fileInput);
+            if (!imgCheck.valid) {
+                alert(`❌ ${imgCheck.reason}`);
+                document.getElementById('pay-screenshot').value = "";
                 return;
             }
 
@@ -1448,7 +1708,7 @@
                         status: "pending"
                     });
                     closeCheckoutGateway();
-                    alert(`🎉 Verification screenshot submitted successfully! Wait for admin review.`);
+                    alert(`🎉 Real screenshot verified & submitted! Wait for admin review.`);
                     switchView('homeView');
                 } catch (e) { alert("Submission failed."); }
             }
@@ -1474,9 +1734,24 @@
             }
         }
 
-        // ================= PLAN BATCH VIDEO SYSTEM (25s EACH + PLAN REWARD COLLECT & CLAIM) =================
+        // ================= PLAN BATCH VIDEO SYSTEM (25s EACH + 24H QUOTA + CLAIM ALL) =================
         function renderPlanVideoBatch() {
+            const activeWrapper = document.getElementById('tasks-active-session-wrapper');
+            const completeCard = document.getElementById('tasks-24h-complete-card');
             const container = document.getElementById('dynamic-tasks-box');
+
+            const rem24h = getRemaining24HourMs();
+            if (rem24h > 0 && collectedRewardsPool <= 0) {
+                if (activeWrapper) activeWrapper.style.display = 'none';
+                if (completeCard) completeCard.style.display = 'block';
+                start24HourCountdown();
+                return;
+            }
+
+            stop24HourCountdown();
+            if (activeWrapper) activeWrapper.style.display = 'block';
+            if (completeCard) completeCard.style.display = 'none';
+
             const activePlan = getActivePlanConfig();
             const totalVideos = activePlan ? (parseInt(activePlan.videosCount, 10) || 0) : (parseInt(currentSession.dailyVideosLimit, 10) || 0);
             const rewardPerVideo = activePlan ? (parseFloat(activePlan.perVideoReward) || 50) : (parseFloat(currentSession.perVideoReward) || 50);
@@ -1641,15 +1916,32 @@
         async function claimAllCollectedRewards() {
             if (collectedRewardsPool <= 0 || !currentSession) return;
 
+            const totalVideos = parseInt(currentSession.dailyVideosLimit, 10) || 0;
+            const collectedCount = Object.values(videoTaskStates).filter(v => v.status === 'collected').length;
+            const allTasksDone = totalVideos > 0 && collectedCount >= totalVideos;
+
             const amountToClaim = parseFloat(collectedRewardsPool.toFixed(2));
             currentSession.balance = parseFloat((parseFloat(currentSession.balance || 0) + amountToClaim).toFixed(2));
             collectedRewardsPool = 0;
+
+            if (allTasksDone) {
+                currentSession.lastTaskCompletedAt = Date.now();
+                currentSession.lastTaskPlanName = currentSession.activePlanName || "";
+                videoTaskStates = {};
+                const box = document.getElementById('dynamic-tasks-box');
+                if (box) box.dataset.renderedSignature = "";
+            }
 
             updateCollectSummaryUI();
             await saveCurrentSessionToDatabase();
             updateUI();
 
-            alert(`🎉 Rs ${amountToClaim.toFixed(2)} aapke main wallet balance mein add ho gaya hai!`);
+            if (allTasksDone) {
+                alert(`🎉 Rs ${amountToClaim.toFixed(2)} wallet mein add ho gaya! Today Task's Complete — ab 24 hours ka timer chalega.`);
+                renderPlanVideoBatch();
+            } else {
+                alert(`🎉 Rs ${amountToClaim.toFixed(2)} aapke main wallet balance mein add ho gaya hai!`);
+            }
         }
 
         async function submitWithdrawToAdminQueue() {
@@ -1832,7 +2124,7 @@
                                 ${hasOffer ? `<span class="plan-offer-tag">${Number(plan.offerPercent)}% OFF</span>` : ''}
                             </div>
                             <div style="font-size:0.78rem; color:#64748b; margin-top:4px;">
-                                Videos: <b>${plan.videosCount}</b> • Per Video: <b>Rs ${Number(plan.perVideoReward).toFixed(2)}</b> • Daily: <b>Rs ${Number(plan.dailyEarning).toLocaleString()}</b>
+                                Videos: <b>${plan.videosCount}</b> • Per Video: <b>Rs ${Number(plan.perVideoReward).toFixed(2)}</b> • 24h: <b>Rs ${Number(plan.dailyEarning).toLocaleString()}</b>
                             </div>
                         </div>
                         <button class="delete-plan-btn" onclick="deletePlanItem('${plan.id}')">
@@ -1991,7 +2283,7 @@
                 renderPlansHighlight();
 
                 const offerMsg = offerActive ? ` • Offer: ${offerPercent}% OFF` : "";
-                alert(`✅ ${planNameToSave} save aur update ho gaya! Prize: Rs ${planPriceToSave}, Videos: ${videosVal}, Per Video: Rs ${perVideoVal}, Per Day: Rs ${perDayVal}${offerMsg}`);
+                alert(`✅ ${planNameToSave} save aur update ho gaya! Prize: Rs ${planPriceToSave}, Videos: ${videosVal}, Per Video: Rs ${perVideoVal}, 24h: Rs ${perDayVal}${offerMsg}`);
                 openRewardsPlansView();
             } catch (e) {
                 console.error(e);
@@ -2202,12 +2494,13 @@
         window.addEventListener('DOMContentLoaded', async () => {
             await loadPlansConfigFromDB();
             await loadDepositConfigFromDB();
-            const savedPhone = sessionStorage.getItem('acm_user_phone');
+            const savedPhone = getSavedSessionPhone();
             if (savedPhone) {
                 try {
                     const userSnap = await getDoc(doc(db, "users", savedPhone));
                     if (userSnap.exists()) {
                         currentSession = userSnap.data();
+                        savePersistentSession(savedPhone);
                         enterAppDashboard();
                         return;
                     }
