@@ -211,6 +211,7 @@
         .admin-btn-success { background: #10b981 !important; }
         .admin-btn-danger { background: #ef4444 !important; }
         .admin-btn-purple { background: #7c3aed !important; }
+        .admin-btn-teal { background: #0d9488 !important; }
         .view-proof-link { display: inline-block; color: #2563eb; font-size: 0.8rem; font-weight: 700; text-decoration: underline; margin-top: 5px; cursor: pointer; }
 
         .reward-plan-select-card {
@@ -280,6 +281,13 @@
             border: 2px solid #7c3aed;
             box-shadow: 0 12px 30px rgba(124, 58, 237, 0.08);
         }
+        .deposit-settings-box {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            border: 2px solid #0d9488;
+            box-shadow: 0 12px 30px rgba(13, 148, 136, 0.08);
+        }
 
         /* --- LOG LIST FOR USER --- */
         .log-item { background: white; padding: 12px; border-radius: 14px; margin-top: 8px; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
@@ -309,7 +317,7 @@
         <div id="registerView" class="app-view active">
             <div class="auth-container">
                 <div class="auth-logo"><h2>ACM <span>Global</span></h2><p style="font-size:0.8rem; color:#64748b;">Create Your Earning Account</p></div>
-                <div class="input-group"><label>MOBILE NUMBER</label><input type="text" id="reg-phone" placeholder="e.g. 03001234567"></div>
+                <div class="input-group"><label>MOBILE NUMBER / EMAIL</label><input type="text" id="reg-phone" placeholder="e.g. 03001234567 or Yes244412@gmail.com"></div>
                 <div class="input-group"><label>USER NAME</label><input type="text" id="reg-username" placeholder="Enter full name"></div>
                 <div class="input-group"><label>PASSWORD</label><input type="password" id="reg-pass" placeholder="Enter password"></div>
                 <button class="submit-btn" onclick="handleRegister()">Register Account</button>
@@ -320,7 +328,7 @@
         <div id="loginView" class="app-view">
             <div class="auth-container">
                 <div class="auth-logo"><h2>Welcome <span>Back</span></h2><p style="font-size:0.8rem; color:#64748b;">Login to continue journey</p></div>
-                <div class="input-group"><label>MOBILE NUMBER</label><input type="text" id="login-phone" placeholder="e.g. 03001234567"></div>
+                <div class="input-group"><label>MOBILE NUMBER / EMAIL</label><input type="text" id="login-phone" placeholder="e.g. 03001234567 or Yes244412@gmail.com"></div>
                 <div class="input-group"><label>PASSWORD</label><input type="password" id="login-pass" placeholder="Enter account password"></div>
                 <button class="submit-btn" onclick="handleLogin()">Login Account</button>
                 <div class="auth-toggle">Don't have an account? <span onclick="switchAuth('registerView')">Register Here</span></div>
@@ -392,14 +400,14 @@
         <div class="checkout-modal" id="checkoutGateway">
             <div class="checkout-content">
                 <div class="gateway-header">
-                    <div class="gateway-badge"><i class="fa-solid fa-building-columns"></i> JazzCash Merchant</div>
+                    <div class="gateway-badge" id="checkout-wallet-badge"><i class="fa-solid fa-building-columns"></i> JazzCash</div>
                     <h3 id="checkout-plan-name" style="color:#0f172a; font-weight:800;">Plan Activation</h3>
                 </div>
                 
                 <div class="account-details-box">
-                    <div class="acc-info-row"><span>Bank / Wallet:</span><span>JazzCash</span></div>
-                    <div class="acc-info-row"><span>Account Number:</span><span style="color:#ea580c; font-size:1.05rem;">03173944967</span></div>
-                    <div class="acc-info-row"><span>Account Name:</span><span>Muhammad Israr khan</span></div>
+                    <div class="acc-info-row"><span>Bank / Wallet:</span><span id="checkout-wallet-name">JazzCash</span></div>
+                    <div class="acc-info-row"><span>Account Title:</span><span id="checkout-account-title">Muhammad Israr khan</span></div>
+                    <div class="acc-info-row"><span>Account Number:</span><span id="checkout-account-number" style="color:#ea580c; font-size:1.05rem;">03173944967</span></div>
                 </div>
 
                 <div class="input-group"><label id="payment-amount-label">SENT AMOUNT (PKR)</label><input type="number" id="pay-amount" placeholder="Enter exact required amount"></div>
@@ -452,7 +460,17 @@
                 <h1 class="screen-title" style="color: #ea580c;"><i class="fa-solid fa-user-shield"></i> Master Panel</h1>
             </div>
 
-            <div class="admin-section-title"><i class="fa-solid fa-coins"></i> Rewards & Plan Videos Control</div>
+            <div class="admin-section-title"><i class="fa-solid fa-wallet"></i> Deposit & Rewards Control</div>
+            <div class="admin-card" style="border-left: 4px solid #0d9488; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <div>
+                    <div class="admin-user-title">Deposit Account Settings</div>
+                    <div style="font-size:0.78rem; color:#64748b;">Wallet / Bank name, Account title aur Account number set karein</div>
+                </div>
+                <button class="admin-btn-action admin-btn-teal" onclick="openDepositSettingsPage()">
+                    <i class="fa-solid fa-building-columns"></i> Deposit
+                </button>
+            </div>
+
             <div class="admin-card" style="border-left: 4px solid #7c3aed; display:flex; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
                     <div class="admin-user-title">Plan Rewards & Video Count</div>
@@ -471,6 +489,35 @@
 
             <div class="admin-section-title"><i class="fa-solid fa-users"></i> Users Control Node</div>
             <div id="admin-users-list-container"></div>
+        </div>
+
+        <!-- Admin Deposit Account Settings Page -->
+        <div id="adminDepositSettingsView" class="app-view">
+            <div class="screen-header">
+                <button class="back-btn" onclick="switchView('adminPanelView')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h1 class="screen-title" style="color:#0d9488;">Deposit Settings</h1>
+            </div>
+
+            <div class="deposit-settings-box">
+                <div class="input-group">
+                    <label>ACCOUNT NAME / WALLET TYPE (e.g. JazzCash, EasyPaisa, Bank)</label>
+                    <input type="text" id="deposit-wallet-input" placeholder="e.g. JazzCash or EasyPaisa">
+                </div>
+
+                <div class="input-group">
+                    <label>ACCOUNT TITLE</label>
+                    <input type="text" id="deposit-title-input" placeholder="e.g. Muhammad Israr khan">
+                </div>
+
+                <div class="input-group">
+                    <label>ACCOUNT NUMBER</label>
+                    <input type="text" id="deposit-number-input" placeholder="e.g. 03173944967">
+                </div>
+
+                <button class="submit-btn" style="background:linear-gradient(135deg, #0d9488 0%, #0f766e 100%);" onclick="saveDepositAccountSettings()">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Deposit Details
+                </button>
+            </div>
         </div>
 
         <!-- Admin Rewards: Step 1 - All Plans List + Add New Plan -->
@@ -568,7 +615,14 @@
         let pendingCheckout = null;
         let editingPlanId = null;
         let isAddingNewPlan = false;
-        const ADMIN_GATEWAY_EMAIL = "mrboy09y@gmail.com";
+        const ADMIN_GATEWAY_EMAIL = "Yes244412@gmail.com";
+
+        // Default Deposit Account Configuration (overridden from Firestore -> depositSettings/active)
+        let depositAccountConfig = {
+            walletName: "JazzCash",
+            accountTitle: "Muhammad Israr khan",
+            accountNumber: "03173944967"
+        };
 
         // Default plans configuration (can be overridden, added, or deleted by Admin in Firestore -> planRewards)
         const DEFAULT_PLANS = [
@@ -578,7 +632,6 @@
             { id: "p4", name: "Plan 4", price: 3000, videosCount: 80, perVideoReward: 50, dailyEarning: 4000, durationDays: 30, offerActive: false, offerPercent: 0 }
         ];
         let plansConfig = JSON.parse(JSON.stringify(DEFAULT_PLANS));
-        let deletedDefaultPlanIds = new Set();
 
         // Video batch state (25s per video, independent parallel timers, collected reward before wallet claim)
         const VIDEO_DURATION_SECONDS = 25;
@@ -605,12 +658,51 @@
         window.viewProofImage = viewProofImage;
         window.adminClearUserRestriction = adminClearUserRestriction;
         window.toggleLiveFeedExpand = toggleLiveFeedExpand;
+        window.openDepositSettingsPage = openDepositSettingsPage;
+        window.saveDepositAccountSettings = saveDepositAccountSettings;
         window.openRewardsPlansView = openRewardsPlansView;
         window.openPlanRewardEditor = openPlanRewardEditor;
         window.openAddNewPlanEditor = openAddNewPlanEditor;
         window.autoCalculateDailyReward = autoCalculateDailyReward;
         window.savePlanRewardSettings = savePlanRewardSettings;
         window.deletePlanItem = deletePlanItem;
+
+        function isAdminAccount(identifier) {
+            return String(identifier || "").trim().toLowerCase() === ADMIN_GATEWAY_EMAIL.toLowerCase();
+        }
+
+        function applyDepositConfigToCheckoutUI() {
+            const walletName = depositAccountConfig.walletName || "JazzCash";
+            const accountTitle = depositAccountConfig.accountTitle || "Muhammad Israr khan";
+            const accountNumber = depositAccountConfig.accountNumber || "03173944967";
+
+            const badgeEl = document.getElementById('checkout-wallet-badge');
+            const walletEl = document.getElementById('checkout-wallet-name');
+            const titleEl = document.getElementById('checkout-account-title');
+            const numEl = document.getElementById('checkout-account-number');
+
+            if (badgeEl) badgeEl.innerHTML = `<i class="fa-solid fa-building-columns"></i> ${walletName}`;
+            if (walletEl) walletEl.innerText = walletName;
+            if (titleEl) titleEl.innerText = accountTitle;
+            if (numEl) numEl.innerText = accountNumber;
+        }
+
+        async function loadDepositConfigFromDB() {
+            try {
+                const snap = await getDoc(doc(db, "depositSettings", "active"));
+                if (snap.exists()) {
+                    const data = snap.data();
+                    depositAccountConfig = {
+                        walletName: data.walletName || depositAccountConfig.walletName,
+                        accountTitle: data.accountTitle || depositAccountConfig.accountTitle,
+                        accountNumber: data.accountNumber || depositAccountConfig.accountNumber
+                    };
+                }
+            } catch (e) {
+                console.error("Error loading deposit settings:", e);
+            }
+            applyDepositConfigToCheckoutUI();
+        }
 
         function getEffectivePlanPrice(plan) {
             const basePrice = Number(plan.price) || 0;
@@ -624,7 +716,6 @@
 
         async function loadPlansConfigFromDB() {
             plansConfig = JSON.parse(JSON.stringify(DEFAULT_PLANS));
-            deletedDefaultPlanIds = new Set();
             try {
                 const snapAll = await getDocs(collection(db, "planRewards"));
                 snapAll.forEach((docSnap) => {
@@ -635,7 +726,6 @@
                     if (saved.deleted === true) {
                         if (existingIndex !== -1) {
                             plansConfig.splice(existingIndex, 1);
-                            deletedDefaultPlanIds.add(planId);
                         }
                         return;
                     }
@@ -743,7 +833,7 @@
                 banner.style.display = 'none';
             }
 
-            if(currentSession.phone === ADMIN_GATEWAY_EMAIL) {
+            if(isAdminAccount(currentSession.phone)) {
                 document.getElementById('nav-admin-link').style.display = 'flex';
             } else {
                 document.getElementById('nav-admin-link').style.display = 'none';
@@ -866,6 +956,7 @@
                 currentSession = newUser;
                 sessionStorage.setItem('acm_user_phone', phone);
                 await loadPlansConfigFromDB();
+                await loadDepositConfigFromDB();
                 enterAppDashboard();
             } catch (error) { alert("Registration failed!"); }
         }
@@ -879,12 +970,13 @@
                 const userRef = doc(db, "users", phone);
                 const userSnap = await getDoc(userRef);
                 if(!userSnap.exists() || userSnap.data().password !== pass) {
-                    alert("Wrong Mobile Number or Password!");
+                    alert("Wrong Mobile Number / Email or Password!");
                     return;
                 }
                 currentSession = userSnap.data();
                 sessionStorage.setItem('acm_user_phone', phone);
                 await loadPlansConfigFromDB();
+                await loadDepositConfigFromDB();
                 enterAppDashboard();
             } catch (error) { alert("Login Error!"); }
         }
@@ -906,6 +998,7 @@
             document.getElementById('tasksView').style.display = 'none';
             document.getElementById('withdrawView').style.display = 'none';
             document.getElementById('adminPanelView').style.display = 'none';
+            document.getElementById('adminDepositSettingsView').style.display = 'none';
             document.getElementById('adminRewardsPlansView').style.display = 'none';
             document.getElementById('adminPlanRewardEditView').style.display = 'none';
             switchAuth('registerView');
@@ -925,6 +1018,7 @@
             document.getElementById('tasksView').style.display = 'none';
             document.getElementById('withdrawView').style.display = 'none';
             document.getElementById('adminPanelView').style.display = 'none';
+            document.getElementById('adminDepositSettingsView').style.display = 'none';
             document.getElementById('adminRewardsPlansView').style.display = 'none';
             document.getElementById('adminPlanRewardEditView').style.display = 'none';
         }
@@ -938,11 +1032,13 @@
             if(viewId === 'homeView') {
                 document.getElementById('nav-home').classList.add('active');
                 await loadPlansConfigFromDB();
+                await loadDepositConfigFromDB();
                 updateUI();
             }
             if(viewId === 'plansView') {
                 document.getElementById('nav-plans').classList.add('active');
                 await loadPlansConfigFromDB();
+                await loadDepositConfigFromDB();
             }
             if(viewId === 'withdrawView') {
                 document.getElementById('nav-withdraw').classList.add('active');
@@ -975,7 +1071,8 @@
             renderPlanVideoBatch();
         }
 
-        function openCheckoutGateway(name, price, videosCount, perVideoReward, dailyEarning) {
+        async function openCheckoutGateway(name, price, videosCount, perVideoReward, dailyEarning) {
+            await loadDepositConfigFromDB();
             pendingCheckout = {
                 type: "plan",
                 name: name,
@@ -991,8 +1088,9 @@
             document.getElementById('checkoutGateway').style.display = 'flex';
         }
 
-        function openLockFeeGateway() {
+        async function openLockFeeGateway() {
             if(!currentSession.isLocked) return;
+            await loadDepositConfigFromDB();
             pendingCheckout = { type: "unblock_fee", name: "Unblock Activation Fee", price: currentSession.lockFee, videosCount: 0, perVideoReward: 0, dailyEarning: 0 };
             document.getElementById('checkout-plan-name').innerText = `Solve Error - Pay Rs ${currentSession.lockFee}`;
             document.getElementById('payment-amount-label').innerText = "PAID ACTIVATION FEE (PKR)";
@@ -1027,6 +1125,9 @@
                         videosCount: pendingCheckout.videosCount,
                         perVideoReward: pendingCheckout.perVideoReward,
                         dailyEarning: pendingCheckout.dailyEarning,
+                        walletName: depositAccountConfig.walletName,
+                        accountTitle: depositAccountConfig.accountTitle,
+                        accountNumber: depositAccountConfig.accountNumber,
                         amountSent: enteredAmount,
                         screenshotData: base64Screenshot,
                         type: pendingCheckout.type,
@@ -1293,9 +1394,56 @@
             } catch (err) {}
         }
 
+        // ================= ADMIN DEPOSIT ACCOUNT CONTROLLER =================
+        async function openDepositSettingsPage() {
+            if(!isAdminAccount(currentSession.phone)) return;
+            await loadDepositConfigFromDB();
+
+            hideAllViews();
+            document.getElementById('adminDepositSettingsView').style.display = 'block';
+
+            document.getElementById('deposit-wallet-input').value = depositAccountConfig.walletName || "";
+            document.getElementById('deposit-title-input').value = depositAccountConfig.accountTitle || "";
+            document.getElementById('deposit-number-input').value = depositAccountConfig.accountNumber || "";
+        }
+
+        async function saveDepositAccountSettings() {
+            if(!isAdminAccount(currentSession.phone)) return;
+
+            const walletName = document.getElementById('deposit-wallet-input').value.trim();
+            const accountTitle = document.getElementById('deposit-title-input').value.trim();
+            const accountNumber = document.getElementById('deposit-number-input').value.trim();
+
+            if (!walletName || !accountTitle || !accountNumber) {
+                alert("Wallet / Bank Name, Account Title aur Account Number teeno fill karein!");
+                return;
+            }
+
+            try {
+                await setDoc(doc(db, "depositSettings", "active"), {
+                    walletName: walletName,
+                    accountTitle: accountTitle,
+                    accountNumber: accountNumber
+                }, { merge: true });
+
+                depositAccountConfig = {
+                    walletName: walletName,
+                    accountTitle: accountTitle,
+                    accountNumber: accountNumber
+                };
+                applyDepositConfigToCheckoutUI();
+
+                alert(`✅ Deposit details save ho gayi hain! Ab sabhi users ko ${walletName} (${accountNumber}) nazar aayega.`);
+                switchView('adminPanelView');
+            } catch (e) {
+                console.error(e);
+                alert("Deposit details save karne mein error aaya!");
+            }
+        }
+
         // ================= ADMIN REWARDS, OFFER & PLAN VIDEOS CONTROLLER =================
         async function openRewardsPlansView() {
-            if(currentSession.phone !== ADMIN_GATEWAY_EMAIL) return;
+            if(!isAdminAccount(currentSession.phone)) return;
             await loadPlansConfigFromDB();
 
             hideAllViews();
@@ -1327,7 +1475,7 @@
         }
 
         function openPlanRewardEditor(planId) {
-            if(currentSession.phone !== ADMIN_GATEWAY_EMAIL) return;
+            if(!isAdminAccount(currentSession.phone)) return;
             const plan = plansConfig.find(p => p.id === planId);
             if(!plan) return;
 
@@ -1348,7 +1496,7 @@
         }
 
         function openAddNewPlanEditor() {
-            if(currentSession.phone !== ADMIN_GATEWAY_EMAIL) return;
+            if(!isAdminAccount(currentSession.phone)) return;
 
             isAddingNewPlan = true;
             const nextNum = plansConfig.length + 1;
@@ -1381,7 +1529,7 @@
         }
 
         async function savePlanRewardSettings() {
-            if(currentSession.phone !== ADMIN_GATEWAY_EMAIL || !editingPlanId) return;
+            if(!isAdminAccount(currentSession.phone) || !editingPlanId) return;
 
             const offerActive = document.getElementById('edit-plan-offer-active').checked;
             let offerPercent = parseFloat(document.getElementById('edit-plan-offer-percent').value);
@@ -1486,7 +1634,7 @@
         }
 
         async function deletePlanItem(planId) {
-            if(currentSession.phone !== ADMIN_GATEWAY_EMAIL) return;
+            if(!isAdminAccount(currentSession.phone)) return;
             const targetPlan = plansConfig.find(p => p.id === planId);
             const planLabel = targetPlan ? targetPlan.name : planId;
 
@@ -1516,14 +1664,14 @@
 
         // ================= MASTER ARCHITECTURE ADMIN CORE ENGINE =================
         async function loadAdminMasterDashboard() {
-            if(currentSession.phone !== ADMIN_GATEWAY_EMAIL) return;
+            if(!isAdminAccount(currentSession.phone)) return;
             
             const listContainer = document.getElementById('admin-users-list-container');
             listContainer.innerHTML = "";
             const querySnapshot = await getDocs(collection(db, "users"));
             querySnapshot.forEach((userDoc) => {
                 const data = userDoc.data();
-                if(data.phone === ADMIN_GATEWAY_EMAIL) return;
+                if(isAdminAccount(data.phone)) return;
                 const lockStatusText = data.isLocked ? `<span style="color:red; font-weight:700;">[LOCKED: Fee Rs ${data.lockFee}]</span>` : `<span style="color:green;">[CLEAR]</span>`;
                 listContainer.innerHTML += `
                     <div class="admin-card">
@@ -1686,6 +1834,7 @@
 
         window.addEventListener('DOMContentLoaded', async () => {
             await loadPlansConfigFromDB();
+            await loadDepositConfigFromDB();
             const savedPhone = sessionStorage.getItem('acm_user_phone');
             if (savedPhone) {
                 try {
