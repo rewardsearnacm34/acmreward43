@@ -1483,6 +1483,8 @@
         let activeAdminSessions = [];
         let allAdminUsersCache = [];
         let selectedAdminUserFilter = "all";
+        let isSubmittingDepositLock = false;
+        let isSubmittingWithdrawLock = false;
 
         const ADMIN_GATEWAY_EMAIL = "Yes244412@gmail.com";
         const SESSION_STORAGE_KEY = "acm_persistent_session_phone";
@@ -2310,12 +2312,6 @@
             }
         }
 
-        setInterval(() => {
-            if(document.getElementById('homeView').style.display === 'block') {
-                generateLiveMockWithdrawals();
-            }
-        }, 20000);
-
         function switchAuth(targetView) {
             document.getElementById('registerView').classList.remove('active');
             document.getElementById('loginView').classList.remove('active');
@@ -2688,7 +2684,7 @@
         }
 
         async function submitDepositToAdminQueue() {
-            if (!pendingCheckout) return;
+            if (!pendingCheckout || isSubmittingDepositLock) return;
             await refreshUserPendingFlags();
             if (hasPendingDepositOrFee) {
                 alert("A pending request already exists for your account.");
@@ -2710,42 +2706,48 @@
                 return;
             }
 
+            isSubmittingDepositLock = true;
             const submitBtn = document.getElementById('submit-deposit-btn');
             if (submitBtn) submitBtn.disabled = true;
 
             const chosenWallet = depositAccountsList[selectedCheckoutWalletIndex] || DEFAULT_DEPOSIT_ACCOUNTS[0];
+            const snapshotCheckout = { ...pendingCheckout };
+            const uniqueNonce = `dep_${currentSession.phone}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
             const reader = new FileReader();
             reader.onloadend = async function () {
                 const base64Screenshot = reader.result;
                 try {
                     await addDoc(collection(db, "deposits"), {
+                        requestNonce: uniqueNonce,
+                        createdAt: Date.now(),
                         userPhone: currentSession.phone,
                         username: currentSession.username,
-                        planName: pendingCheckout.name,
-                        planPrice: pendingCheckout.price,
-                        videosCount: pendingCheckout.videosCount,
-                        perVideoReward: pendingCheckout.perVideoReward,
-                        dailyEarning: pendingCheckout.dailyEarning,
+                        planName: snapshotCheckout.name,
+                        planPrice: snapshotCheckout.price,
+                        videosCount: snapshotCheckout.videosCount,
+                        perVideoReward: snapshotCheckout.perVideoReward,
+                        dailyEarning: snapshotCheckout.dailyEarning,
                         walletName: chosenWallet.walletName,
                         accountTitle: chosenWallet.accountTitle,
                         accountNumber: chosenWallet.accountNumber,
                         amountSent: enteredAmount,
                         screenshotData: base64Screenshot,
-                        type: pendingCheckout.type,
+                        type: snapshotCheckout.type,
                         status: "pending"
                     });
                     hasPendingDepositOrFee = true;
                     closeCheckoutGateway();
                     applyPendingStateLocks();
                     alert("Verification screenshot submitted. Your request is now pending review.");
-                    switchView('homeView');
+                    await switchView('homeView');
                 } catch (e) {
                     alert("Submission failed. Please try again.");
                 } finally {
+                    isSubmittingDepositLock = false;
                     if (submitBtn) submitBtn.disabled = false;
                 }
-            }
+            };
             reader.readAsDataURL(fileInput);
         }
 
@@ -2979,6 +2981,7 @@
         }
 
         async function submitWithdrawToAdminQueue() {
+            if (isSubmittingWithdrawLock) return;
             await refreshUserPendingFlags();
             if (hasPendingWithdrawal) {
                 alert("You already have a pending withdrawal request. Please wait until it is processed.");
@@ -3002,14 +3005,19 @@
             }
             if(amount > currentSession.balance) { alert("Insufficient wallet balance."); return; }
 
+            isSubmittingWithdrawLock = true;
             const withdrawBtn = document.getElementById('submit-withdraw-btn');
             if (withdrawBtn) withdrawBtn.disabled = true;
+
+            const uniqueNonce = `wit_${currentSession.phone}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
             try {
                 currentSession.balance = parseFloat((currentSession.balance - amount).toFixed(2));
                 await saveCurrentSessionToDatabase();
 
                 await addDoc(collection(db, "withdrawals"), {
+                    requestNonce: uniqueNonce,
+                    createdAt: Date.now(),
                     userPhone: currentSession.phone,
                     username: currentSession.username,
                     accountHolderName: holderName,
@@ -3026,33 +3034,72 @@
                 document.getElementById('acc-holder-name').value = "";
                 document.getElementById('acc-num').value = "";
                 document.getElementById('amount').value = "";
-                switchView('homeView');
+                await switchView('homeView');
             } catch (e) {
                 alert("Failed to submit withdrawal request.");
             } finally {
+                isSubmittingWithdrawLock = false;
                 if (withdrawBtn && !hasPendingWithdrawal) withdrawBtn.disabled = false;
             }
         }
 
         async function loadUserTransactionLogs() {
             const container = document.getElementById('user-history-logs-box');
+            if (!container || !currentSession) return;
             container.innerHTML = "";
 
             try {
-                const depSnap = await getDocs(collection(db, "deposits"));
+                const [depSnap, witSnap] = await Promise.all([
+                    getDocs(collection(db, "deposits")),
+                    getDocs(collection(db, "withdrawals"))
+                ]);
+
+                const userLogs = [];
+                const seenIds = new Set();
+
                 depSnap.forEach(d => {
+                    if (seenIds.has(d.id)) return;
+                    seenIds.add(d.id);
                     const data = d.data();
-                    if(data.userPhone === currentSession.phone) {
-                        container.innerHTML += `<div class="log-item"><div><b>${data.planName}</b><br><small>Rs ${data.amountSent}</small></div><span class="status-badge status-${data.status}">${data.status.toUpperCase()}</span></div>`;
+                    if (data && data.userPhone === currentSession.phone && data.status) {
+                        userLogs.push({
+                            id: d.id,
+                            title: data.planName || "Plan Deposit",
+                            amount: data.amountSent ?? data.planPrice ?? 0,
+                            status: String(data.status).toLowerCase(),
+                            createdAt: Number(data.createdAt) || 0
+                        });
                     }
                 });
-                const witSnap = await getDocs(collection(db, "withdrawals"));
+
                 witSnap.forEach(w => {
+                    if (seenIds.has(w.id)) return;
+                    seenIds.add(w.id);
                     const data = w.data();
-                    if(data.userPhone === currentSession.phone) {
-                        container.innerHTML += `<div class="log-item"><div><b>${data.method} Withdraw</b><br><small>Rs ${data.amount}</small></div><span class="status-badge status-${data.status}">${data.status.toUpperCase()}</span></div>`;
+                    if (data && data.userPhone === currentSession.phone && data.status) {
+                        userLogs.push({
+                            id: w.id,
+                            title: `${data.method || "Wallet"} Withdraw`,
+                            amount: data.amount ?? 0,
+                            status: String(data.status).toLowerCase(),
+                            createdAt: Number(data.createdAt) || 0
+                        });
                     }
                 });
+
+                userLogs.sort((a, b) => b.createdAt - a.createdAt);
+
+                if (!userLogs.length) {
+                    container.innerHTML = `<p style="font-size:0.8rem; color:#64748b; margin-top:6px;">No real transaction requests submitted yet.</p>`;
+                    return;
+                }
+
+                container.innerHTML = userLogs.map(item => `
+                    <div class="log-item" data-log-id="${item.id}">
+                        <div><b>${item.title}</b><br><small>Rs ${item.amount}</small></div>
+                        <span class="status-badge status-${item.status}">${item.status.toUpperCase()}</span>
+                    </div>
+                `).join("");
             } catch (err) {}
         }
 
@@ -3562,7 +3609,7 @@
                     return;
                 }
                 const depData = depSnap.data();
-                await updateDoc(depRef, { status: actionStatus });
+                await updateDoc(depRef, { status: actionStatus, processedAt: Date.now() });
 
                 if(actionStatus === "approved") {
                     const userRef = doc(db, "users", depData.userPhone);
@@ -3619,7 +3666,7 @@
                     return;
                 }
                 const witData = witSnap.data();
-                await updateDoc(witRef, { status: actionStatus });
+                await updateDoc(witRef, { status: actionStatus, processedAt: Date.now() });
 
                 const userRef = doc(db, "users", witData.userPhone);
                 const userSnap = await getDoc(userRef);
