@@ -15,7 +15,24 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        input, textarea, select {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+            -webkit-touch-callout: default;
+        }
         body {
             background:
                 radial-gradient(circle at 10% 8%, rgba(99, 102, 241, 0.16) 0%, transparent 42%),
@@ -213,7 +230,7 @@
         .stat-card .label { font-size: 0.6rem; color: #64748b; font-weight: 800; margin-bottom: 5px; letter-spacing: 0.3px; }
         .stat-card .value { font-size: 0.95rem; font-weight: 800; color: #0f172a; word-break: break-all; }
 
-        .actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+        .actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
         .action-card {
             border-radius: 24px;
             padding: 20px 10px;
@@ -232,6 +249,79 @@
         .bg-deposit { background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); }
         .bg-withdraw { background: linear-gradient(135deg, #059669 0%, #34d399 100%); }
         .bg-task { background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%); }
+
+        /* --- REFERRAL BOX ON HOME --- */
+        .referral-box-card {
+            background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
+            border: 1.5px solid #c7d2fe;
+            border-radius: 24px;
+            padding: 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.08);
+        }
+        .referral-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 8px;
+        }
+        .referral-box-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #1e1b4b;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .referral-bonus-pill {
+            background: #dcfce7;
+            color: #047857;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .referral-link-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .referral-link-display {
+            flex: 1;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #334155;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .referral-copy-btn {
+            background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .referral-info-note {
+            background: rgba(255, 255, 255, 0.85);
+            border-left: 3px solid #4f46e5;
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 0.75rem;
+            line-height: 1.45;
+            color: #475569;
+            font-weight: 600;
+        }
 
         /* --- CLICKABLE LIVE WITHDRAWAL FEED --- */
         .live-feed-box { 
@@ -645,6 +735,39 @@
         .admin-card { background: white; border-radius: 22px; padding: 15px; margin-bottom: 12px; border: 1px solid #cbd5e1; box-shadow: 0 8px 20px rgba(15,23,42,0.03); }
         .admin-user-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
         .admin-user-title { font-weight: 800; color: #0f172a; font-size: 1rem; }
+        .user-index-badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4f46e5;
+            border: 1px solid #c7d2fe;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 8px;
+            margin-right: 6px;
+        }
+        .user-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .user-filter-chip {
+            background: #ffffff;
+            color: #334155;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .user-filter-chip.active {
+            background: #4f46e5;
+            color: #ffffff;
+            border-color: #4f46e5;
+        }
         .delete-user-btn {
             background: #fee2e2;
             color: #dc2626;
@@ -880,6 +1003,7 @@
                 <div class="input-group"><label>MOBILE NUMBER OR EMAIL</label><input type="text" id="reg-phone" placeholder="0300000000"></div>
                 <div class="input-group"><label>FULL NAME</label><input type="text" id="reg-username" placeholder="Enter your name"></div>
                 <div class="input-group"><label>PASSWORD</label><input type="password" id="reg-pass" placeholder="Enter password"></div>
+                <div class="input-group"><label>REFERRAL CODE (OPTIONAL)</label><input type="text" id="reg-ref-code" placeholder="Enter inviter reference code"></div>
                 <button class="submit-btn" onclick="handleRegister()">Register Account</button>
                 <div class="auth-toggle">Already have an account? <span onclick="switchAuth('loginView')">Login Now</span></div>
             </div>
@@ -945,6 +1069,22 @@
                 <div class="action-card bg-deposit" onclick="switchView('plansView')"><i class="fa-solid fa-wallet"></i><span>DEPOSIT</span></div>
                 <div class="action-card bg-withdraw" onclick="switchView('withdrawView')"><i class="fa-solid fa-money-bill-transfer"></i><span>WITHDRAW</span></div>
                 <div class="action-card bg-task" onclick="checkPlanBeforeTasks()"><i class="fa-solid fa-circle-play"></i><span>TASK VIDEO</span></div>
+            </div>
+
+            <div class="referral-box-card">
+                <div class="referral-box-header">
+                    <div class="referral-box-title"><i class="fa-solid fa-user-plus" style="color:#4f46e5;"></i> Referral Link</div>
+                    <span class="referral-bonus-pill" id="home-referral-bonus-badge">Bonus: Rs 0</span>
+                </div>
+                <div class="referral-link-row">
+                    <div class="referral-link-display" id="user-referral-link-text">Loading referral link...</div>
+                    <button type="button" class="referral-copy-btn" onclick="copyUserReferralLink()">
+                        <i class="fa-solid fa-link"></i> Share
+                    </button>
+                </div>
+                <div class="referral-info-note">
+                    <strong>How & When You Get Bonus:</strong> Share your referral link with friends. You will receive your referral bonus in your main balance only after a member registers through your link and activates a paid plan. Creating an account without activating a plan does not trigger a bonus.
+                </div>
             </div>
 
             <div class="live-feed-box" id="live-feed-card" onclick="toggleLiveFeedExpand()">
@@ -1143,6 +1283,17 @@
                     <i class="fa-solid fa-shield-halved"></i> Security
                 </button>
             </div>
+
+            <div class="admin-card" style="border-left: 4px solid #2563eb;">
+                <div class="admin-user-title"><i class="fa-solid fa-user-plus" style="color:#2563eb;"></i> Referral Bonus Amount (PKR)</div>
+                <div style="font-size:0.78rem; color:#64748b; margin-top:2px;">Awarded to inviter only after referred user activates a plan</div>
+                <div class="admin-action-row">
+                    <input type="number" class="admin-input-small" id="admin-referral-bonus-input" min="0" step="1" placeholder="e.g. 200">
+                    <button type="button" class="admin-btn-action" onclick="saveReferralBonusSetting()">
+                        <i class="fa-solid fa-check"></i> Save Bonus
+                    </button>
+                </div>
+            </div>
             
             <div class="admin-section-title"><i class="fa-solid fa-hourglass-half"></i> Pending Plan Deposits & Restriction Fees</div>
             <div id="admin-deposits-queue"></div>
@@ -1151,6 +1302,14 @@
             <div id="admin-withdrawals-queue"></div>
 
             <div class="admin-section-title"><i class="fa-solid fa-users"></i> Users Control Node</div>
+            <div class="user-filter-bar" id="admin-user-filter-bar">
+                <button type="button" class="user-filter-chip active" data-filter="all" onclick="setAdminUserFilter('all')">All</button>
+                <button type="button" class="user-filter-chip" data-filter="Plan 1" onclick="setAdminUserFilter('Plan 1')">Plan 1</button>
+                <button type="button" class="user-filter-chip" data-filter="Plan 2" onclick="setAdminUserFilter('Plan 2')">Plan 2</button>
+                <button type="button" class="user-filter-chip" data-filter="Plan 3" onclick="setAdminUserFilter('Plan 3')">Plan 3</button>
+                <button type="button" class="user-filter-chip" data-filter="Plan 4" onclick="setAdminUserFilter('Plan 4')">Plan 4</button>
+                <button type="button" class="user-filter-chip" data-filter="no_plan" onclick="setAdminUserFilter('no_plan')">No Plan</button>
+            </div>
             <div id="admin-users-list-container"></div>
         </div>
 
@@ -1319,8 +1478,11 @@
         let hasPendingDepositOrFee = false;
         let hasPendingWithdrawal = false;
         let minimumWithdrawalAmount = 2000;
+        let referralBonusAmount = 200;
         let isPrivateWebsiteMode = false;
         let activeAdminSessions = [];
+        let allAdminUsersCache = [];
+        let selectedAdminUserFilter = "all";
 
         const ADMIN_GATEWAY_EMAIL = "Yes244412@gmail.com";
         const SESSION_STORAGE_KEY = "acm_persistent_session_phone";
@@ -1369,6 +1531,7 @@
         window.handleLogout = handleLogout;
         window.adminUpdateUserBalance = adminUpdateUserBalance;
         window.adminDeleteUserAccount = adminDeleteUserAccount;
+        window.setAdminUserFilter = setAdminUserFilter;
         window.adminProcessDeposit = adminProcessDeposit;
         window.adminProcessWithdrawal = adminProcessWithdrawal;
         window.viewProofImage = viewProofImage;
@@ -1388,6 +1551,123 @@
         window.togglePrivateWebsiteMode = togglePrivateWebsiteMode;
         window.revokeAdminDeviceSession = revokeAdminDeviceSession;
         window.unlockPrivateSiteWithAdmin = unlockPrivateSiteWithAdmin;
+        window.saveReferralBonusSetting = saveReferralBonusSetting;
+        window.copyUserReferralLink = copyUserReferralLink;
+
+        // Disable copy and context menus globally while allowing text input
+        document.addEventListener('contextmenu', (e) => {
+            if (!e.target.closest('input, textarea, select')) {
+                e.preventDefault();
+            }
+        });
+        document.addEventListener('copy', (e) => {
+            if (!e.target.closest('input, textarea, select')) {
+                e.preventDefault();
+            }
+        });
+
+        function applyReferralParamFromURL() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const refCode = (params.get("ref") || "").trim();
+                if (refCode) {
+                    sessionStorage.setItem("acm_pending_ref_code", refCode);
+                    const refInput = document.getElementById("reg-ref-code");
+                    if (refInput && !refInput.value) {
+                        refInput.value = refCode;
+                    }
+                } else {
+                    const savedRef = sessionStorage.getItem("acm_pending_ref_code") || "";
+                    const refInput = document.getElementById("reg-ref-code");
+                    if (savedRef && refInput && !refInput.value) {
+                        refInput.value = savedRef;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function getUserReferralLink(userObj) {
+            if (!userObj || !userObj.phone) return "";
+            const baseUrl = `${window.location.origin}${window.location.pathname}`;
+            return `${baseUrl}?ref=${encodeURIComponent(userObj.phone)}`;
+        }
+
+        function copyUserReferralLink() {
+            if (!currentSession) return;
+            const link = getUserReferralLink(currentSession);
+            if (!link) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(link).then(() => {
+                    alert("Referral link copied.");
+                }).catch(() => {
+                    alert(link);
+                });
+            } else {
+                alert(link);
+            }
+        }
+
+        async function loadReferralBonusConfig() {
+            try {
+                const snap = await getDoc(doc(db, "referralSettings", "config"));
+                if (snap.exists() && typeof snap.data().bonusAmount === "number" && snap.data().bonusAmount >= 0) {
+                    referralBonusAmount = snap.data().bonusAmount;
+                }
+            } catch (e) {
+                console.error("Failed to load referral bonus config:", e);
+            }
+            const badgeEl = document.getElementById('home-referral-bonus-badge');
+            if (badgeEl) {
+                badgeEl.innerText = `Bonus: Rs ${Number(referralBonusAmount).toLocaleString()}`;
+            }
+            const adminInput = document.getElementById('admin-referral-bonus-input');
+            if (adminInput) {
+                adminInput.value = referralBonusAmount;
+            }
+        }
+
+        async function saveReferralBonusSetting() {
+            if (!currentSession || !isAdminAccount(currentSession.phone)) return;
+            const val = parseFloat(document.getElementById('admin-referral-bonus-input').value);
+            if (isNaN(val) || val < 0) {
+                alert("Please enter a valid referral bonus amount.");
+                return;
+            }
+            try {
+                referralBonusAmount = val;
+                await setDoc(doc(db, "referralSettings", "config"), { bonusAmount: referralBonusAmount }, { merge: true });
+                const badgeEl = document.getElementById('home-referral-bonus-badge');
+                if (badgeEl) {
+                    badgeEl.innerText = `Bonus: Rs ${Number(referralBonusAmount).toLocaleString()}`;
+                }
+                alert(`Referral bonus updated to Rs ${Number(referralBonusAmount).toLocaleString()}.`);
+            } catch (e) {
+                console.error(e);
+                alert("Failed to update referral bonus.");
+            }
+        }
+
+        async function rewardReferrerOnPlanActivation(referredUserData, referredUserPhone) {
+            const referrerPhone = (referredUserData && referredUserData.referredBy) ? String(referredUserData.referredBy).trim() : "";
+            if (!referrerPhone || referrerPhone === referredUserPhone) return;
+            if (referredUserData && referredUserData.referralBonusAwarded === true) return;
+
+            try {
+                await loadReferralBonusConfig();
+                if (referralBonusAmount <= 0) return;
+
+                const referrerRef = doc(db, "users", referrerPhone);
+                const referrerSnap = await getDoc(referrerRef);
+                if (!referrerSnap.exists()) return;
+
+                const referrerData = referrerSnap.data();
+                const updatedReferrerBalance = parseFloat((parseFloat(referrerData.balance || 0) + parseFloat(referralBonusAmount)).toFixed(2));
+                await updateDoc(referrerRef, { balance: updatedReferrerBalance });
+                await updateDoc(doc(db, "users", referredUserPhone), { referralBonusAwarded: true });
+            } catch (e) {
+                console.error("Failed to award referral bonus:", e);
+            }
+        }
 
         function isAdminAccount(identifier) {
             return String(identifier || "").trim().toLowerCase() === ADMIN_GATEWAY_EMAIL.toLowerCase();
@@ -1504,6 +1784,7 @@
                 document.getElementById('privateSiteLockOverlay').style.display = 'none';
                 await loadPlansConfigFromDB();
                 await loadDepositConfigFromDB();
+                await loadReferralBonusConfig();
                 await refreshUserPendingFlags();
                 enterAppDashboard();
             } catch (e) {
@@ -1927,6 +2208,15 @@
             document.getElementById('active-plans').innerText = currentSession.activePlanName ? currentSession.activePlanName : "None";
             document.getElementById('total-withdraw').innerText = Number(currentSession.total_withdraw || 0).toFixed(2);
             updateWithdrawLimitUI();
+
+            const refLinkEl = document.getElementById('user-referral-link-text');
+            if (refLinkEl) {
+                refLinkEl.innerText = getUserReferralLink(currentSession);
+            }
+            const refBadgeEl = document.getElementById('home-referral-bonus-badge');
+            if (refBadgeEl) {
+                refBadgeEl.innerText = `Bonus: Rs ${Number(referralBonusAmount).toLocaleString()}`;
+            }
             
             const banner = document.getElementById('dashboard-lock-banner');
             if(currentSession.isLocked === true) {
@@ -2037,6 +2327,7 @@
             const phone = document.getElementById('reg-phone').value.trim();
             const user = document.getElementById('reg-username').value.trim();
             const pass = document.getElementById('reg-pass').value.trim();
+            const rawRef = (document.getElementById('reg-ref-code').value || sessionStorage.getItem("acm_pending_ref_code") || "").trim();
 
             if(!user || !phone || !pass) { alert("Please fill in all fields."); return; }
 
@@ -2049,13 +2340,18 @@
                     return;
                 }
 
+                const referredByPhone = (rawRef && rawRef !== phone) ? rawRef : "";
+
                 let newUser = { 
                     username: user, phone: phone, password: pass, balance: 0.00, 
                     activePlanPrice: 0, activePlanName: "", dailyVideosLimit: 0,
                     perVideoReward: 50, dailyEarning: 0,
                     total_withdraw: 0, total_deposit: 0,
                     isLocked: false, lockReason: "", lockFee: 0,
-                    lastTaskCompletedAt: 0, lastTaskPlanName: ""
+                    lastTaskCompletedAt: 0, lastTaskPlanName: "",
+                    referredBy: referredByPhone,
+                    referralBonusAwarded: false,
+                    createdAt: Date.now()
                 };
 
                 await setDoc(userRef, newUser);
@@ -2066,6 +2362,7 @@
                 }
                 await loadPlansConfigFromDB();
                 await loadDepositConfigFromDB();
+                await loadReferralBonusConfig();
                 await refreshUserPendingFlags();
                 enterAppDashboard();
             } catch (error) { alert("Registration failed. Please try again."); }
@@ -2090,6 +2387,7 @@
                 }
                 await loadPlansConfigFromDB();
                 await loadDepositConfigFromDB();
+                await loadReferralBonusConfig();
                 await refreshUserPendingFlags();
                 enterAppDashboard();
             } catch (error) { alert("Login failed. Please try again."); }
@@ -2130,6 +2428,7 @@
                 }
                 await loadPlansConfigFromDB();
                 await loadDepositConfigFromDB();
+                await loadReferralBonusConfig();
                 await refreshUserPendingFlags();
 
                 document.getElementById('forgot-phone').value = "";
@@ -2206,6 +2505,7 @@
                 document.getElementById('nav-home').classList.add('active');
                 await loadPlansConfigFromDB();
                 await loadDepositConfigFromDB();
+                await loadReferralBonusConfig();
                 await refreshUserPendingFlags();
                 updateUI();
             }
@@ -2223,6 +2523,7 @@
             }
             if(viewId === 'adminPanelView') {
                 document.getElementById('nav-admin-link').classList.add('active');
+                await loadReferralBonusConfig();
                 loadAdminMasterDashboard();
             }
         }
@@ -3103,22 +3404,46 @@
         }
 
         // ================= MASTER ARCHITECTURE ADMIN CORE ENGINE =================
-        async function loadAdminMasterDashboard() {
-            if(!isAdminAccount(currentSession.phone)) return;
-            
+        function setAdminUserFilter(filterKey) {
+            selectedAdminUserFilter = filterKey;
+            document.querySelectorAll('#admin-user-filter-bar .user-filter-chip').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === filterKey);
+            });
+            renderFilteredAdminUsersList();
+        }
+
+        function renderFilteredAdminUsersList() {
             const listContainer = document.getElementById('admin-users-list-container');
-            listContainer.innerHTML = "";
-            const querySnapshot = await getDocs(collection(db, "users"));
-            querySnapshot.forEach((userDoc) => {
-                const data = userDoc.data();
-                if(isAdminAccount(data.phone)) return;
-                const lockStatusText = data.isLocked ? `<span style="color:red; font-weight:700;">[LOCKED: Fee Rs ${data.lockFee}]</span>` : `<span style="color:green;">[CLEAR]</span>`;
-                listContainer.innerHTML += `
+            if (!listContainer) return;
+
+            const filteredUsers = allAdminUsersCache.filter(data => {
+                const activePlan = String(data.activePlanName || "").trim();
+                const hasActivePlan = Boolean(activePlan) && Number(data.activePlanPrice || 0) > 0;
+
+                if (selectedAdminUserFilter === "all") return true;
+                if (selectedAdminUserFilter === "no_plan") return !hasActivePlan;
+                return activePlan.toLowerCase() === selectedAdminUserFilter.toLowerCase();
+            });
+
+            if (!filteredUsers.length) {
+                listContainer.innerHTML = `<div class="admin-card"><div style="font-size:0.82rem; color:#64748b;">No users found for this filter.</div></div>`;
+                return;
+            }
+
+            listContainer.innerHTML = filteredUsers.map((data, idx) => {
+                const lockStatusText = data.isLocked
+                    ? `<span style="color:red; font-weight:700;">[LOCKED: Fee Rs ${data.lockFee}]</span>`
+                    : `<span style="color:green;">[CLEAR]</span>`;
+                const planBadge = data.activePlanName && Number(data.activePlanPrice || 0) > 0
+                    ? `<span style="color:#4f46e5; font-weight:800;">${data.activePlanName}</span>`
+                    : `<span style="color:#64748b; font-weight:700;">No Plan</span>`;
+
+                return `
                     <div class="admin-card">
                         <div class="admin-user-header">
                             <div>
-                                <div class="admin-user-title">${data.username} ${lockStatusText}</div>
-                                <div style="font-size:0.8rem; color:#64748b;">Account: ${data.phone} | Wallet: Rs ${data.balance}</div>
+                                <div class="admin-user-title"><span class="user-index-badge">#${idx + 1}</span>${data.username} ${lockStatusText}</div>
+                                <div style="font-size:0.8rem; color:#64748b; margin-top:3px;">Account: ${data.phone} | Plan: ${planBadge} | Wallet: Rs ${data.balance}</div>
                             </div>
                             <button type="button" class="delete-user-btn" onclick="adminDeleteUserAccount('${data.phone}', '${String(data.username || "").replace(/'/g, "\\'")}')">
                                 <i class="fa-solid fa-trash"></i> Delete
@@ -3131,7 +3456,24 @@
                         </div>
                     </div>
                 `;
+            }).join("");
+        }
+
+        async function loadAdminMasterDashboard() {
+            if(!isAdminAccount(currentSession.phone)) return;
+            
+            allAdminUsersCache = [];
+            const querySnapshot = await getDocs(collection(db, "users"));
+            querySnapshot.forEach((userDoc, index) => {
+                const data = userDoc.data();
+                if(isAdminAccount(data.phone)) return;
+                allAdminUsersCache.push({
+                    ...data,
+                    _sortOrder: Number(data.createdAt) || index
+                });
             });
+            allAdminUsersCache.sort((a, b) => b._sortOrder - a._sortOrder);
+            renderFilteredAdminUsersList();
 
             const depContainer = document.getElementById('admin-deposits-queue');
             depContainer.innerHTML = "";
@@ -3247,6 +3589,7 @@
                             dailyEarning: finalDaily,
                             total_deposit: (userData.total_deposit || 0) + depData.planPrice
                         });
+                        await rewardReferrerOnPlanActivation(userData, depData.userPhone);
                         alert("Plan approved and activated.");
                     }
                 } else {
@@ -3328,9 +3671,11 @@
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
+            applyReferralParamFromURL();
             await loadSiteSecurityConfig();
             await loadPlansConfigFromDB();
             await loadDepositConfigFromDB();
+            await loadReferralBonusConfig();
             const savedPhone = getSavedSessionPhone();
             if (savedPhone) {
                 try {
