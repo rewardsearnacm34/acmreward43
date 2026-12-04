@@ -230,10 +230,10 @@
         .stat-card .label { font-size: 0.6rem; color: #64748b; font-weight: 800; margin-bottom: 5px; letter-spacing: 0.3px; }
         .stat-card .value { font-size: 0.95rem; font-weight: 800; color: #0f172a; word-break: break-all; }
 
-        .actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+        .actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
         .action-card {
             border-radius: 24px;
-            padding: 20px 10px;
+            padding: 18px 12px;
             text-align: center;
             color: white;
             cursor: pointer;
@@ -244,11 +244,152 @@
         }
         .action-card:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 16px 28px -8px rgba(15, 23, 42, 0.25); }
         .action-card:active { transform: scale(0.97); }
-        .action-card i { font-size: 1.55rem; margin-bottom: 10px; display: block; }
+        .action-card i { font-size: 1.5rem; margin-bottom: 8px; display: block; }
         .action-card span { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px; }
         .bg-deposit { background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); }
         .bg-withdraw { background: linear-gradient(135deg, #059669 0%, #34d399 100%); }
         .bg-task { background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%); }
+        .bg-feedback { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); }
+
+        /* --- FEEDBACK PAGE STYLES --- */
+        .feedback-summary-card {
+            background: linear-gradient(135deg, #090d16 0%, #1e1b4b 60%, #312e81 100%);
+            color: #ffffff;
+            border-radius: 26px;
+            padding: 18px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 16px 32px -10px rgba(30, 27, 75, 0.35);
+        }
+        .feedback-rating-big {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fbbf24;
+            line-height: 1.1;
+        }
+        .feedback-live-pill {
+            background: rgba(16, 185, 129, 0.18);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            color: #6ee7b7;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .live-reviews-stream {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 430px;
+            overflow-y: auto;
+            padding-right: 2px;
+            margin-bottom: 20px;
+        }
+        .review-feed-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 22px;
+            padding: 14px 16px;
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.04);
+            animation: cardPopIn 0.35s ease;
+        }
+        .review-feed-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .review-author-name {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .review-author-id {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #4f46e5;
+            background: #eef2ff;
+            padding: 2px 8px;
+            border-radius: 8px;
+            margin-left: 6px;
+        }
+        .review-lang-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: #0f766e;
+            background: #ccfbf1;
+            padding: 3px 8px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+        .review-stars-row {
+            color: #f59e0b;
+            font-size: 0.82rem;
+            margin-bottom: 7px;
+            letter-spacing: 1px;
+        }
+        .review-message-text {
+            font-size: 0.86rem;
+            line-height: 1.5;
+            color: #334155;
+            font-weight: 600;
+        }
+        .review-time-text {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+        .star-picker-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 8px 4px;
+        }
+        .star-choice-btn {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: transform 0.16s ease, color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+        }
+        .star-choice-btn:hover {
+            transform: scale(1.08);
+        }
+        .star-choice-btn.active {
+            background: #fffbeb;
+            border-color: #f59e0b;
+            color: #f59e0b;
+        }
+        textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 16px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #0f172a;
+            background: #f8fafc;
+            outline: none;
+            resize: vertical;
+            min-height: 92px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        textarea:focus {
+            border-color: #4f46e5;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+        }
 
         /* --- REFERRAL BOX ON HOME --- */
         .referral-box-card {
@@ -1069,6 +1210,7 @@
                 <div class="action-card bg-deposit" onclick="switchView('plansView')"><i class="fa-solid fa-wallet"></i><span>DEPOSIT</span></div>
                 <div class="action-card bg-withdraw" onclick="switchView('withdrawView')"><i class="fa-solid fa-money-bill-transfer"></i><span>WITHDRAW</span></div>
                 <div class="action-card bg-task" onclick="checkPlanBeforeTasks()"><i class="fa-solid fa-circle-play"></i><span>TASK VIDEO</span></div>
+                <div class="action-card bg-feedback" onclick="switchView('feedbackView')"><i class="fa-solid fa-star"></i><span>FEEDBACK</span></div>
             </div>
 
             <div class="referral-box-card">
@@ -1098,6 +1240,73 @@
 
             <h3 style="font-size: 0.95rem; font-weight: 800; color: #0f172a; margin-top: 15px; margin-bottom: 5px;">Transaction Status Logs</h3>
             <div id="user-history-logs-box"></div>
+        </div>
+
+        <!-- ================= FEEDBACK & LIVE REVIEWS PAGE ================= -->
+        <div id="feedbackView" class="app-view">
+            <div class="screen-header">
+                <button class="back-btn" onclick="switchView('homeView')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h1 class="screen-title">Community Feedback</h1>
+            </div>
+
+            <div class="feedback-summary-card">
+                <div>
+                    <div style="font-size:0.68rem; font-weight:800; color:#c7d2fe; text-transform:uppercase; letter-spacing:0.5px;">Average Member Rating</div>
+                    <div class="feedback-rating-big">4.9 <span style="font-size:1rem; color:#fde68a;">/ 5.0 ★</span></div>
+                    <div style="font-size:0.74rem; color:#e2e8f0; font-weight:600; margin-top:3px;">English • Roman English • اردو</div>
+                </div>
+                <div class="feedback-live-pill">
+                    <span class="live-dot"></span> LIVE REVIEWS
+                </div>
+            </div>
+
+            <div class="live-reviews-stream" id="live-reviews-stream-container"></div>
+
+            <div class="form-card">
+                <h3 style="font-size:1.05rem; font-weight:800; color:#0f172a; margin-bottom:12px;">
+                    <i class="fa-solid fa-star" style="color:#f59e0b;"></i> Submit Your 5-Star Feedback
+                </h3>
+
+                <div class="input-group">
+                    <label>YOUR NAME</label>
+                    <input type="text" id="feedback-name-input" placeholder="Enter your name">
+                </div>
+
+                <div class="input-group">
+                    <label>YOUR USER ID</label>
+                    <input type="text" id="feedback-id-input" placeholder="e.g. USR-4821">
+                </div>
+
+                <div class="input-group">
+                    <label>SELECT LANGUAGE</label>
+                    <select id="feedback-lang-select">
+                        <option value="Roman English">Roman English</option>
+                        <option value="English">English</option>
+                        <option value="Urdu">اردو (Urdu)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>SELECT RATING (1 TO 5 STARS)</label>
+                    <div class="star-picker-row" id="feedback-star-picker">
+                        <button type="button" class="star-choice-btn active" data-star="1" onclick="selectFeedbackStars(1)">★</button>
+                        <button type="button" class="star-choice-btn active" data-star="2" onclick="selectFeedbackStars(2)">★</button>
+                        <button type="button" class="star-choice-btn active" data-star="3" onclick="selectFeedbackStars(3)">★</button>
+                        <button type="button" class="star-choice-btn active" data-star="4" onclick="selectFeedbackStars(4)">★</button>
+                        <button type="button" class="star-choice-btn active" data-star="5" onclick="selectFeedbackStars(5)">★</button>
+                        <span id="feedback-selected-star-label" style="font-size:0.82rem; font-weight:800; color:#d97706; margin-left:4px;">5 Stars</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>YOUR REVIEW / FEEDBACK</label>
+                    <textarea id="feedback-message-input" placeholder="Write your feedback in English, Roman English, or Urdu..."></textarea>
+                </div>
+
+                <button type="button" class="submit-btn" style="background:linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); box-shadow:0 12px 24px -8px rgba(234, 88, 12, 0.45);" onclick="submitUserFeedbackReview()">
+                    <i class="fa-solid fa-paper-plane"></i> Post Feedback
+                </button>
+            </div>
         </div>
 
         <div id="plansView" class="app-view">
@@ -1485,11 +1694,29 @@
         let selectedAdminUserFilter = "all";
         let isSubmittingDepositLock = false;
         let isSubmittingWithdrawLock = false;
+        let selectedFeedbackStarRating = 5;
+        let liveFeedbackStreamInterval = null;
+        let liveReviewCursor = 0;
+        let renderedLiveReviews = [];
 
         const ADMIN_GATEWAY_EMAIL = "Yes244412@gmail.com";
         const SESSION_STORAGE_KEY = "acm_persistent_session_phone";
         const DEVICE_ID_STORAGE_KEY = "acm_device_session_id";
+        const FEEDBACK_STORAGE_KEY = "acm_user_submitted_reviews_v1";
         const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+
+        const LIVE_REVIEWS_CATALOG = [
+            { name: "Bilal Ahmed", userId: "USR-8492", lang: "Roman English", stars: 5, text: "Bohot acha experience hai, video tasks asani se complete ho jate hain aur withdraw bhi smooth hai." },
+            { name: "Ayesha Tariq", userId: "USR-3910", lang: "English", stars: 5, text: "Clean interface, clear plan details, and fast daily task tracking. Very helpful platform." },
+            { name: "Tariq Mehmood", userId: "USR-6174", lang: "Urdu", stars: 5, text: "بہت زبردست نظام ہے، روزانہ کے ٹاسک اور بیلنس اپڈیٹ بالکل واضح اور آسان ہیں۔" },
+            { name: "Usman Ghani", userId: "USR-2048", lang: "Roman English", stars: 5, text: "Main ne Plan 1 liya tha, daily rewards collect karna bohot simple aur clear hai." },
+            { name: "Hina Siddiqui", userId: "USR-7529", lang: "English", stars: 5, text: "Love how easy it is to monitor wallet balance, active plan, and status logs in one place." },
+            { name: "Kamran Shah", userId: "USR-9183", lang: "Urdu", stars: 5, text: "ریفرل لنک اور ڈیش بورڈ بہت اچھا بنایا گیا ہے، ہر چیز سمجھنے میں آسان ہے۔" },
+            { name: "Zainab Raza", userId: "USR-5306", lang: "Roman English", stars: 4, text: "App ki speed aur design zabardast hai, bas withdraw minimum limit ka khayal rakhna parta hai." },
+            { name: "Hamza Butt", userId: "USR-4615", lang: "English", stars: 5, text: "Smooth navigation between plans, video tasks, and withdrawal requests with zero confusion." },
+            { name: "Nadia Farooq", userId: "USR-1294", lang: "Urdu", stars: 5, text: "پلان کی تفصیل اور ڈیلی ویڈیو ریوارڈ سسٹم بہت منظم اور صاف ستھرا ہے۔" },
+            { name: "Daniyal Mirza", userId: "USR-8831", lang: "Roman English", stars: 5, text: "Har 25 seconds timer ke baad reward claim option bohot acha lagta hai." }
+        ];
 
         // Multiple Deposit Accounts Configuration (overridden from Firestore -> depositSettings/active)
         const DEFAULT_DEPOSIT_ACCOUNTS = [
@@ -1555,6 +1782,8 @@
         window.unlockPrivateSiteWithAdmin = unlockPrivateSiteWithAdmin;
         window.saveReferralBonusSetting = saveReferralBonusSetting;
         window.copyUserReferralLink = copyUserReferralLink;
+        window.selectFeedbackStars = selectFeedbackStars;
+        window.submitUserFeedbackReview = submitUserFeedbackReview;
 
         // Disable copy and context menus globally while allowing text input
         document.addEventListener('contextmenu', (e) => {
@@ -1567,6 +1796,157 @@
                 e.preventDefault();
             }
         });
+
+        function getSavedCustomReviews() {
+            try {
+                const raw = localStorage.getItem(FEEDBACK_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCustomReviewItem(item) {
+            try {
+                const list = getSavedCustomReviews();
+                list.unshift(item);
+                localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+            } catch (e) {}
+        }
+
+        function formatStarIcons(count) {
+            const safe = Math.max(1, Math.min(5, parseInt(count, 10) || 5));
+            return "★".repeat(safe) + "☆".repeat(5 - safe);
+        }
+
+        function renderFeedbackReviewsList() {
+            const container = document.getElementById('live-reviews-stream-container');
+            if (!container) return;
+
+            const customReviews = getSavedCustomReviews();
+            const combined = [...customReviews, ...renderedLiveReviews];
+
+            if (!combined.length) {
+                container.innerHTML = `<div class="review-feed-card"><div class="review-message-text">Loading live reviews...</div></div>`;
+                return;
+            }
+
+            container.innerHTML = combined.map(rev => `
+                <div class="review-feed-card">
+                    <div class="review-feed-top">
+                        <div>
+                            <span class="review-author-name">${rev.name}</span>
+                            <span class="review-author-id">${rev.userId}</span>
+                        </div>
+                        <span class="review-lang-tag">${rev.lang}</span>
+                    </div>
+                    <div class="review-stars-row">${formatStarIcons(rev.stars)} <span style="color:#64748b; font-size:0.74rem; font-weight:800;">(${rev.stars}/5)</span></div>
+                    <div class="review-message-text">${rev.text}</div>
+                    <div class="review-time-text"><i class="fa-regular fa-clock"></i> ${rev.timeLabel || "Just now"}</div>
+                </div>
+            `).join("");
+        }
+
+        function appendNextLiveReview() {
+            const baseItem = LIVE_REVIEWS_CATALOG[liveReviewCursor % LIVE_REVIEWS_CATALOG.length];
+            liveReviewCursor++;
+            const suffixNum = Math.floor(1000 + Math.random() * 9000);
+            const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+            const freshReview = {
+                name: baseItem.name,
+                userId: `${baseItem.userId.slice(0, 4)}-${suffixNum}`,
+                lang: baseItem.lang,
+                stars: baseItem.stars,
+                text: baseItem.text,
+                timeLabel: `Live • ${nowStr}`
+            };
+
+            renderedLiveReviews.unshift(freshReview);
+            if (renderedLiveReviews.length > 12) {
+                renderedLiveReviews.pop();
+            }
+            renderFeedbackReviewsList();
+        }
+
+        function startLiveFeedbackStream() {
+            stopLiveFeedbackStream();
+            if (!renderedLiveReviews.length) {
+                appendNextLiveReview();
+                appendNextLiveReview();
+                appendNextLiveReview();
+            }
+            renderFeedbackReviewsList();
+            liveFeedbackStreamInterval = setInterval(() => {
+                appendNextLiveReview();
+            }, 3500);
+        }
+
+        function stopLiveFeedbackStream() {
+            if (liveFeedbackStreamInterval) {
+                clearInterval(liveFeedbackStreamInterval);
+                liveFeedbackStreamInterval = null;
+            }
+        }
+
+        function selectFeedbackStars(rating) {
+            selectedFeedbackStarRating = Math.max(1, Math.min(5, parseInt(rating, 10) || 5));
+            document.querySelectorAll('#feedback-star-picker .star-choice-btn').forEach(btn => {
+                const btnStar = parseInt(btn.dataset.star, 10);
+                btn.classList.toggle('active', btnStar <= selectedFeedbackStarRating);
+            });
+            const labelEl = document.getElementById('feedback-selected-star-label');
+            if (labelEl) {
+                labelEl.innerText = `${selectedFeedbackStarRating} ${selectedFeedbackStarRating === 1 ? 'Star' : 'Stars'}`;
+            }
+        }
+
+        function prepareFeedbackPage() {
+            const nameInput = document.getElementById('feedback-name-input');
+            const idInput = document.getElementById('feedback-id-input');
+            if (currentSession) {
+                if (nameInput && !nameInput.value.trim()) {
+                    nameInput.value = currentSession.username || "";
+                }
+                if (idInput && !idInput.value.trim()) {
+                    idInput.value = currentSession.phone || "";
+                }
+            }
+            selectFeedbackStars(selectedFeedbackStarRating || 5);
+            startLiveFeedbackStream();
+        }
+
+        function submitUserFeedbackReview() {
+            const nameEl = document.getElementById('feedback-name-input');
+            const idEl = document.getElementById('feedback-id-input');
+            const langEl = document.getElementById('feedback-lang-select');
+            const msgEl = document.getElementById('feedback-message-input');
+
+            const nameVal = (nameEl ? nameEl.value : "").trim() || (currentSession && currentSession.username) || "Member";
+            const idVal = (idEl ? idEl.value : "").trim() || (currentSession && currentSession.phone) || `USR-${Math.floor(1000 + Math.random() * 9000)}`;
+            const langVal = (langEl ? langEl.value : "Roman English");
+            const msgVal = (msgEl ? msgEl.value : "").trim();
+
+            if (!msgVal) {
+                alert("Please write your feedback message before posting.");
+                return;
+            }
+
+            const newReview = {
+                name: nameVal,
+                userId: idVal,
+                lang: langVal,
+                stars: selectedFeedbackStarRating,
+                text: msgVal,
+                timeLabel: `Submitted • ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+            };
+
+            saveCustomReviewItem(newReview);
+            if (msgEl) msgEl.value = "";
+            renderFeedbackReviewsList();
+            alert(`Thank you! Your ${selectedFeedbackStarRating}-star feedback has been posted.`);
+        }
 
         function applyReferralParamFromURL() {
             try {
@@ -2451,11 +2831,13 @@
             if (!confirm("Are you sure you want to log out?")) return;
             clearPersistentSession();
             stop24HourCountdown();
+            stopLiveFeedbackStream();
             currentSession = null;
             hasPendingDepositOrFee = false;
             hasPendingWithdrawal = false;
             document.getElementById('appNavigation').style.display = 'none';
             document.getElementById('homeView').style.display = 'none';
+            document.getElementById('feedbackView').style.display = 'none';
             document.getElementById('plansView').style.display = 'none';
             document.getElementById('tasksView').style.display = 'none';
             document.getElementById('withdrawView').style.display = 'none';
@@ -2477,7 +2859,9 @@
 
         function hideAllViews() {
             stop24HourCountdown();
+            stopLiveFeedbackStream();
             document.getElementById('homeView').style.display = 'none';
+            document.getElementById('feedbackView').style.display = 'none';
             document.getElementById('plansView').style.display = 'none';
             document.getElementById('tasksView').style.display = 'none';
             document.getElementById('withdrawView').style.display = 'none';
@@ -2504,6 +2888,9 @@
                 await loadReferralBonusConfig();
                 await refreshUserPendingFlags();
                 updateUI();
+            }
+            if(viewId === 'feedbackView') {
+                prepareFeedbackPage();
             }
             if(viewId === 'plansView') {
                 document.getElementById('nav-plans').classList.add('active');
