@@ -35,9 +35,8 @@
         }
         body {
             background:
-                radial-gradient(circle at 10% 8%, rgba(99, 102, 241, 0.16) 0%, transparent 42%),
-                radial-gradient(circle at 90% 18%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.10) 0%, transparent 48%),
+                radial-gradient(circle at 10% 8%, rgba(99, 102, 241, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 90% 18%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
                 #f1f5f9;
             min-height: 100vh;
             padding-bottom: 105px;
@@ -50,24 +49,11 @@
             padding: 18px;
             margin: 0 auto;
             position: relative;
-            animation: fadeInApp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        @keyframes fadeInApp {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-4px); }
-        }
-        @keyframes cardPopIn {
-            from { opacity: 0; transform: translateY(14px) scale(0.985); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
         }
         
         /* Views System */
         .app-view { display: none; }
-        .app-view.active { display: block; animation: cardPopIn 0.35s ease; }
+        .app-view.active { display: block; }
 
         /* --- PRIVATE SITE LOCK OVERLAY --- */
         .private-site-lock-overlay {
@@ -85,7 +71,7 @@
         .private-lock-card {
             width: 100%;
             max-width: 420px;
-            background: rgba(15, 23, 42, 0.88);
+            background: rgba(15, 23, 42, 0.92);
             border: 1px solid rgba(129, 140, 248, 0.35);
             border-radius: 28px;
             padding: 26px 22px;
@@ -110,20 +96,10 @@
             background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
             padding: 32px 24px;
             border-radius: 34px;
-            box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(99, 102, 241, 0.12);
+            box-shadow: 0 20px 42px -12px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(99, 102, 241, 0.12);
             margin-top: 34px;
             position: relative;
             overflow: hidden;
-        }
-        .auth-container::before {
-            content: "";
-            position: absolute;
-            top: -60px;
-            right: -60px;
-            width: 150px;
-            height: 150px;
-            background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 70%);
-            pointer-events: none;
         }
         .auth-logo { text-align: center; margin-bottom: 28px; }
         .auth-logo h2 { font-size: 1.9rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; }
@@ -133,7 +109,7 @@
             -webkit-text-fill-color: transparent;
         }
         .auth-toggle { text-align: center; margin-top: 16px; font-size: 0.85rem; color: #64748b; }
-        .auth-toggle span { color: #4f46e5; font-weight: 800; cursor: pointer; transition: color 0.2s; }
+        .auth-toggle span { color: #4f46e5; font-weight: 800; cursor: pointer; }
         .auth-toggle span:hover { color: #1d4ed8; text-decoration: underline; }
         .forgot-link-row { text-align: right; margin-top: -6px; margin-bottom: 14px; }
         .forgot-link-row span { font-size: 0.8rem; font-weight: 800; color: #4f46e5; cursor: pointer; }
@@ -147,7 +123,7 @@
             padding: 13px 18px;
             margin-top: 8px;
             margin-bottom: 18px;
-            box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255,255,255,0.14);
+            box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.3);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -163,14 +139,7 @@
             border-radius: 50%;
             display: inline-block;
             margin-right: 5px;
-            box-shadow: 0 0 12px #10b981;
-            animation: pulse-live 1.5s infinite;
             vertical-align: middle;
-        }
-        @keyframes pulse-live {
-            0% { transform: scale(0.85); opacity: 0.65; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-            100% { transform: scale(0.85); opacity: 0.65; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
         }
 
         /* --- HOME SCREEN --- */
@@ -180,10 +149,9 @@
             padding: 20px 22px;
             margin: 10px 0 16px 0;
             color: white;
-            box-shadow: 0 18px 35px -10px rgba(37, 99, 235, 0.42);
+            box-shadow: 0 16px 32px -10px rgba(37, 99, 235, 0.36);
             position: relative;
             overflow: hidden;
-            animation: floatSlow 5s ease-in-out infinite;
         }
         .main-balance-wrapper::after {
             content: "\f555";
@@ -209,13 +177,11 @@
         .main-balance-text span { color: rgba(255, 255, 255, 0.9); font-weight: 800; margin-right: 6px; font-size: 1.55rem; }
 
         .glass-card-section {
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.92);
             border-radius: 28px;
             padding: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
             margin-bottom: 20px;
         }
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -224,9 +190,7 @@
             padding: 14px 10px;
             border-radius: 20px;
             border: 1px solid #e2e8f0;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
-        .stat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06); }
         .stat-card .label { font-size: 0.6rem; color: #64748b; font-weight: 800; margin-bottom: 5px; letter-spacing: 0.3px; }
         .stat-card .value { font-size: 0.95rem; font-weight: 800; color: #0f172a; word-break: break-all; }
 
@@ -237,12 +201,11 @@
             text-align: center;
             color: white;
             cursor: pointer;
-            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.18);
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+            box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.16);
+            transition: transform 0.15s ease;
             position: relative;
             overflow: hidden;
         }
-        .action-card:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 16px 28px -8px rgba(15, 23, 42, 0.25); }
         .action-card:active { transform: scale(0.97); }
         .action-card i { font-size: 1.5rem; margin-bottom: 8px; display: block; }
         .action-card span { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px; }
@@ -262,7 +225,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            box-shadow: 0 16px 32px -10px rgba(30, 27, 75, 0.35);
+            box-shadow: 0 14px 28px -10px rgba(30, 27, 75, 0.32);
         }
         .feedback-rating-big {
             font-size: 2rem;
@@ -296,8 +259,7 @@
             border: 1.5px solid #e2e8f0;
             border-radius: 22px;
             padding: 14px 16px;
-            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.04);
-            animation: cardPopIn 0.35s ease;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
         }
         .review-feed-top {
             display: flex;
@@ -361,10 +323,6 @@
             font-size: 1.15rem;
             color: #cbd5e1;
             cursor: pointer;
-            transition: transform 0.16s ease, color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-        }
-        .star-choice-btn:hover {
-            transform: scale(1.08);
         }
         .star-choice-btn.active {
             background: #fffbeb;
@@ -383,12 +341,10 @@
             outline: none;
             resize: vertical;
             min-height: 92px;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
         textarea:focus {
             border-color: #4f46e5;
             background: #ffffff;
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
         }
 
         /* --- REFERRAL BOX ON HOME --- */
@@ -398,7 +354,7 @@
             border-radius: 24px;
             padding: 16px;
             margin-bottom: 18px;
-            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.08);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.06);
         }
         .referral-box-header {
             display: flex;
@@ -454,7 +410,7 @@
             white-space: nowrap;
         }
         .referral-info-note {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.9);
             border-left: 3px solid #4f46e5;
             border-radius: 10px;
             padding: 9px 11px;
@@ -470,17 +426,17 @@
             border-radius: 26px; 
             padding: 16px; 
             margin: 20px 0; 
-            box-shadow: 0 12px 30px rgba(15,23,42,0.05); 
+            box-shadow: 0 10px 24px rgba(15,23,42,0.04); 
             border: 1px solid #e2e8f0; 
             overflow: hidden; 
             position: relative; 
             height: 164px; 
-            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            transition: height 0.25s ease; 
             cursor: pointer;
             display: block !important;
             width: 100%;
         }
-        .live-feed-box.expanded { height: 480px; overflow-y: auto; padding-bottom: 30px; }
+        .live-feed-box.expanded { height: 440px; overflow-y: auto; padding-bottom: 24px; }
         .live-feed-title { font-size: 0.95rem; font-weight: 800; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
         .live-feed-title-left { display: flex; align-items: center; gap: 8px; }
         .live-feed-title-left i { color: #10b981; }
@@ -494,9 +450,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: background 0.2s ease;
         }
-        .feed-item:hover { background: #f1f5f9; }
         .feed-user-details h5 { font-size: 0.85rem; font-weight: 700; color: #1e293b; }
         .feed-user-details p { font-size: 0.72rem; color: #64748b; font-weight: 500; margin-top: 1px; }
         .feed-amount-details { text-align: right; }
@@ -506,8 +460,7 @@
         .badge-ep { background: #ecfdf5; color: #059669; }
 
         /* Error/Lock Banner Dashboard */
-        .error-lock-banner { background: #fef2f2; border: 2px solid #fca5a5; border-radius: 22px; padding: 16px; margin-bottom: 20px; display: none; cursor: pointer; transition: transform 0.2s; }
-        .error-lock-banner:active { transform: scale(0.98); }
+        .error-lock-banner { background: #fef2f2; border: 2px solid #fca5a5; border-radius: 22px; padding: 16px; margin-bottom: 20px; display: none; cursor: pointer; }
         .error-lock-banner h4 { color: #dc2626; font-size: 1rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
         .error-lock-banner p { font-size: 0.85rem; color: #7f1d1d; font-weight: 600; margin-bottom: 10px; }
         .error-lock-banner .fee-highlight { background: #fee2e2; padding: 6px 12px; border-radius: 8px; font-weight: 700; color: #b91c1c; font-size: 0.85rem; display: inline-block; }
@@ -521,16 +474,14 @@
             width: 42px;
             height: 42px;
             border-radius: 50%;
-            box-shadow: 0 6px 14px rgba(15,23,42,0.06);
+            box-shadow: 0 4px 10px rgba(15,23,42,0.05);
             cursor: pointer;
             font-size: 1.05rem;
             color: #0f172a;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.2s ease, background 0.2s ease;
         }
-        .back-btn:hover { transform: scale(1.06); background: #f8fafc; }
         .screen-title { font-size: 1.45rem; font-weight: 800; color: #0f172a; letter-spacing: -0.4px; }
 
         /* --- INVESTMENT PLANS --- */
@@ -539,15 +490,12 @@
             border-radius: 28px;
             padding: 20px;
             margin-bottom: 18px;
-            box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.07);
             border: 1.5px solid #e2e8f0;
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
             position: relative;
             overflow: hidden;
-            animation: cardPopIn 0.35s ease;
         }
-        .plan-card:hover { transform: translateY(-4px); box-shadow: 0 20px 36px -12px rgba(79, 70, 229, 0.16); border-color: #c7d2fe; }
-        .plan-card.active-plan-border { border-color: #4f46e5; box-shadow: 0 16px 32px -10px rgba(79, 70, 229, 0.22); }
+        .plan-card.active-plan-border { border-color: #4f46e5; box-shadow: 0 14px 28px -10px rgba(79, 70, 229, 0.18); }
         .plan-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 12px; gap: 10px; }
         .plan-title { font-size: 1.28rem; font-weight: 800; color: #0f172a; }
         .plan-price-box { text-align: right; }
@@ -574,17 +522,14 @@
             font-weight: 800;
             font-size: 0.95rem;
             cursor: pointer;
-            box-shadow: 0 10px 20px -8px rgba(79, 70, 229, 0.45);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 8px 18px -8px rgba(79, 70, 229, 0.4);
         }
-        .buy-plan-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 24px -8px rgba(79, 70, 229, 0.55); }
         .buy-plan-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
         .active-badge { position: absolute; top: 0; right: 0; background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%); color: white; padding: 4px 15px; font-size: 0.7rem; font-weight: 800; border-bottom-left-radius: 14px; }
 
         /* --- CHECKOUT GATEWAY --- */
-        .checkout-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(9, 13, 22, 0.68); backdrop-filter: blur(10px); z-index: 10000; justify-content: center; align-items: center; padding: 18px; overflow-y: auto; }
-        .checkout-content { background: white; width: 100%; max-width: 430px; border-radius: 32px; padding: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.22); animation: slideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1); max-height: 92vh; overflow-y: auto; }
-        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .checkout-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(9, 13, 22, 0.68); z-index: 10000; justify-content: center; align-items: center; padding: 18px; overflow-y: auto; }
+        .checkout-content { background: white; width: 100%; max-width: 430px; border-radius: 32px; padding: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.22); max-height: 92vh; overflow-y: auto; }
         .gateway-header { text-align: center; margin-bottom: 16px; }
         .gateway-badge { background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%); color: white; padding: 6px 14px; border-radius: 12px; font-size: 0.82rem; font-weight: 800; display: inline-block; margin-bottom: 8px; }
         .wallet-selector-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
@@ -595,12 +540,10 @@
             padding: 10px 12px;
             text-align: left;
             cursor: pointer;
-            transition: all 0.2s ease;
         }
         .wallet-choice-btn.selected {
             background: #eef2ff;
             border-color: #4f46e5;
-            box-shadow: 0 6px 14px rgba(79, 70, 229, 0.14);
         }
         .wallet-choice-name { font-size: 0.82rem; font-weight: 800; color: #0f172a; }
         .wallet-choice-num { font-size: 0.72rem; font-weight: 700; color: #64748b; margin-top: 2px; }
@@ -635,7 +578,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.28);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.25);
             border: 1px solid rgba(129, 140, 248, 0.22);
         }
         .collect-label { font-size: 0.68rem; font-weight: 800; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -650,13 +593,9 @@
             font-size: 0.88rem;
             cursor: pointer;
             white-space: nowrap;
-            box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
-            transition: transform 0.2s ease;
         }
-        .claim-all-btn:hover:not(:disabled) { transform: scale(1.03); }
         .claim-all-btn:disabled {
             background: #475569;
-            box-shadow: none;
             cursor: not-allowed;
             opacity: 0.7;
         }
@@ -667,8 +606,7 @@
             border-radius: 28px;
             padding: 26px 20px;
             text-align: center;
-            box-shadow: 0 18px 36px -12px rgba(124, 58, 237, 0.2);
-            animation: cardPopIn 0.35s ease;
+            box-shadow: 0 14px 28px -12px rgba(124, 58, 237, 0.16);
         }
         .tasks-complete-badge {
             display: inline-block;
@@ -704,7 +642,6 @@
             font-size: 1.8rem;
             margin-bottom: 6px;
             display: inline-block;
-            animation: floatSlow 2.4s ease-in-out infinite;
         }
         .hourglass-countdown {
             font-size: 1.85rem;
@@ -719,8 +656,7 @@
             font-weight: 700;
         }
 
-        .task-card { background: white; border-radius: 24px; padding: 16px; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(15,23,42,0.05); border: 1px solid #e2e8f0; text-align: center; transition: transform 0.25s ease; }
-        .task-card:hover { transform: translateY(-2px); }
+        .task-card { background: white; border-radius: 24px; padding: 16px; margin-bottom: 16px; box-shadow: 0 8px 20px rgba(15,23,42,0.04); border: 1px solid #e2e8f0; text-align: center; }
         .task-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
         .task-info { text-align: left; }
         .task-info h3 { font-size: 1.05rem; color: #0f172a; font-weight: 800; margin-bottom: 2px; }
@@ -766,7 +702,7 @@
             border-radius: 28px;
             padding: 20px;
             margin-bottom: 16px;
-            box-shadow: 0 18px 34px -10px rgba(5, 150, 105, 0.38);
+            box-shadow: 0 14px 28px -10px rgba(5, 150, 105, 0.34);
             border: 1px solid rgba(255, 255, 255, 0.16);
         }
         .withdraw-hero-top {
@@ -832,7 +768,7 @@
             margin-bottom: 14px;
         }
         .withdraw-step-chip {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             border: 1px solid #cbd5e1;
             border-radius: 16px;
             padding: 9px 8px;
@@ -840,7 +776,6 @@
             font-size: 0.7rem;
             font-weight: 800;
             color: #334155;
-            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.04);
         }
         .withdraw-step-chip i {
             display: block;
@@ -863,7 +798,6 @@
             font-size: 0.74rem;
             font-weight: 800;
             cursor: pointer;
-            transition: all 0.18s ease;
         }
         .quick-amt-btn:hover {
             background: #ecfdf5;
@@ -873,7 +807,7 @@
 
         /* --- ADMIN STYLES & REWARDS MANAGER --- */
         .admin-section-title { font-size: 1.08rem; font-weight: 800; color: #0f172a; margin: 20px 0 10px 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
-        .admin-card { background: white; border-radius: 22px; padding: 15px; margin-bottom: 12px; border: 1px solid #cbd5e1; box-shadow: 0 8px 20px rgba(15,23,42,0.03); }
+        .admin-card { background: white; border-radius: 22px; padding: 15px; margin-bottom: 12px; border: 1px solid #cbd5e1; box-shadow: 0 6px 16px rgba(15,23,42,0.03); }
         .admin-user-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
         .admin-user-title { font-weight: 800; color: #0f172a; font-size: 1rem; }
         .user-index-badge {
@@ -902,7 +836,6 @@
             font-size: 0.72rem;
             font-weight: 800;
             cursor: pointer;
-            transition: all 0.16s ease;
         }
         .user-filter-chip.active {
             background: #4f46e5;
@@ -919,13 +852,11 @@
             font-size: 0.76rem;
             cursor: pointer;
             white-space: nowrap;
-            transition: all 0.18s ease;
         }
         .delete-user-btn:hover { background: #dc2626; color: #ffffff; }
         .admin-action-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
         .admin-input-small { padding: 8px 12px; border-radius: 10px; border: 1px solid #cbd5e1; width: 60%; font-size: 0.85rem; }
-        .admin-btn-action { background: #2563eb; color: white; border: none; padding: 9px 13px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: transform 0.15s ease; }
-        .admin-btn-action:hover:not(:disabled) { transform: translateY(-1px); }
+        .admin-btn-action { background: #2563eb; color: white; border: none; padding: 9px 13px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
         .admin-btn-action:disabled { opacity: 0.5; cursor: not-allowed; }
         .admin-btn-success { background: #10b981 !important; }
         .admin-btn-danger { background: #ef4444 !important; }
@@ -945,9 +876,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            transition: transform 0.2s, border-color 0.2s;
         }
-        .reward-plan-select-card:hover { border-color: #7c3aed; transform: translateY(-2px); }
         .reward-plan-clickable { flex: 1; cursor: pointer; }
         .delete-plan-btn {
             background: #fee2e2;
@@ -993,21 +922,18 @@
             font-size: 0.95rem;
             cursor: pointer;
             margin-top: 8px;
-            box-shadow: 0 10px 22px -6px rgba(124, 58, 237, 0.4);
         }
         .reward-editor-box {
             background: white;
             border-radius: 26px;
             padding: 20px;
             border: 2px solid #7c3aed;
-            box-shadow: 0 14px 30px rgba(124, 58, 237, 0.1);
         }
         .deposit-settings-box {
             background: white;
             border-radius: 26px;
             padding: 20px;
             border: 2px solid #0d9488;
-            box-shadow: 0 14px 30px rgba(13, 148, 136, 0.1);
             margin-bottom: 16px;
         }
         .security-settings-box {
@@ -1015,7 +941,6 @@
             border-radius: 26px;
             padding: 20px;
             border: 2px solid #0f172a;
-            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
             margin-bottom: 16px;
         }
         .private-mode-card {
@@ -1053,7 +978,7 @@
             border-radius: 26px;
             padding: 20px;
             border: 1.5px solid #cbd5e1;
-            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
         }
         .input-group { margin-bottom: 16px; }
         .input-group label { display: block; font-size: 0.75rem; font-weight: 800; color: #475569; margin-bottom: 7px; letter-spacing: 0.3px; }
@@ -1067,12 +992,10 @@
             color: #0f172a;
             background: #f8fafc;
             outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
         select:focus, input:focus {
             border-color: #4f46e5;
             background: #ffffff;
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
         }
         .submit-btn {
             width: 100%;
@@ -1085,10 +1008,8 @@
             font-weight: 800;
             cursor: pointer;
             margin-top: 8px;
-            box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.45);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 10px 20px -8px rgba(79, 70, 229, 0.4);
         }
-        .submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 28px -8px rgba(79, 70, 229, 0.55); }
         .submit-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
 
         /* --- BOTTOM NAVIGATION BAR --- */
@@ -1099,22 +1020,19 @@
             transform: translateX(-50%);
             width: 92%;
             max-width: 440px;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            background: rgba(255, 255, 255, 0.97);
             border-radius: 35px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 10px 22px;
-            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14);
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
             z-index: 9999;
-            border: 1px solid rgba(255, 255, 255, 0.95);
+            border: 1px solid #e2e8f0;
         }
-        .nav-link { display: flex; flex-direction: column; align-items: center; color: #94a3b8; font-size: 0.64rem; font-weight: 700; cursor: pointer; transition: transform 0.2s ease, color 0.2s ease; }
-        .nav-link:hover { transform: translateY(-2px); }
+        .nav-link { display: flex; flex-direction: column; align-items: center; color: #94a3b8; font-size: 0.64rem; font-weight: 700; cursor: pointer; }
         .nav-link i { font-size: 1.25rem; margin-bottom: 3px; }
-        .nav-link.active { color: #4f46e5; transform: translateY(-2px); }
+        .nav-link.active { color: #4f46e5; }
         .nav-link.nav-logout-red { color: #ef4444 !important; }
     </style>
 </head>
@@ -1294,7 +1212,7 @@
                     <textarea id="feedback-message-input" placeholder="Apna review likhen..."></textarea>
                 </div>
 
-                <button type="button" id="submit-feedback-btn" class="submit-btn" style="background:linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); box-shadow:0 12px 24px -8px rgba(234, 88, 12, 0.45);" onclick="submitUserFeedbackReview()">
+                <button type="button" id="submit-feedback-btn" class="submit-btn" style="background:linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); box-shadow:0 10px 20px -8px rgba(234, 88, 12, 0.4);" onclick="submitUserFeedbackReview()">
                     <i class="fa-solid fa-paper-plane"></i> Submit Feedback
                 </button>
             </div>
@@ -1441,7 +1359,7 @@
                         <button type="button" class="quick-amt-btn" onclick="setMaxWithdrawAmount()">MAX</button>
                     </div>
                 </div>
-                <button class="submit-btn" style="background:linear-gradient(135deg, #059669 0%, #0d9488 100%); box-shadow: 0 12px 24px -8px rgba(5, 150, 105, 0.45);" id="submit-withdraw-btn" onclick="submitWithdrawToAdminQueue()">
+                <button class="submit-btn" style="background:linear-gradient(135deg, #059669 0%, #0d9488 100%); box-shadow: 0 10px 20px -8px rgba(5, 150, 105, 0.4);" id="submit-withdraw-btn" onclick="submitWithdrawToAdminQueue()">
                     <i class="fa-solid fa-paper-plane"></i> Submit Withdrawal Request
                 </button>
             </div>
@@ -1716,10 +1634,23 @@
         let renderedLiveReviews = [];
         let approvedUserReviewsCache = [];
 
+        // Lightweight cache timestamps (ms) to eliminate repeated slow Firestore reads
+        const CACHE_TTL_MS = 120000;
+        let lastPlansFetchAt = 0;
+        let lastDepositConfigFetchAt = 0;
+        let lastReferralFetchAt = 0;
+        let lastSecurityFetchAt = 0;
+        let lastFeedbackFetchAt = 0;
+
         const ADMIN_GATEWAY_EMAIL = "Yes244412@gmail.com";
         const SESSION_STORAGE_KEY = "acm_persistent_session_phone";
         const DEVICE_ID_STORAGE_KEY = "acm_device_session_id";
         const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+
+        function getPendingDepositDocId(userPhone) {
+            const safePhone = encodeURIComponent(String(userPhone || "").trim());
+            return `dep_${safePhone}_pending`;
+        }
 
         const LIVE_REVIEWS_CATALOG = [
             { name: "Bilal Ahmed", userId: "USR-8492", stars: 5, text: "Yes mujhy payment received ho gayi hai, bohat acha platform hai hum daily kaam kar rahe hain." },
@@ -1734,14 +1665,12 @@
             { name: "Daniyal Mirza", userId: "USR-8831", stars: 5, text: "Maine apne 4 doston ko refer kiya hai wo bhi active hain aur sab ka balance daily barh raha hai." }
         ];
 
-        // Multiple Deposit Accounts Configuration (overridden from Firestore -> depositSettings/active)
         const DEFAULT_DEPOSIT_ACCOUNTS = [
             { id: "acc_1", walletName: "JazzCash", accountTitle: "Official Wallet", accountNumber: "0300000000" }
         ];
         let depositAccountsList = JSON.parse(JSON.stringify(DEFAULT_DEPOSIT_ACCOUNTS));
         let selectedCheckoutWalletIndex = 0;
 
-        // Default plans configuration (can be overridden, added, or deleted by Admin in Firestore -> planRewards)
         const DEFAULT_PLANS = [
             { id: "p1", name: "Plan 1", price: 1000, videosCount: 30, perVideoReward: 50, dailyEarning: 1500, durationDays: 30, offerActive: false, offerPercent: 0 },
             { id: "p2", name: "Plan 2", price: 1500, videosCount: 40, perVideoReward: 50, dailyEarning: 2000, durationDays: 30, offerActive: false, offerPercent: 0 },
@@ -1750,10 +1679,9 @@
         ];
         let plansConfig = JSON.parse(JSON.stringify(DEFAULT_PLANS));
 
-        // Video batch state (25s per video, independent parallel timers, collected reward before wallet claim)
         const VIDEO_DURATION_SECONDS = 25;
         const youtubePool = ["dQw4w9WgXcQ", "3JZ_D3ELwOQ", "tgbNymZ7vqY"];
-        let videoTaskStates = {}; // { [index]: { status: 'idle'|'playing'|'collected', remaining: 25, reward: 50, timerId: null } }
+        let videoTaskStates = {};
         let collectedRewardsPool = 0;
         let twentyFourHourCountdownInterval = null;
 
@@ -1803,7 +1731,6 @@
         window.openAdminFeedbackPage = openAdminFeedbackPage;
         window.adminProcessFeedbackReview = adminProcessFeedbackReview;
 
-        // Disable copy and context menus globally while allowing text input
         document.addEventListener('contextmenu', (e) => {
             if (!e.target.closest('input, textarea, select')) {
                 e.preventDefault();
@@ -1820,7 +1747,10 @@
             return "★".repeat(safe) + "☆".repeat(5 - safe);
         }
 
-        async function loadApprovedFeedbackReviewsFromDB() {
+        async function loadApprovedFeedbackReviewsFromDB(forceRefresh = false) {
+            if (!forceRefresh && (Date.now() - lastFeedbackFetchAt) < CACHE_TTL_MS && approvedUserReviewsCache.length > 0) {
+                return;
+            }
             try {
                 const snap = await getDocs(collection(db, "feedbacks"));
                 const approvedList = [];
@@ -1842,6 +1772,7 @@
                 });
                 approvedList.sort((a, b) => b.createdAt - a.createdAt);
                 approvedUserReviewsCache = approvedList;
+                lastFeedbackFetchAt = Date.now();
             } catch (e) {
                 console.error("Failed to load approved feedback reviews:", e);
             }
@@ -1889,7 +1820,7 @@
             };
 
             renderedLiveReviews.unshift(freshReview);
-            if (renderedLiveReviews.length > 12) {
+            if (renderedLiveReviews.length > 10) {
                 renderedLiveReviews.pop();
             }
             renderFeedbackReviewsList();
@@ -1905,7 +1836,7 @@
             renderFeedbackReviewsList();
             liveFeedbackStreamInterval = setInterval(() => {
                 appendNextLiveReview();
-            }, 3500);
+            }, 4500);
         }
 
         function stopLiveFeedbackStream() {
@@ -1939,7 +1870,7 @@
                 }
             }
             selectFeedbackStars(selectedFeedbackStarRating || 5);
-            await loadApprovedFeedbackReviewsFromDB();
+            await loadApprovedFeedbackReviewsFromDB(false);
             startLiveFeedbackStream();
         }
 
@@ -1974,6 +1905,7 @@
                 });
 
                 if (msgEl) msgEl.value = "";
+                lastFeedbackFetchAt = 0;
                 alert("Thank you! Your feedback has been sent to Admin for approval. Once accepted, it will appear live on the website.");
             } catch (e) {
                 console.error(e);
@@ -2073,9 +2005,11 @@
                 const ref = doc(db, "feedbacks", feedbackId);
                 if (action === "approved") {
                     await updateDoc(ref, { status: "approved", approvedAt: Date.now() });
+                    lastFeedbackFetchAt = 0;
                     alert("Feedback accepted and is now live on the website.");
                 } else {
                     await deleteDoc(ref);
+                    lastFeedbackFetchAt = 0;
                     alert("Feedback rejected and deleted.");
                 }
                 await loadAdminFeedbackModerationList();
@@ -2126,12 +2060,18 @@
             }
         }
 
-        async function loadReferralBonusConfig() {
+        async function loadReferralBonusConfig(forceRefresh = false) {
+            if (!forceRefresh && (Date.now() - lastReferralFetchAt) < CACHE_TTL_MS) {
+                const badgeEl = document.getElementById('home-referral-bonus-badge');
+                if (badgeEl) badgeEl.innerText = `Bonus: Rs ${Number(referralBonusAmount).toLocaleString()}`;
+                return;
+            }
             try {
                 const snap = await getDoc(doc(db, "referralSettings", "config"));
                 if (snap.exists() && typeof snap.data().bonusAmount === "number" && snap.data().bonusAmount >= 0) {
                     referralBonusAmount = snap.data().bonusAmount;
                 }
+                lastReferralFetchAt = Date.now();
             } catch (e) {
                 console.error("Failed to load referral bonus config:", e);
             }
@@ -2154,6 +2094,7 @@
             }
             try {
                 referralBonusAmount = val;
+                lastReferralFetchAt = Date.now();
                 await setDoc(doc(db, "referralSettings", "config"), { bonusAmount: referralBonusAmount }, { merge: true });
                 const badgeEl = document.getElementById('home-referral-bonus-badge');
                 if (badgeEl) {
@@ -2172,7 +2113,7 @@
             if (referredUserData && referredUserData.referralBonusAwarded === true) return;
 
             try {
-                await loadReferralBonusConfig();
+                await loadReferralBonusConfig(false);
                 if (referralBonusAmount <= 0) return;
 
                 const referrerRef = doc(db, "users", referrerPhone);
@@ -2217,7 +2158,10 @@
             return `${osName} (${isMobile ? "Mobile" : "Browser"})`;
         }
 
-        async function loadSiteSecurityConfig() {
+        async function loadSiteSecurityConfig(forceRefresh = false) {
+            if (!forceRefresh && (Date.now() - lastSecurityFetchAt) < CACHE_TTL_MS) {
+                return;
+            }
             try {
                 const snap = await getDoc(doc(db, "siteSecurity", "config"));
                 if (snap.exists()) {
@@ -2225,6 +2169,7 @@
                 } else {
                     isPrivateWebsiteMode = false;
                 }
+                lastSecurityFetchAt = Date.now();
             } catch (e) {
                 console.error("Failed to load site security config:", e);
             }
@@ -2269,7 +2214,7 @@
         }
 
         async function enforcePrivateModeGate() {
-            await loadSiteSecurityConfig();
+            await loadSiteSecurityConfig(false);
             const overlay = document.getElementById('privateSiteLockOverlay');
             const isAdminUser = currentSession && isAdminAccount(currentSession.phone);
 
@@ -2299,12 +2244,15 @@
                 await registerCurrentAdminSession();
                 await setDoc(doc(db, "siteSecurity", "config"), { privateMode: false }, { merge: true });
                 isPrivateWebsiteMode = false;
+                lastSecurityFetchAt = Date.now();
                 if (passInput) passInput.value = "";
                 document.getElementById('privateSiteLockOverlay').style.display = 'none';
-                await loadPlansConfigFromDB();
-                await loadDepositConfigFromDB();
-                await loadReferralBonusConfig();
-                await refreshUserPendingFlags();
+                await Promise.all([
+                    loadPlansConfigFromDB(false),
+                    loadDepositConfigFromDB(false),
+                    loadReferralBonusConfig(false),
+                    refreshUserPendingFlags()
+                ]);
                 enterAppDashboard();
             } catch (e) {
                 console.error(e);
@@ -2317,7 +2265,7 @@
                 alert("Access restricted to Master Panel only.");
                 return;
             }
-            await loadSiteSecurityConfig();
+            await loadSiteSecurityConfig(true);
             try {
                 const snap = await getDoc(doc(db, "adminSessions", "active"));
                 activeAdminSessions = (snap.exists() && Array.isArray(snap.data().sessions)) ? snap.data().sessions : [];
@@ -2401,6 +2349,7 @@
             if (!currentSession || !isAdminAccount(currentSession.phone)) return;
             try {
                 isPrivateWebsiteMode = !isPrivateWebsiteMode;
+                lastSecurityFetchAt = Date.now();
                 await setDoc(doc(db, "siteSecurity", "config"), { privateMode: isPrivateWebsiteMode }, { merge: true });
                 const toggleBtn = document.getElementById('private-mode-toggle-btn');
                 if (toggleBtn) {
@@ -2508,6 +2457,7 @@
             if (amtInput) amtInput.disabled = hasPendingWithdrawal;
         }
 
+        // Fast single-document pending check (avoids full collection scan on slow connections)
         async function refreshUserPendingFlags() {
             if (!currentSession) {
                 hasPendingDepositOrFee = false;
@@ -2516,31 +2466,14 @@
                 return;
             }
             try {
-                const [depSnap, witSnap] = await Promise.all([
-                    getDocs(collection(db, "deposits")),
-                    getDocs(collection(db, "withdrawals"))
-                ]);
-
-                let pendingDep = false;
-                depSnap.forEach(d => {
-                    const data = d.data();
-                    if (data.userPhone === currentSession.phone && data.status === "pending") {
-                        pendingDep = true;
-                    }
-                });
-
-                let pendingWit = false;
-                witSnap.forEach(w => {
-                    const data = w.data();
-                    if (data.userPhone === currentSession.phone && data.status === "pending") {
-                        pendingWit = true;
-                    }
-                });
-
-                hasPendingDepositOrFee = pendingDep;
-                hasPendingWithdrawal = pendingWit;
+                const pendingDepSnap = await getDoc(doc(db, "deposits", getPendingDepositDocId(currentSession.phone)));
+                hasPendingDepositOrFee = Boolean(
+                    pendingDepSnap.exists() &&
+                    pendingDepSnap.data() &&
+                    pendingDepSnap.data().status === "pending"
+                );
             } catch (e) {
-                console.error("Failed to check pending requests:", e);
+                console.error("Failed to check pending deposit:", e);
             }
             applyPendingStateLocks();
         }
@@ -2580,7 +2513,12 @@
             renderCheckoutWalletsUI();
         }
 
-        async function loadDepositConfigFromDB() {
+        async function loadDepositConfigFromDB(forceRefresh = false) {
+            if (!forceRefresh && (Date.now() - lastDepositConfigFetchAt) < CACHE_TTL_MS) {
+                updateWithdrawLimitUI();
+                renderCheckoutWalletsUI();
+                return;
+            }
             try {
                 const snap = await getDoc(doc(db, "depositSettings", "active"));
                 if (snap.exists()) {
@@ -2599,6 +2537,7 @@
                         minimumWithdrawalAmount = data.minWithdrawal;
                     }
                 }
+                lastDepositConfigFetchAt = Date.now();
             } catch (e) {
                 console.error("Error loading wallet settings:", e);
             }
@@ -2616,7 +2555,12 @@
             return basePrice;
         }
 
-        async function loadPlansConfigFromDB() {
+        async function loadPlansConfigFromDB(forceRefresh = false) {
+            if (!forceRefresh && (Date.now() - lastPlansFetchAt) < CACHE_TTL_MS) {
+                renderPlansCatalog();
+                renderPlansHighlight();
+                return;
+            }
             plansConfig = JSON.parse(JSON.stringify(DEFAULT_PLANS));
             try {
                 const snapAll = await getDocs(collection(db, "planRewards"));
@@ -2655,6 +2599,7 @@
                         });
                     }
                 });
+                lastPlansFetchAt = Date.now();
             } catch (e) {
                 console.error("Error loading plan rewards config:", e);
             }
@@ -2801,7 +2746,7 @@
             
             ticker.innerHTML = ""; 
 
-            for(let i=0; i<15; i++) {
+            for(let i=0; i<8; i++) {
                 const randomName = firstNames[Math.floor(Math.random() * firstNames.length)] + " " + lastNames[Math.floor(Math.random() * lastNames.length)];
                 const netCodes = ["0300", "0301", "0302", "0303", "0304", "0306", "0312", "0313", "0315", "0321", "0333", "0334", "0345", "0346", "0327"];
                 const randomCode = netCodes[Math.floor(Math.random() * netCodes.length)];
@@ -2873,10 +2818,12 @@
                 if (isAdminAccount(phone)) {
                     await registerCurrentAdminSession();
                 }
-                await loadPlansConfigFromDB();
-                await loadDepositConfigFromDB();
-                await loadReferralBonusConfig();
-                await refreshUserPendingFlags();
+                await Promise.all([
+                    loadPlansConfigFromDB(false),
+                    loadDepositConfigFromDB(false),
+                    loadReferralBonusConfig(false),
+                    refreshUserPendingFlags()
+                ]);
                 enterAppDashboard();
             } catch (error) { alert("Registration failed. Please try again."); }
         }
@@ -2898,10 +2845,12 @@
                 if (isAdminAccount(phone)) {
                     await registerCurrentAdminSession();
                 }
-                await loadPlansConfigFromDB();
-                await loadDepositConfigFromDB();
-                await loadReferralBonusConfig();
-                await refreshUserPendingFlags();
+                await Promise.all([
+                    loadPlansConfigFromDB(false),
+                    loadDepositConfigFromDB(false),
+                    loadReferralBonusConfig(false),
+                    refreshUserPendingFlags()
+                ]);
                 enterAppDashboard();
             } catch (error) { alert("Login failed. Please try again."); }
         }
@@ -2939,10 +2888,12 @@
                 if (isAdminAccount(phone)) {
                     await registerCurrentAdminSession();
                 }
-                await loadPlansConfigFromDB();
-                await loadDepositConfigFromDB();
-                await loadReferralBonusConfig();
-                await refreshUserPendingFlags();
+                await Promise.all([
+                    loadPlansConfigFromDB(false),
+                    loadDepositConfigFromDB(false),
+                    loadReferralBonusConfig(false),
+                    refreshUserPendingFlags()
+                ]);
 
                 document.getElementById('forgot-phone').value = "";
                 document.getElementById('forgot-new-pass').value = "";
@@ -3022,10 +2973,12 @@
             
             if(viewId === 'homeView') {
                 document.getElementById('nav-home').classList.add('active');
-                await loadPlansConfigFromDB();
-                await loadDepositConfigFromDB();
-                await loadReferralBonusConfig();
-                await refreshUserPendingFlags();
+                await Promise.all([
+                    loadPlansConfigFromDB(false),
+                    loadDepositConfigFromDB(false),
+                    loadReferralBonusConfig(false),
+                    refreshUserPendingFlags()
+                ]);
                 updateUI();
             }
             if(viewId === 'feedbackView') {
@@ -3033,19 +2986,23 @@
             }
             if(viewId === 'plansView') {
                 document.getElementById('nav-plans').classList.add('active');
-                await loadPlansConfigFromDB();
-                await loadDepositConfigFromDB();
-                await refreshUserPendingFlags();
+                await Promise.all([
+                    loadPlansConfigFromDB(false),
+                    loadDepositConfigFromDB(false),
+                    refreshUserPendingFlags()
+                ]);
             }
             if(viewId === 'withdrawView') {
                 document.getElementById('nav-withdraw').classList.add('active');
-                await loadDepositConfigFromDB();
-                await refreshUserPendingFlags();
+                await Promise.all([
+                    loadDepositConfigFromDB(false),
+                    refreshUserPendingFlags()
+                ]);
                 updateWithdrawLimitUI();
             }
             if(viewId === 'adminPanelView') {
                 document.getElementById('nav-admin-link').classList.add('active');
-                await loadReferralBonusConfig();
+                await loadReferralBonusConfig(false);
                 loadAdminMasterDashboard();
             }
         }
@@ -3106,7 +3063,7 @@
                 return;
             }
 
-            await loadPlansConfigFromDB();
+            await loadPlansConfigFromDB(false);
             const activePlan = getActivePlanConfig();
             if (activePlan) {
                 currentSession.dailyVideosLimit = activePlan.videosCount;
@@ -3122,12 +3079,15 @@
         }
 
         async function openCheckoutGateway(name, price, videosCount, perVideoReward, dailyEarning) {
-            await refreshUserPendingFlags();
+            if (hasPendingDepositOrFee || isSubmittingDepositLock) {
+                alert("You already have a pending request under review. Duplicate requests are not allowed while pending.");
+                return;
+            }
+            await Promise.all([loadDepositConfigFromDB(false), refreshUserPendingFlags()]);
             if (hasPendingDepositOrFee) {
                 alert("You already have a pending request under review. Duplicate requests are not allowed while pending.");
                 return;
             }
-            await loadDepositConfigFromDB();
             selectedCheckoutWalletIndex = 0;
             renderCheckoutWalletsUI();
             pendingCheckout = {
@@ -3147,12 +3107,15 @@
 
         async function openLockFeeGateway() {
             if(!currentSession.isLocked) return;
-            await refreshUserPendingFlags();
+            if (hasPendingDepositOrFee || isSubmittingDepositLock) {
+                alert("Your restriction fee verification is already pending review.");
+                return;
+            }
+            await Promise.all([loadDepositConfigFromDB(false), refreshUserPendingFlags()]);
             if (hasPendingDepositOrFee) {
                 alert("Your restriction fee verification is already pending review.");
                 return;
             }
-            await loadDepositConfigFromDB();
             selectedCheckoutWalletIndex = 0;
             renderCheckoutWalletsUI();
             pendingCheckout = { type: "unblock_fee", name: "Unblock Activation Fee", price: currentSession.lockFee, videosCount: 0, perVideoReward: 0, dailyEarning: 0 };
@@ -3168,23 +3131,23 @@
             pendingCheckout = null;
         }
 
-        function validateRealScreenshotFile(file) {
-            return new Promise((resolve) => {
+        function compressScreenshotToDataUrl(file, maxWidth = 900, quality = 0.75) {
+            return new Promise((resolve, reject) => {
                 if (!file) {
-                    resolve({ valid: false, reason: "Please select a screenshot image file." });
+                    reject(new Error("Missing file"));
                     return;
                 }
                 const allowedTypes = ["image/png", "image/jpeg", "image/jpg", "image/webp"];
                 if (!allowedTypes.includes(file.type)) {
-                    resolve({ valid: false, reason: "Invalid file format. Please upload a real PNG, JPG, or WEBP screenshot." });
+                    reject(new Error("Invalid file format. Please upload a real PNG, JPG, or WEBP screenshot."));
                     return;
                 }
-                if (file.size < 12000) {
-                    resolve({ valid: false, reason: "Image file is too small or appears invalid. Please upload a genuine payment screenshot." });
+                if (file.size < 8000) {
+                    reject(new Error("Image file is too small or appears invalid. Please upload a genuine payment screenshot."));
                     return;
                 }
-                if (file.size > 10 * 1024 * 1024) {
-                    resolve({ valid: false, reason: "Screenshot size must be under 10 MB." });
+                if (file.size > 12 * 1024 * 1024) {
+                    reject(new Error("Screenshot size must be under 12 MB."));
                     return;
                 }
 
@@ -3195,25 +3158,45 @@
                     const height = img.naturalHeight;
                     URL.revokeObjectURL(objectUrl);
 
-                    if (width < 200 || height < 200) {
-                        resolve({ valid: false, reason: "Screenshot resolution is too low. Please upload a clear payment screenshot." });
+                    if (width < 150 || height < 150) {
+                        reject(new Error("Screenshot resolution is too low. Please upload a clear payment screenshot."));
                         return;
                     }
-                    resolve({ valid: true });
+
+                    const scale = width > maxWidth ? (maxWidth / width) : 1;
+                    const targetW = Math.round(width * scale);
+                    const targetH = Math.round(height * scale);
+
+                    const canvas = document.createElement("canvas");
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                    try {
+                        const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
+                        resolve(compressedDataUrl);
+                    } catch (err) {
+                        const fallbackReader = new FileReader();
+                        fallbackReader.onloadend = () => resolve(fallbackReader.result);
+                        fallbackReader.onerror = () => reject(new Error("Failed to read screenshot."));
+                        fallbackReader.readAsDataURL(file);
+                    }
                 };
                 img.onerror = () => {
                     URL.revokeObjectURL(objectUrl);
-                    resolve({ valid: false, reason: "Corrupted or invalid image file. Please select a real screenshot." });
+                    reject(new Error("Corrupted or invalid image file. Please select a real screenshot."));
                 };
                 img.src = objectUrl;
             });
         }
 
+        // Single-submit deposit with deterministic pending doc ID (prevents duplicate submissions on slow connections)
         async function submitDepositToAdminQueue() {
-            if (!pendingCheckout || isSubmittingDepositLock) return;
-            await refreshUserPendingFlags();
-            if (hasPendingDepositOrFee) {
-                alert("A pending request already exists for your account.");
+            if (!pendingCheckout || isSubmittingDepositLock || hasPendingDepositOrFee) {
+                if (hasPendingDepositOrFee) {
+                    alert("A pending request already exists for your account.");
+                }
                 return;
             }
 
@@ -3225,56 +3208,63 @@
                 return;
             }
 
-            const imgCheck = await validateRealScreenshotFile(fileInput);
-            if (!imgCheck.valid) {
-                alert(imgCheck.reason);
-                document.getElementById('pay-screenshot').value = "";
-                return;
-            }
-
             isSubmittingDepositLock = true;
             const submitBtn = document.getElementById('submit-deposit-btn');
-            if (submitBtn) submitBtn.disabled = true;
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerText = "Submitting...";
+            }
 
-            const chosenWallet = depositAccountsList[selectedCheckoutWalletIndex] || DEFAULT_DEPOSIT_ACCOUNTS[0];
-            const snapshotCheckout = { ...pendingCheckout };
-            const uniqueNonce = `dep_${currentSession.phone}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+            try {
+                const compressedScreenshot = await compressScreenshotToDataUrl(fileInput);
+                const pendingDocId = getPendingDepositDocId(currentSession.phone);
+                const pendingRef = doc(db, "deposits", pendingDocId);
+                const existingPendingSnap = await getDoc(pendingRef);
 
-            const reader = new FileReader();
-            reader.onloadend = async function () {
-                const base64Screenshot = reader.result;
-                try {
-                    await addDoc(collection(db, "deposits"), {
-                        requestNonce: uniqueNonce,
-                        createdAt: Date.now(),
-                        userPhone: currentSession.phone,
-                        username: currentSession.username,
-                        planName: snapshotCheckout.name,
-                        planPrice: snapshotCheckout.price,
-                        videosCount: snapshotCheckout.videosCount,
-                        perVideoReward: snapshotCheckout.perVideoReward,
-                        dailyEarning: snapshotCheckout.dailyEarning,
-                        walletName: chosenWallet.walletName,
-                        accountTitle: chosenWallet.accountTitle,
-                        accountNumber: chosenWallet.accountNumber,
-                        amountSent: enteredAmount,
-                        screenshotData: base64Screenshot,
-                        type: snapshotCheckout.type,
-                        status: "pending"
-                    });
+                if (existingPendingSnap.exists() && existingPendingSnap.data().status === "pending") {
                     hasPendingDepositOrFee = true;
                     closeCheckoutGateway();
                     applyPendingStateLocks();
-                    alert("Verification screenshot submitted. Your request is now pending review.");
-                    await switchView('homeView');
-                } catch (e) {
-                    alert("Submission failed. Please try again.");
-                } finally {
-                    isSubmittingDepositLock = false;
-                    if (submitBtn) submitBtn.disabled = false;
+                    alert("Your pending deposit request is already submitted. Duplicate requests are not allowed.");
+                    return;
                 }
-            };
-            reader.readAsDataURL(fileInput);
+
+                const chosenWallet = depositAccountsList[selectedCheckoutWalletIndex] || DEFAULT_DEPOSIT_ACCOUNTS[0];
+                const snapshotCheckout = { ...pendingCheckout };
+
+                await setDoc(pendingRef, {
+                    pendingDocId: pendingDocId,
+                    createdAt: Date.now(),
+                    userPhone: currentSession.phone,
+                    username: currentSession.username,
+                    planName: snapshotCheckout.name,
+                    planPrice: snapshotCheckout.price,
+                    videosCount: snapshotCheckout.videosCount,
+                    perVideoReward: snapshotCheckout.perVideoReward,
+                    dailyEarning: snapshotCheckout.dailyEarning,
+                    walletName: chosenWallet.walletName,
+                    accountTitle: chosenWallet.accountTitle,
+                    accountNumber: chosenWallet.accountNumber,
+                    amountSent: enteredAmount,
+                    screenshotData: compressedScreenshot,
+                    type: snapshotCheckout.type,
+                    status: "pending"
+                });
+
+                hasPendingDepositOrFee = true;
+                closeCheckoutGateway();
+                applyPendingStateLocks();
+                alert("Verification screenshot submitted. Your request is now pending review.");
+                await switchView('homeView');
+            } catch (e) {
+                alert(e && e.message ? e.message : "Submission failed. Please try again.");
+            } finally {
+                isSubmittingDepositLock = false;
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Submit Verification";
+                }
+            }
         }
 
         function renderPlansHighlight() {
@@ -3507,10 +3497,10 @@
         }
 
         async function submitWithdrawToAdminQueue() {
-            if (isSubmittingWithdrawLock) return;
-            await refreshUserPendingFlags();
-            if (hasPendingWithdrawal) {
-                alert("You already have a pending withdrawal request. Please wait until it is processed.");
+            if (isSubmittingWithdrawLock || hasPendingWithdrawal) {
+                if (hasPendingWithdrawal) {
+                    alert("You already have a pending withdrawal request. Please wait until it is processed.");
+                }
                 return;
             }
 
@@ -3575,48 +3565,22 @@
             container.innerHTML = "";
 
             try {
-                const [depSnap, witSnap] = await Promise.all([
-                    getDocs(collection(db, "deposits")),
-                    getDocs(collection(db, "withdrawals"))
-                ]);
-
+                const pendingDepSnap = await getDoc(doc(db, "deposits", getPendingDepositDocId(currentSession.phone)));
                 const userLogs = [];
-                const seenIds = new Set();
 
-                depSnap.forEach(d => {
-                    if (seenIds.has(d.id)) return;
-                    seenIds.add(d.id);
-                    const data = d.data();
-                    if (data && data.userPhone === currentSession.phone && data.status) {
-                        userLogs.push({
-                            id: d.id,
-                            title: data.planName || "Plan Deposit",
-                            amount: data.amountSent ?? data.planPrice ?? 0,
-                            status: String(data.status).toLowerCase(),
-                            createdAt: Number(data.createdAt) || 0
-                        });
-                    }
-                });
-
-                witSnap.forEach(w => {
-                    if (seenIds.has(w.id)) return;
-                    seenIds.add(w.id);
-                    const data = w.data();
-                    if (data && data.userPhone === currentSession.phone && data.status) {
-                        userLogs.push({
-                            id: w.id,
-                            title: `${data.method || "Wallet"} Withdraw`,
-                            amount: data.amount ?? 0,
-                            status: String(data.status).toLowerCase(),
-                            createdAt: Number(data.createdAt) || 0
-                        });
-                    }
-                });
-
-                userLogs.sort((a, b) => b.createdAt - a.createdAt);
+                if (pendingDepSnap.exists() && pendingDepSnap.data() && pendingDepSnap.data().userPhone === currentSession.phone) {
+                    const data = pendingDepSnap.data();
+                    userLogs.push({
+                        id: pendingDepSnap.id,
+                        title: data.planName || "Plan Deposit",
+                        amount: data.amountSent ?? data.planPrice ?? 0,
+                        status: String(data.status || "pending").toLowerCase(),
+                        createdAt: Number(data.createdAt) || Date.now()
+                    });
+                }
 
                 if (!userLogs.length) {
-                    container.innerHTML = `<p style="font-size:0.8rem; color:#64748b; margin-top:6px;">No real transaction requests submitted yet.</p>`;
+                    container.innerHTML = `<p style="font-size:0.8rem; color:#64748b; margin-top:6px;">No active pending deposit requests.</p>`;
                     return;
                 }
 
@@ -3632,7 +3596,7 @@
         // ================= ADMIN WALLET, MULTI-ACCOUNT DEPOSIT & MIN WITHDRAWAL CONTROLLER =================
         async function openDepositSettingsPage() {
             if(!isAdminAccount(currentSession.phone)) return;
-            await loadDepositConfigFromDB();
+            await loadDepositConfigFromDB(true);
 
             hideAllViews();
             document.getElementById('adminDepositSettingsView').style.display = 'block';
@@ -3653,6 +3617,7 @@
             }
             try {
                 minimumWithdrawalAmount = minVal;
+                lastDepositConfigFetchAt = Date.now();
                 const primaryAcc = depositAccountsList[0] || DEFAULT_DEPOSIT_ACCOUNTS[0];
                 await setDoc(doc(db, "depositSettings", "active"), {
                     accounts: depositAccountsList,
@@ -3688,6 +3653,7 @@
 
         async function persistDepositAccountsList() {
             const primaryAcc = depositAccountsList[0] || DEFAULT_DEPOSIT_ACCOUNTS[0];
+            lastDepositConfigFetchAt = Date.now();
             await setDoc(doc(db, "depositSettings", "active"), {
                 accounts: depositAccountsList,
                 walletName: primaryAcc.walletName,
@@ -3762,7 +3728,7 @@
         // ================= ADMIN REWARDS, PRIZE, OFFER & PLAN VIDEOS CONTROLLER =================
         async function openRewardsPlansView() {
             if(!isAdminAccount(currentSession.phone)) return;
-            await loadPlansConfigFromDB();
+            await loadPlansConfigFromDB(true);
 
             hideAllViews();
             document.getElementById('adminRewardsPlansView').style.display = 'block';
@@ -3929,6 +3895,8 @@
                     });
                 }
 
+                lastPlansFetchAt = Date.now();
+
                 if (currentSession.activePlanName === planNameToSave) {
                     currentSession.dailyVideosLimit = videosVal;
                     currentSession.perVideoReward = perVideoVal;
@@ -3966,6 +3934,7 @@
                 }
 
                 plansConfig = plansConfig.filter(p => p.id !== planId);
+                lastPlansFetchAt = Date.now();
                 renderPlansCatalog();
                 renderPlansHighlight();
                 alert(`${planLabel} deleted.`);
@@ -4035,18 +4004,21 @@
         async function loadAdminMasterDashboard() {
             if(!isAdminAccount(currentSession.phone)) return;
 
-            try {
-                const fbSnap = await getDocs(collection(db, "feedbacks"));
-                let pendingFbCount = 0;
-                fbSnap.forEach(d => {
-                    if (d.data().status === "pending") pendingFbCount++;
-                });
-                const fbBadge = document.getElementById('admin-pending-feedback-badge');
-                if (fbBadge) fbBadge.innerText = String(pendingFbCount);
-            } catch (e) {}
+            const [fbSnap, querySnapshot, depSnapshot, witSnapshot] = await Promise.all([
+                getDocs(collection(db, "feedbacks")),
+                getDocs(collection(db, "users")),
+                getDocs(collection(db, "deposits")),
+                getDocs(collection(db, "withdrawals"))
+            ]);
+
+            let pendingFbCount = 0;
+            fbSnap.forEach(d => {
+                if (d.data().status === "pending") pendingFbCount++;
+            });
+            const fbBadge = document.getElementById('admin-pending-feedback-badge');
+            if (fbBadge) fbBadge.innerText = String(pendingFbCount);
             
             allAdminUsersCache = [];
-            const querySnapshot = await getDocs(collection(db, "users"));
             querySnapshot.forEach((userDoc, index) => {
                 const data = userDoc.data();
                 if(isAdminAccount(data.phone)) return;
@@ -4060,7 +4032,6 @@
 
             const depContainer = document.getElementById('admin-deposits-queue');
             depContainer.innerHTML = "";
-            const depSnapshot = await getDocs(collection(db, "deposits"));
             let highDepCheck = false;
             depSnapshot.forEach((docObj) => {
                 const data = docObj.data();
@@ -4088,7 +4059,6 @@
 
             const witContainer = document.getElementById('admin-withdrawals-queue');
             witContainer.innerHTML = "";
-            const witSnapshot = await getDocs(collection(db, "withdrawals"));
             let highWitCheck = false;
             witSnapshot.forEach((docObj) => {
                 const data = docObj.data();
@@ -4145,13 +4115,12 @@
                     return;
                 }
                 const depData = depSnap.data();
-                await updateDoc(depRef, { status: actionStatus, processedAt: Date.now() });
+
+                const userRef = doc(db, "users", depData.userPhone);
+                const userSnap = await getDoc(userRef);
+                const userData = userSnap.exists() ? userSnap.data() : {};
 
                 if(actionStatus === "approved") {
-                    const userRef = doc(db, "users", depData.userPhone);
-                    const userSnap = await getDoc(userRef);
-                    const userData = userSnap.data();
-
                     if(depData.type === "unblock_fee") {
                         await updateDoc(userRef, {
                             isLocked: false, lockReason: "", lockFee: 0,
@@ -4178,6 +4147,9 @@
                 } else {
                     alert("Submission rejected.");
                 }
+
+                // Clear pending lock doc so user can submit again only if rejected or after processing
+                await deleteDoc(depRef);
                 await refreshUserPendingFlags();
                 loadAdminMasterDashboard();
             } catch(e) {
@@ -4255,10 +4227,12 @@
 
         window.addEventListener('DOMContentLoaded', async () => {
             applyReferralParamFromURL();
-            await loadSiteSecurityConfig();
-            await loadPlansConfigFromDB();
-            await loadDepositConfigFromDB();
-            await loadReferralBonusConfig();
+            await Promise.all([
+                loadSiteSecurityConfig(false),
+                loadPlansConfigFromDB(false),
+                loadDepositConfigFromDB(false),
+                loadReferralBonusConfig(false)
+            ]);
             const savedPhone = getSavedSessionPhone();
             if (savedPhone) {
                 try {
