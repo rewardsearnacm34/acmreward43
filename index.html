@@ -142,6 +142,31 @@
             vertical-align: middle;
         }
 
+        /* --- INACTIVITY WARNING BANNER --- */
+        .inactivity-warning-banner {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 22px;
+            padding: 15px 16px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .inactivity-warning-banner h4 {
+            color: #b45309;
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .inactivity-warning-banner p {
+            font-size: 0.82rem;
+            color: #78350f;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
         /* --- HOME SCREEN --- */
         .main-balance-wrapper {
             background: linear-gradient(135deg, #4f46e5 0%, #2563eb 55%, #0ea5e9 100%);
@@ -821,6 +846,22 @@
             border-radius: 8px;
             margin-right: 6px;
         }
+        .last-opened-badge {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+        .last-opened-badge.warn {
+            background: #fef3c7;
+            color: #b45309;
+            border-color: #fcd34d;
+        }
         .user-filter-bar {
             display: flex;
             flex-wrap: wrap;
@@ -1102,6 +1143,11 @@
                     <span class="counter-label"><span class="live-dot"></span>Online Active</span>
                     <span class="counter-value" id="live-online-users" style="color: #34d399;">402,859</span>
                 </div>
+            </div>
+
+            <div class="inactivity-warning-banner" id="dashboard-inactivity-banner">
+                <h4><i class="fa-solid fa-clock"></i> Account Inactivity Warning</h4>
+                <p id="inactivity-warning-text">Your account has been inactive for over 12 days. Please open and complete your tasks to resolve this inactivity issue, otherwise your account will be permanently deleted after 15 days of inactivity.</p>
             </div>
 
             <div class="error-lock-banner" id="dashboard-lock-banner" onclick="openLockFeeGateway()">
@@ -1467,7 +1513,7 @@
                     <div>
                         <div class="admin-user-title"><i class="fa-solid fa-lock" style="color:#ef4444;"></i> Private Website Lock</div>
                         <div style="font-size:0.78rem; color:#64748b; margin-top:2px;">
-                            When ON, direct links and normal user views are blocked; only Master Panel access works.
+                            When ON, direct links and normal user access are blocked; only Master Panel access works.
                         </div>
                     </div>
                     <button type="button" class="admin-btn-action admin-btn-danger" id="private-mode-toggle-btn" onclick="togglePrivateWebsiteMode()">
@@ -1630,11 +1676,12 @@
         let isSubmittingFeedbackLock = false;
         let selectedFeedbackStarRating = 5;
         let liveFeedbackStreamInterval = null;
-        let liveReviewCursor = 0;
         let renderedLiveReviews = [];
         let approvedUserReviewsCache = [];
+        const usedLiveReviewKeys = new Set();
+        const usedLiveReviewUserIds = new Set();
 
-        // Lightweight cache timestamps (ms) to eliminate repeated slow Firestore reads
+        // Lightweight cache timestamps (ms)
         const CACHE_TTL_MS = 120000;
         let lastPlansFetchAt = 0;
         let lastDepositConfigFetchAt = 0;
@@ -1646,23 +1693,59 @@
         const SESSION_STORAGE_KEY = "acm_persistent_session_phone";
         const DEVICE_ID_STORAGE_KEY = "acm_device_session_id";
         const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+        const DAY_MS = 24 * 60 * 60 * 1000;
+        const UNPAID_DELETE_DAYS = 10;
+        const PAID_WARNING_DAYS = 12; // 3 days before 15-day deletion
+        const PAID_DELETE_DAYS = 15;
 
         function getPendingDepositDocId(userPhone) {
             const safePhone = encodeURIComponent(String(userPhone || "").trim());
             return `dep_${safePhone}_pending`;
         }
 
-        const LIVE_REVIEWS_CATALOG = [
-            { name: "Bilal Ahmed", userId: "USR-8492", stars: 5, text: "Yes mujhy payment received ho gayi hai, bohat acha platform hai hum daily kaam kar rahe hain." },
-            { name: "Ayesha Tariq", userId: "USR-3910", stars: 5, text: "Hum aur hamare friends bhi is par kaam kar rahe hain, daily videos dekhte hain aur account mein balance add hota hai." },
-            { name: "Tariq Mehmood", userId: "USR-6174", stars: 5, text: "Hum ne bara plan bhi active kiya hai, daily video reward bilkul time par account mein add ho jata hai." },
-            { name: "Usman Ghani", userId: "USR-2048", stars: 5, text: "Hum ne apne friends ko refer bhi kiya hai wo bhi join hain aur sab ko acha profit mil raha hai." },
-            { name: "Hina Siddiqui", userId: "USR-7529", stars: 5, text: "Yes mujhy withdrawal JazzCash mein receive ho gaya hai, bohat trusted aur smooth system hai." },
-            { name: "Kamran Shah", userId: "USR-9183", stars: 5, text: "Daily videos watch karke wallet balance barhta hai, main ne Plan 3 active kiya hai aur bohot khush hoon." },
-            { name: "Zainab Raza", userId: "USR-5306", stars: 5, text: "Hamare poore group ne join kiya hua hai, referral bonus bhi milta hai aur videos ka reward bhi foran add hota hai." },
-            { name: "Hamza Butt", userId: "USR-4615", stars: 5, text: "Acha platform hai, pehle chota plan liya tha ab bara plan active kiya hai aur daily earning ho rahi hai." },
-            { name: "Nadia Farooq", userId: "USR-1294", stars: 5, text: "Mujhy aaj hi withdraw receive hua hai, daily 25 seconds ki videos dekhna bohat asaan hai." },
-            { name: "Daniyal Mirza", userId: "USR-8831", stars: 5, text: "Maine apne 4 doston ko refer kiya hai wo bhi active hain aur sab ka balance daily barh raha hai." }
+        // Rich diverse pool for unique non-repeating live reviews
+        const REVIEW_FIRST_NAMES = [
+            "Bilal", "Ayesha", "Tariq", "Usman", "Hina", "Kamran", "Zainab", "Hamza",
+            "Nadia", "Daniyal", "Sana", "Faisal", "Kiran", "Waqas", "Mehwish", "Imran",
+            "Saima", "Adnan", "Rabia", "Zeeshan", "Farhan", "Amina", "Yasir", "Mahnoor",
+            "Salman", "Nimra", "Rizwan", "Hafsa", "Shoaib", "Anam", "Junaid", "Fatima"
+        ];
+        const REVIEW_LAST_NAMES = [
+            "Ahmed", "Tariq", "Mehmood", "Ghani", "Siddiqui", "Shah", "Raza", "Butt",
+            "Farooq", "Mirza", "Khan", "Malik", "Sheikh", "Hassan", "Iqbal", "Qureshi",
+            "Chaudhry", "Abbasi", "Javed", "Bhatti", "Rasheed", "Zafar", "Akram", "Aslam"
+        ];
+        const UNIQUE_LIVE_REVIEW_MESSAGES = [
+            "Yes mujhy payment received ho gayi hai, bohat acha platform hai hum daily kaam kar rahe hain.",
+            "Hum aur hamare friends bhi is par kaam kar rahe hain, daily videos dekhte hain aur account mein balance add hota hai.",
+            "Hum ne bara plan bhi active kiya hai, daily video reward bilkul time par account mein add ho jata hai.",
+            "Hum ne apne friends ko refer bhi kiya hai wo bhi join hain aur sab ko acha profit mil raha hai.",
+            "Mujhy aaj hi withdraw JazzCash mein receive hua hai, bohat trusted aur smooth system hai.",
+            "Daily 25 seconds ki videos watch karke wallet balance barhta hai, main ne Plan 3 active kiya hai.",
+            "Hamare poore group ne join kiya hua hai, referral bonus bhi milta hai aur videos ka reward bhi foran add hota hai.",
+            "Pehle chota plan liya tha ab bara plan active kiya hai aur daily earning time par mil rahi hai.",
+            "EasyPaisa par withdrawal bohat jaldi receive ho gaya hai, main apne doston ko bhi invite kar raha hoon.",
+            "Maine apne 4 doston ko refer kiya hai wo bhi active hain aur sab ka balance daily barh raha hai.",
+            "Is website par kaam karna bohot asaan hai, rozana videos dekh kar acha profit ban jata hai.",
+            "Plan 2 active karne ke baad har roz ka reward claim karke withdraw liya hai, 100% genuine.",
+            "Mere cousin ne mujhy link bheja tha, ab main khud bhi daily task complete karke earning kar raha hoon.",
+            "Withdrawal request approve hone ke baad sidha bank account mein payment aa gayi, shukriya ACM Global.",
+            "Hum office ke 5 dost mil kar daily tasks karte hain aur sab ko regular payouts mil rahe hain.",
+            "Plan 4 upgrade kiya hai, is ka daily reward bohot zabardast hai aur system bilkul fast chalta hai.",
+            "Refer link se dost ko join karwaya tha, jaise hi us ne plan active kiya mujhy referral bonus mil gaya.",
+            "Kisi bhi waqt mobile se 25 second ki videos dekh kar daily earning jama ho jati hai.",
+            "Aaj meri teesri payment bhi clear ho gayi hai, bohat behtareen aur bharosemand platform hai.",
+            "Naye members bhi roz join ho rahe hain aur hamari team ka har member daily profit le raha hai.",
+            "SadaPay account mein withdraw receive hua hai, koi masla nahi bana bohot fast service hai.",
+            "Daily task quota mukammal karke claim all dabate hi balance foran main wallet mein aa jata hai.",
+            "Main pichle mahine se regular kaam kar raha hoon, ab tak kai withdrawals le chuka hoon.",
+            "Apne bhai aur doston ko bhi join karwaya hai, sab ke plans active hain aur achi earning ho rahi hai.",
+            "Bara plan lene ka bohat faida hua hai, daily earning double ho gayi hai aur payout bhi time par milta hai.",
+            "NayaPay par aaj hi payout mila hai, har cheez transparent aur clear hai.",
+            "Rozana subah videos watch kar leta hoon aur shaam tak wallet balance withdraw ke liye ready hota hai.",
+            "Hamare shehar se bohot se members join hain, sab ko withdrawal aur referral bonus mil raha hai.",
+            "Customer service aur system dono bohot fast hain, mujhy meri payment poori mili hai.",
+            "Acha platform hai jahan daily thora sa time de kar achi extra income banayi ja sakti hai."
         ];
 
         const DEFAULT_DEPOSIT_ACCOUNTS = [
@@ -1742,6 +1825,113 @@
             }
         });
 
+        // ================= ACCOUNT LIFECYCLE, LAST OPENED TRACKING & AUTO-CLEANUP =================
+        function hasUserActivePaidPlan(userObj) {
+            if (!userObj) return false;
+            return Boolean(String(userObj.activePlanName || "").trim()) && Number(userObj.activePlanPrice || 0) > 0;
+        }
+
+        function getUserLastActivityTimestamp(userObj) {
+            if (!userObj) return Date.now();
+            const candidates = [
+                Number(userObj.lastActiveAt) || 0,
+                Number(userObj.lastTaskCompletedAt) || 0,
+                Number(userObj.createdAt) || 0
+            ].filter(v => v > 0);
+            return candidates.length ? Math.max(...candidates) : Date.now();
+        }
+
+        function evaluateAccountRetentionStatus(userObj) {
+            if (!userObj || isAdminAccount(userObj.phone)) {
+                return { shouldDelete: false, showInactivityWarning: false, daysInactive: 0, daysRemaining: 999 };
+            }
+
+            const now = Date.now();
+            const isPaid = hasUserActivePaidPlan(userObj);
+
+            if (!isPaid) {
+                const createdTs = Number(userObj.createdAt) || Number(userObj.lastActiveAt) || now;
+                const daysSinceCreated = (now - createdTs) / DAY_MS;
+                return {
+                    shouldDelete: daysSinceCreated >= UNPAID_DELETE_DAYS,
+                    showInactivityWarning: false,
+                    daysInactive: Math.floor(daysSinceCreated),
+                    daysRemaining: Math.max(0, Math.ceil(UNPAID_DELETE_DAYS - daysSinceCreated))
+                };
+            }
+
+            // Paid user: warn after 12 days of inactivity (3 days before 15-day auto-delete)
+            const lastActivityTs = getUserLastActivityTimestamp(userObj);
+            const daysInactive = (now - lastActivityTs) / DAY_MS;
+            return {
+                shouldDelete: daysInactive >= PAID_DELETE_DAYS,
+                showInactivityWarning: daysInactive >= PAID_WARNING_DAYS && daysInactive < PAID_DELETE_DAYS,
+                daysInactive: Math.floor(daysInactive),
+                daysRemaining: Math.max(0, Math.ceil(PAID_DELETE_DAYS - daysInactive))
+            };
+        }
+
+        async function updateUserLastOpenedTimestamp(userObj, phoneKey, forceWrite = false) {
+            if (!userObj || !phoneKey) return;
+            const now = Date.now();
+            const prev = Number(userObj.lastActiveAt) || 0;
+            userObj.lastActiveAt = now;
+            if (!userObj.createdAt) {
+                userObj.createdAt = now;
+            }
+            if (forceWrite || (now - prev) > 60000) {
+                try {
+                    await updateDoc(doc(db, "users", phoneKey), {
+                        lastActiveAt: now,
+                        createdAt: userObj.createdAt
+                    });
+                } catch (e) {}
+            }
+        }
+
+        async function runExpiredAccountsAutoCleanup(usersSnap = null) {
+            try {
+                const snap = usersSnap || await getDocs(collection(db, "users"));
+                const deletePromises = [];
+                snap.forEach(userDoc => {
+                    const data = userDoc.data();
+                    if (!data || isAdminAccount(data.phone)) return;
+                    const status = evaluateAccountRetentionStatus(data);
+                    if (status.shouldDelete) {
+                        deletePromises.push(deleteDoc(doc(db, "users", userDoc.id)));
+                    }
+                });
+                if (deletePromises.length) {
+                    await Promise.all(deletePromises);
+                }
+            } catch (e) {
+                console.error("Account cleanup error:", e);
+            }
+        }
+
+        function formatLastOpenedSummary(ts) {
+            const stamp = Number(ts) || 0;
+            if (!stamp) return "Never recorded";
+            const diffMs = Math.max(0, Date.now() - stamp);
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHrs = Math.floor(diffMs / (60 * 60000));
+            const diffDays = Math.floor(diffMs / DAY_MS);
+
+            let relative = "Just now";
+            if (diffDays >= 1) relative = `${diffDays}d ago`;
+            else if (diffHrs >= 1) relative = `${diffHrs}h ago`;
+            else if (diffMins >= 1) relative = `${diffMins}m ago`;
+
+            const dateStr = new Date(stamp).toLocaleString([], {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            return `${dateStr} (${relative})`;
+        }
+
+        // ================= UNIQUE NON-REPEATING LIVE FEEDBACK ENGINE =================
         function formatStarIcons(count) {
             const safe = Math.max(1, Math.min(5, parseInt(count, 10) || 5));
             return "★".repeat(safe) + "☆".repeat(5 - safe);
@@ -1805,22 +1995,44 @@
             `).join("");
         }
 
-        function appendNextLiveReview() {
-            const baseItem = LIVE_REVIEWS_CATALOG[liveReviewCursor % LIVE_REVIEWS_CATALOG.length];
-            liveReviewCursor++;
-            const suffixNum = Math.floor(1000 + Math.random() * 9000);
+        function generateUniqueLiveReviewItem() {
+            if (usedLiveReviewKeys.size >= UNIQUE_LIVE_REVIEW_MESSAGES.length) {
+                usedLiveReviewKeys.clear();
+            }
+
+            const availableIndices = [];
+            for (let i = 0; i < UNIQUE_LIVE_REVIEW_MESSAGES.length; i++) {
+                if (!usedLiveReviewKeys.has(i)) {
+                    availableIndices.push(i);
+                }
+            }
+            const chosenMsgIdx = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+            usedLiveReviewKeys.add(chosenMsgIdx);
+
+            const firstName = REVIEW_FIRST_NAMES[Math.floor(Math.random() * REVIEW_FIRST_NAMES.length)];
+            const lastName = REVIEW_LAST_NAMES[Math.floor(Math.random() * REVIEW_LAST_NAMES.length)];
+
+            let uniqueId = "";
+            do {
+                uniqueId = `USR-${Math.floor(1000 + Math.random() * 9000)}`;
+            } while (usedLiveReviewUserIds.has(uniqueId) && usedLiveReviewUserIds.size < 8500);
+            usedLiveReviewUserIds.add(uniqueId);
+
             const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
-            const freshReview = {
-                name: baseItem.name,
-                userId: `${baseItem.userId.slice(0, 4)}-${suffixNum}`,
-                stars: baseItem.stars,
-                text: baseItem.text,
+            return {
+                name: `${firstName} ${lastName}`,
+                userId: uniqueId,
+                stars: 5,
+                text: UNIQUE_LIVE_REVIEW_MESSAGES[chosenMsgIdx],
                 timeLabel: `Live • ${nowStr}`
             };
+        }
 
+        function appendNextLiveReview() {
+            const freshReview = generateUniqueLiveReviewItem();
             renderedLiveReviews.unshift(freshReview);
-            if (renderedLiveReviews.length > 10) {
+            if (renderedLiveReviews.length > 15) {
                 renderedLiveReviews.pop();
             }
             renderFeedbackReviewsList();
@@ -1836,7 +2048,7 @@
             renderFeedbackReviewsList();
             liveFeedbackStreamInterval = setInterval(() => {
                 appendNextLiveReview();
-            }, 4500);
+            }, 4800);
         }
 
         function stopLiveFeedbackStream() {
@@ -2457,7 +2669,6 @@
             if (amtInput) amtInput.disabled = hasPendingWithdrawal;
         }
 
-        // Fast single-document pending check (avoids full collection scan on slow connections)
         async function refreshUserPendingFlags() {
             if (!currentSession) {
                 hasPendingDepositOrFee = false;
@@ -2681,6 +2892,19 @@
             if (refBadgeEl) {
                 refBadgeEl.innerText = `Bonus: Rs ${Number(referralBonusAmount).toLocaleString()}`;
             }
+
+            // Show 3-day advance inactivity warning banner if paid user is inactive 12-14 days
+            const inactivityBanner = document.getElementById('dashboard-inactivity-banner');
+            const inactivityText = document.getElementById('inactivity-warning-text');
+            const retentionState = evaluateAccountRetentionStatus(currentSession);
+            if (inactivityBanner && retentionState.showInactivityWarning) {
+                inactivityBanner.style.display = 'block';
+                if (inactivityText) {
+                    inactivityText.innerText = `Warning: Your account has been inactive for ${retentionState.daysInactive} days. Please resolve this inactivity issue and complete your daily tasks within ${retentionState.daysRemaining} day(s), otherwise your account will be permanently deleted after 15 days of inactivity.`;
+                }
+            } else if (inactivityBanner) {
+                inactivityBanner.style.display = 'none';
+            }
             
             const banner = document.getElementById('dashboard-lock-banner');
             if(currentSession.isLocked === true) {
@@ -2799,6 +3023,7 @@
                 }
 
                 const referredByPhone = (rawRef && rawRef !== phone) ? rawRef : "";
+                const nowTs = Date.now();
 
                 let newUser = { 
                     username: user, phone: phone, password: pass, balance: 0.00, 
@@ -2809,7 +3034,8 @@
                     lastTaskCompletedAt: 0, lastTaskPlanName: "",
                     referredBy: referredByPhone,
                     referralBonusAwarded: false,
-                    createdAt: Date.now()
+                    createdAt: nowTs,
+                    lastActiveAt: nowTs
                 };
 
                 await setDoc(userRef, newUser);
@@ -2840,8 +3066,26 @@
                     alert("Invalid credentials. Please check your account and password.");
                     return;
                 }
-                currentSession = userSnap.data();
+                const loadedData = userSnap.data();
+
+                // Check auto-deletion rules (10 days unpaid / 15 days inactive paid)
+                const retention = evaluateAccountRetentionStatus(loadedData);
+                if (retention.shouldDelete) {
+                    await deleteDoc(userRef);
+                    clearPersistentSession();
+                    alert("This account has been automatically removed due to inactivity.");
+                    return;
+                }
+
+                currentSession = loadedData;
                 savePersistentSession(phone);
+
+                // For paid users in the 12-14 day warning window, keep old timestamp until they do a task or dismiss via activity,
+                // while still recording login metadata if not in warning window.
+                if (!retention.showInactivityWarning) {
+                    await updateUserLastOpenedTimestamp(currentSession, phone, true);
+                }
+
                 if (isAdminAccount(phone)) {
                     await registerCurrentAdminSession();
                 }
@@ -2881,7 +3125,7 @@
                     return;
                 }
 
-                await updateDoc(userRef, { password: newPass });
+                await updateDoc(userRef, { password: newPass, lastActiveAt: Date.now() });
                 const updatedSnap = await getDoc(userRef);
                 currentSession = updatedSnap.data();
                 savePersistentSession(phone);
@@ -3191,7 +3435,6 @@
             });
         }
 
-        // Single-submit deposit with deterministic pending doc ID (prevents duplicate submissions on slow connections)
         async function submitDepositToAdminQueue() {
             if (!pendingCheckout || isSubmittingDepositLock || hasPendingDepositOrFee) {
                 if (hasPendingDepositOrFee) {
@@ -3474,6 +3717,7 @@
 
             const amountToClaim = parseFloat(collectedRewardsPool.toFixed(2));
             currentSession.balance = parseFloat((parseFloat(currentSession.balance || 0) + amountToClaim).toFixed(2));
+            currentSession.lastActiveAt = Date.now();
             collectedRewardsPool = 0;
 
             if (allTasksDone) {
@@ -3529,6 +3773,7 @@
 
             try {
                 currentSession.balance = parseFloat((currentSession.balance - amount).toFixed(2));
+                currentSession.lastActiveAt = Date.now();
                 await saveCurrentSessionToDatabase();
 
                 await addDoc(collection(db, "withdrawals"), {
@@ -3980,12 +4225,22 @@
                     ? `<span style="color:#4f46e5; font-weight:800;">${data.activePlanName}</span>`
                     : `<span style="color:#64748b; font-weight:700;">No Plan</span>`;
 
+                const lastOpenedTs = getUserLastActivityTimestamp(data);
+                const retention = evaluateAccountRetentionStatus(data);
+                const lastOpenedText = formatLastOpenedSummary(lastOpenedTs);
+                const warnLabel = retention.showInactivityWarning
+                    ? ` • Warning Active (${retention.daysRemaining}d left)`
+                    : (!hasUserActivePaidPlan(data) ? ` • Auto-deletes in ${retention.daysRemaining}d if no plan` : '');
+
                 return `
                     <div class="admin-card">
                         <div class="admin-user-header">
                             <div>
                                 <div class="admin-user-title"><span class="user-index-badge">#${idx + 1}</span>${data.username} ${lockStatusText}</div>
                                 <div style="font-size:0.8rem; color:#64748b; margin-top:3px;">Account: ${data.phone} | Plan: ${planBadge} | Wallet: Rs ${data.balance}</div>
+                                <div class="last-opened-badge ${retention.showInactivityWarning ? 'warn' : ''}">
+                                    <i class="fa-regular fa-clock"></i> Last Opened: ${lastOpenedText}${warnLabel}
+                                </div>
                             </div>
                             <button type="button" class="delete-user-btn" onclick="adminDeleteUserAccount('${data.phone}', '${String(data.username || "").replace(/'/g, "\\'")}')">
                                 <i class="fa-solid fa-trash"></i> Delete
@@ -4011,6 +4266,9 @@
                 getDocs(collection(db, "withdrawals"))
             ]);
 
+            // Auto-cleanup expired accounts (10 days unpaid / 15 days inactive paid)
+            await runExpiredAccountsAutoCleanup(querySnapshot);
+
             let pendingFbCount = 0;
             fbSnap.forEach(d => {
                 if (d.data().status === "pending") pendingFbCount++;
@@ -4022,6 +4280,8 @@
             querySnapshot.forEach((userDoc, index) => {
                 const data = userDoc.data();
                 if(isAdminAccount(data.phone)) return;
+                const retention = evaluateAccountRetentionStatus(data);
+                if (retention.shouldDelete) return;
                 allAdminUsersCache.push({
                     ...data,
                     _sortOrder: Number(data.createdAt) || index
@@ -4124,7 +4384,8 @@
                     if(depData.type === "unblock_fee") {
                         await updateDoc(userRef, {
                             isLocked: false, lockReason: "", lockFee: 0,
-                            total_deposit: (userData.total_deposit || 0) + depData.amountSent
+                            total_deposit: (userData.total_deposit || 0) + depData.amountSent,
+                            lastActiveAt: Date.now()
                         });
                         alert("Restriction fee approved and account unlocked.");
                     } else {
@@ -4139,7 +4400,8 @@
                             dailyVideosLimit: finalVideos,
                             perVideoReward: finalPerVideo,
                             dailyEarning: finalDaily,
-                            total_deposit: (userData.total_deposit || 0) + depData.planPrice
+                            total_deposit: (userData.total_deposit || 0) + depData.planPrice,
+                            lastActiveAt: Date.now()
                         });
                         await rewardReferrerOnPlanActivation(userData, depData.userPhone);
                         alert("Plan approved and activated.");
@@ -4148,7 +4410,6 @@
                     alert("Submission rejected.");
                 }
 
-                // Clear pending lock doc so user can submit again only if rejected or after processing
                 await deleteDoc(depRef);
                 await refreshUserPendingFlags();
                 loadAdminMasterDashboard();
@@ -4236,10 +4497,28 @@
             const savedPhone = getSavedSessionPhone();
             if (savedPhone) {
                 try {
-                    const userSnap = await getDoc(doc(db, "users", savedPhone));
+                    const userRef = doc(db, "users", savedPhone);
+                    const userSnap = await getDoc(userRef);
                     if (userSnap.exists()) {
-                        currentSession = userSnap.data();
+                        const loadedData = userSnap.data();
+
+                        // Enforce 10-day unpaid & 15-day inactive paid auto-deletion
+                        const retention = evaluateAccountRetentionStatus(loadedData);
+                        if (retention.shouldDelete) {
+                            await deleteDoc(userRef);
+                            clearPersistentSession();
+                            currentSession = null;
+                            switchAuth('registerView');
+                            return;
+                        }
+
+                        currentSession = loadedData;
                         savePersistentSession(savedPhone);
+
+                        if (!retention.showInactivityWarning) {
+                            await updateUserLastOpenedTimestamp(currentSession, savedPhone, false);
+                        }
+
                         if (isAdminAccount(savedPhone)) {
                             const stillAllowed = await isCurrentDeviceStillAllowedAdminSession();
                             if (!stillAllowed) {
@@ -4247,6 +4526,7 @@
                                 currentSession = null;
                             } else {
                                 await registerCurrentAdminSession();
+                                runExpiredAccountsAutoCleanup();
                             }
                         }
                         if (currentSession) {
