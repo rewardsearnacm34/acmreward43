@@ -142,6 +142,39 @@
             vertical-align: middle;
         }
 
+        /* --- DAILY REWARD CLAIM CARD ON HOME --- */
+        .daily-reward-home-card {
+            background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 60%, #6d28d9 100%);
+            color: #ffffff;
+            border-radius: 24px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.35);
+            border: 1px solid rgba(196, 181, 253, 0.35);
+        }
+        .daily-reward-title { font-size: 0.92rem; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 7px; }
+        .daily-reward-sub { font-size: 0.75rem; color: #e0e7ff; font-weight: 700; margin-top: 3px; }
+        .claim-daily-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .claim-daily-btn:disabled {
+            background: rgba(15, 23, 42, 0.45);
+            color: #cbd5e1;
+            cursor: not-allowed;
+        }
+
         /* --- INACTIVITY WARNING BANNER --- */
         .inactivity-warning-banner {
             background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
@@ -1007,8 +1040,8 @@
         }
 
         /* --- LOG LIST FOR USER --- */
-        .log-item { background: white; padding: 12px 14px; border-radius: 16px; margin-top: 8px; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
-        .status-badge { padding: 4px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 800; }
+        .log-item { background: white; padding: 12px 14px; border-radius: 16px; margin-top: 8px; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .status-badge { padding: 4px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 800; white-space: nowrap; }
         .status-pending { background: #fef3c7; color: #d97706; }
         .status-approved { background: #d1fae5; color: #059669; }
         .status-rejected { background: #fee2e2; color: #dc2626; }
@@ -1143,6 +1176,16 @@
                     <span class="counter-label"><span class="live-dot"></span>Online Active</span>
                     <span class="counter-value" id="live-online-users" style="color: #34d399;">402,859</span>
                 </div>
+            </div>
+
+            <div class="daily-reward-home-card" id="home-daily-reward-box">
+                <div>
+                    <div class="daily-reward-title"><i class="fa-solid fa-gift" style="color:#fbbf24;"></i> Daily Reward</div>
+                    <div class="daily-reward-sub" id="home-daily-reward-sub">Loading reward status...</div>
+                </div>
+                <button type="button" class="claim-daily-btn" id="claim-daily-reward-btn" onclick="claimTimedDailyReward()" disabled>
+                    Claim
+                </button>
             </div>
 
             <div class="inactivity-warning-banner" id="dashboard-inactivity-banner">
@@ -1417,14 +1460,15 @@
                 <h1 class="screen-title" style="color: #4f46e5;"><i class="fa-solid fa-user-shield"></i> Master Panel</h1>
             </div>
 
-            <div class="admin-section-title"><i class="fa-solid fa-wallet"></i> Wallet, Deposit, Rewards, Feedback & Security Control</div>
-            <div class="admin-card" style="border-left: 4px solid #0d9488; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div class="admin-section-title"><i class="fa-solid fa-sliders"></i> Control & Requests Options</div>
+
+            <div class="admin-card" style="border-left: 4px solid #6d28d9; display:flex; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
-                    <div class="admin-user-title">Wallet & Deposit Settings</div>
-                    <div style="font-size:0.78rem; color:#64748b;">Manage multiple deposit wallets and set minimum withdrawal amount</div>
+                    <div class="admin-user-title">Daily Rewards (ON / OFF & Timer)</div>
+                    <div style="font-size:0.78rem; color:#64748b;" id="admin-daily-reward-summary">Status: ON • Reward & Time Interval</div>
                 </div>
-                <button class="admin-btn-action admin-btn-teal" onclick="openDepositSettingsPage()">
-                    <i class="fa-solid fa-building-columns"></i> Wallet
+                <button class="admin-btn-action admin-btn-purple" onclick="openAdminDailyRewardsPage()">
+                    <i class="fa-solid fa-gift"></i> Daily Reward
                 </button>
             </div>
 
@@ -1438,7 +1482,37 @@
                 </button>
             </div>
 
+            <div class="admin-card" style="border-left: 4px solid #0d9488; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <div>
+                    <div class="admin-user-title">Wallet & Deposit Settings</div>
+                    <div style="font-size:0.78rem; color:#64748b;">Manage multiple deposit wallets and set minimum withdrawal amount</div>
+                </div>
+                <button class="admin-btn-action admin-btn-teal" onclick="openDepositSettingsPage()">
+                    <i class="fa-solid fa-building-columns"></i> Wallet
+                </button>
+            </div>
+
             <div class="admin-card" style="border-left: 4px solid #d97706; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <div>
+                    <div class="admin-user-title">Plan Activation Requests</div>
+                    <div style="font-size:0.78rem; color:#64748b;">Separate queue for member plan activations & restriction fees</div>
+                </div>
+                <button class="admin-btn-action admin-btn-amber" onclick="openAdminPlanRequestsPage()">
+                    <i class="fa-solid fa-gem"></i> Plan Req <span id="admin-pending-plans-badge" style="background:rgba(255,255,255,0.22); padding:1px 6px; border-radius:6px; margin-left:3px;">0</span>
+                </button>
+            </div>
+
+            <div class="admin-card" style="border-left: 4px solid #059669; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <div>
+                    <div class="admin-user-title">Payout / Withdrawal Requests</div>
+                    <div style="font-size:0.78rem; color:#64748b;">Separate queue for member withdrawal & payout requests</div>
+                </div>
+                <button class="admin-btn-action admin-btn-success" onclick="openAdminPayoutRequestsPage()">
+                    <i class="fa-solid fa-money-bill-transfer"></i> Payout Req <span id="admin-pending-payouts-badge" style="background:rgba(255,255,255,0.22); padding:1px 6px; border-radius:6px; margin-left:3px;">0</span>
+                </button>
+            </div>
+
+            <div class="admin-card" style="border-left: 4px solid #ea580c; display:flex; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
                     <div class="admin-user-title">Feedback Reviews Moderation</div>
                     <div style="font-size:0.78rem; color:#64748b;">Approve user feedback to make it live or reject & delete it</div>
@@ -1468,12 +1542,6 @@
                     </button>
                 </div>
             </div>
-            
-            <div class="admin-section-title"><i class="fa-solid fa-hourglass-half"></i> Pending Plan Deposits & Restriction Fees</div>
-            <div id="admin-deposits-queue"></div>
-
-            <div class="admin-section-title"><i class="fa-solid fa-money-bill-wave"></i> Pending Withdrawals</div>
-            <div id="admin-withdrawals-queue"></div>
 
             <div class="admin-section-title"><i class="fa-solid fa-users"></i> Users Control Node</div>
             <div class="user-filter-bar" id="admin-user-filter-bar">
@@ -1485,6 +1553,66 @@
                 <button type="button" class="user-filter-chip" data-filter="no_plan" onclick="setAdminUserFilter('no_plan')">No Plan</button>
             </div>
             <div id="admin-users-list-container"></div>
+        </div>
+
+        <!-- Admin Separate Daily Rewards Page (Reward Amount, Time Interval & ON/OFF Switch) -->
+        <div id="adminDailyRewardsView" class="app-view">
+            <div class="screen-header">
+                <button class="back-btn" onclick="switchView('adminPanelView')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h1 class="screen-title" style="color:#6d28d9;">Daily Rewards Control</h1>
+            </div>
+
+            <div class="reward-editor-box">
+                <div class="offer-toggle-box">
+                    <label class="offer-toggle-label">
+                        <input type="checkbox" id="daily-reward-enabled-toggle">
+                        <span><i class="fa-solid fa-power-off"></i> Enable Daily Rewards for All Members (ON / OFF)</span>
+                    </label>
+                    <div style="font-size:0.75rem; color:#6b21a8; margin-top:6px; font-weight:700;">
+                        OFF karne par members ke pass daily reward show/claim band ho jayega; ON karne par wapis show hoga.
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>DAILY REWARD AMOUNT (PKR)</label>
+                    <input type="number" id="daily-reward-amount-input" min="0" step="0.01" placeholder="e.g. 50">
+                </div>
+
+                <div class="input-group">
+                    <label>TIME INTERVAL VALUE (KITNE WAQT BAAD REWARD MILE)</label>
+                    <input type="number" id="daily-reward-interval-input" min="1" step="1" placeholder="e.g. 24">
+                </div>
+
+                <div class="input-group">
+                    <label>TIME UNIT</label>
+                    <select id="daily-reward-unit-select">
+                        <option value="hours">Hours (Ghante)</option>
+                        <option value="minutes">Minutes (Minute)</option>
+                    </select>
+                </div>
+
+                <button type="button" class="submit-btn" style="background:linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);" onclick="saveAdminDailyRewardSettings()">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Daily Reward Settings
+                </button>
+            </div>
+        </div>
+
+        <!-- Admin Separate Plan Activation Requests Page -->
+        <div id="adminPlanRequestsView" class="app-view">
+            <div class="screen-header">
+                <button class="back-btn" onclick="switchView('adminPanelView')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h1 class="screen-title" style="color:#d97706;">Plan Activation Requests</h1>
+            </div>
+            <div id="admin-deposits-queue"></div>
+        </div>
+
+        <!-- Admin Separate Payout / Withdrawal Requests Page -->
+        <div id="adminPayoutRequestsView" class="app-view">
+            <div class="screen-header">
+                <button class="back-btn" onclick="switchView('adminPanelView')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h1 class="screen-title" style="color:#059669;">Payout / Withdrawal Requests</h1>
+            </div>
+            <div id="admin-withdrawals-queue"></div>
         </div>
 
         <!-- Admin Separate Feedback Moderation Page -->
@@ -1659,6 +1787,15 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
+        function escapeHTML(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
         let currentSession = null;
         let pendingCheckout = null;
         let editingPlanId = null;
@@ -1674,12 +1811,22 @@
         let isSubmittingDepositLock = false;
         let isSubmittingWithdrawLock = false;
         let isSubmittingFeedbackLock = false;
+        let isClaimingDailyReward = false;
         let selectedFeedbackStarRating = 5;
         let liveFeedbackStreamInterval = null;
+        let dailyRewardCountdownInterval = null;
         let renderedLiveReviews = [];
         let approvedUserReviewsCache = [];
         const usedLiveReviewKeys = new Set();
         const usedLiveReviewUserIds = new Set();
+
+        // Daily Reward configurable settings (persisted in Firestore: dailyRewards/config)
+        let dailyRewardConfig = {
+            enabled: true,
+            amount: 50,
+            intervalValue: 24,
+            unit: "hours" // "hours" | "minutes"
+        };
 
         // Lightweight cache timestamps (ms)
         const CACHE_TTL_MS = 120000;
@@ -1688,6 +1835,7 @@
         let lastReferralFetchAt = 0;
         let lastSecurityFetchAt = 0;
         let lastFeedbackFetchAt = 0;
+        let lastDailyRewardConfigFetchAt = 0;
 
         const ADMIN_GATEWAY_EMAIL = "Yes244412@gmail.com";
         const SESSION_STORAGE_KEY = "acm_persistent_session_phone";
@@ -1695,7 +1843,7 @@
         const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
         const DAY_MS = 24 * 60 * 60 * 1000;
         const UNPAID_DELETE_DAYS = 10;
-        const PAID_WARNING_DAYS = 12; // 3 days before 15-day deletion
+        const PAID_WARNING_DAYS = 12;
         const PAID_DELETE_DAYS = 15;
 
         function getPendingDepositDocId(userPhone) {
@@ -1703,7 +1851,6 @@
             return `dep_${safePhone}_pending`;
         }
 
-        // Rich diverse pool for unique non-repeating live reviews
         const REVIEW_FIRST_NAMES = [
             "Bilal", "Ayesha", "Tariq", "Usman", "Hina", "Kamran", "Zainab", "Hamza",
             "Nadia", "Daniyal", "Sana", "Faisal", "Kiran", "Waqas", "Mehwish", "Imran",
@@ -1813,6 +1960,11 @@
         window.submitUserFeedbackReview = submitUserFeedbackReview;
         window.openAdminFeedbackPage = openAdminFeedbackPage;
         window.adminProcessFeedbackReview = adminProcessFeedbackReview;
+        window.openAdminPlanRequestsPage = openAdminPlanRequestsPage;
+        window.openAdminPayoutRequestsPage = openAdminPayoutRequestsPage;
+        window.openAdminDailyRewardsPage = openAdminDailyRewardsPage;
+        window.saveAdminDailyRewardSettings = saveAdminDailyRewardSettings;
+        window.claimTimedDailyReward = claimTimedDailyReward;
 
         document.addEventListener('contextmenu', (e) => {
             if (!e.target.closest('input, textarea, select')) {
@@ -1824,6 +1976,208 @@
                 e.preventDefault();
             }
         });
+
+        // ================= USER TRANSACTION HISTORY & STATUS HELPERS =================
+        function appendUserTransactionLog(userObj, entry) {
+            if (!userObj) return;
+            if (!Array.isArray(userObj.txLogs)) {
+                userObj.txLogs = [];
+            }
+            const cleanEntry = {
+                id: entry.id || `tx_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                kind: entry.kind || "transaction",
+                title: entry.title || "Transaction",
+                amount: Number(entry.amount) || 0,
+                status: String(entry.status || "pending").toLowerCase(),
+                createdAt: Number(entry.createdAt) || Date.now()
+            };
+            userObj.txLogs.unshift(cleanEntry);
+            if (userObj.txLogs.length > 40) {
+                userObj.txLogs.length = 40;
+            }
+        }
+
+        function updateUserTransactionLogStatus(userObj, logId, newStatus, fallbackTitle = null, fallbackAmount = null) {
+            if (!userObj) return;
+            if (!Array.isArray(userObj.txLogs)) {
+                userObj.txLogs = [];
+            }
+            const normalizedStatus = String(newStatus || "pending").toLowerCase();
+            const existingIdx = userObj.txLogs.findIndex(item => item && item.id === logId);
+            if (existingIdx !== -1) {
+                userObj.txLogs[existingIdx].status = normalizedStatus;
+                userObj.txLogs[existingIdx].updatedAt = Date.now();
+            } else if (fallbackTitle !== null) {
+                userObj.txLogs.unshift({
+                    id: logId || `tx_${Date.now()}`,
+                    title: fallbackTitle,
+                    amount: Number(fallbackAmount) || 0,
+                    status: normalizedStatus,
+                    createdAt: Date.now()
+                });
+            }
+            if (userObj.txLogs.length > 40) {
+                userObj.txLogs.length = 40;
+            }
+        }
+
+        // ================= DAILY REWARDS (INTERVAL + AMOUNT + ON/OFF) =================
+        function getDailyRewardIntervalMs() {
+            const val = Math.max(1, Number(dailyRewardConfig.intervalValue) || 24);
+            return dailyRewardConfig.unit === "minutes" ? val * 60 * 1000 : val * 60 * 60 * 1000;
+        }
+
+        function formatDailyRewardIntervalLabel() {
+            const val = Math.max(1, Number(dailyRewardConfig.intervalValue) || 24);
+            return `${val} ${dailyRewardConfig.unit === "minutes" ? (val === 1 ? "Minute" : "Minutes") : (val === 1 ? "Hour" : "Hours")}`;
+        }
+
+        async function loadDailyRewardConfig(forceRefresh = false) {
+            if (!forceRefresh && (Date.now() - lastDailyRewardConfigFetchAt) < CACHE_TTL_MS) {
+                renderDailyRewardHomeUI();
+                return;
+            }
+            try {
+                const snap = await getDoc(doc(db, "dailyRewards", "config"));
+                if (snap.exists()) {
+                    const d = snap.data();
+                    dailyRewardConfig = {
+                        enabled: typeof d.enabled === "boolean" ? d.enabled : true,
+                        amount: typeof d.amount === "number" && d.amount >= 0 ? d.amount : 50,
+                        intervalValue: typeof d.intervalValue === "number" && d.intervalValue >= 1 ? d.intervalValue : 24,
+                        unit: d.unit === "minutes" ? "minutes" : "hours"
+                    };
+                }
+                lastDailyRewardConfigFetchAt = Date.now();
+            } catch (e) {
+                console.error("Failed to load daily reward config:", e);
+            }
+            renderDailyRewardHomeUI();
+        }
+
+        function stopDailyRewardCountdown() {
+            if (dailyRewardCountdownInterval) {
+                clearInterval(dailyRewardCountdownInterval);
+                dailyRewardCountdownInterval = null;
+            }
+        }
+
+        function renderDailyRewardHomeUI() {
+            stopDailyRewardCountdown();
+            const boxEl = document.getElementById('home-daily-reward-box');
+            const subEl = document.getElementById('home-daily-reward-sub');
+            const btnEl = document.getElementById('claim-daily-reward-btn');
+            const adminSummaryEl = document.getElementById('admin-daily-reward-summary');
+
+            if (adminSummaryEl) {
+                adminSummaryEl.innerText = `Status: ${dailyRewardConfig.enabled ? "ON" : "OFF"} • Rs ${Number(dailyRewardConfig.amount).toLocaleString()} / ${formatDailyRewardIntervalLabel()}`;
+            }
+
+            if (!boxEl || !subEl || !btnEl) return;
+
+            if (!dailyRewardConfig.enabled) {
+                boxEl.style.display = 'none';
+                return;
+            }
+
+            boxEl.style.display = 'flex';
+            const rewardAmt = Number(dailyRewardConfig.amount || 0);
+            const intervalMs = getDailyRewardIntervalMs();
+            const lastClaimed = Number(currentSession && currentSession.lastDailyRewardClaimedAt) || 0;
+
+            const updateTick = () => {
+                const now = Date.now();
+                const remaining = (lastClaimed + intervalMs) - now;
+                if (remaining <= 0) {
+                    stopDailyRewardCountdown();
+                    subEl.innerText = `Rs ${rewardAmt.toFixed(2)} ready every ${formatDailyRewardIntervalLabel()}`;
+                    btnEl.disabled = rewardAmt <= 0;
+                    btnEl.innerHTML = `<i class="fa-solid fa-gift"></i> Claim Rs ${rewardAmt}`;
+                } else {
+                    subEl.innerText = `Next Rs ${rewardAmt.toFixed(2)} in ${formatCountdownHMS(remaining)}`;
+                    btnEl.disabled = true;
+                    btnEl.innerText = formatCountdownHMS(remaining);
+                }
+            };
+
+            updateTick();
+            dailyRewardCountdownInterval = setInterval(updateTick, 1000);
+        }
+
+        async function claimTimedDailyReward() {
+            if (!currentSession || isClaimingDailyReward || !dailyRewardConfig.enabled) return;
+            const rewardAmt = Number(dailyRewardConfig.amount || 0);
+            if (rewardAmt <= 0) return;
+
+            const intervalMs = getDailyRewardIntervalMs();
+            const lastClaimed = Number(currentSession.lastDailyRewardClaimedAt) || 0;
+            const remaining = (lastClaimed + intervalMs) - Date.now();
+            if (remaining > 0) {
+                alert(`Please wait ${formatCountdownHMS(remaining)} for your next reward.`);
+                return;
+            }
+
+            isClaimingDailyReward = true;
+            const btnEl = document.getElementById('claim-daily-reward-btn');
+            if (btnEl) btnEl.disabled = true;
+
+            try {
+                const nowTs = Date.now();
+                currentSession.balance = parseFloat((parseFloat(currentSession.balance || 0) + rewardAmt).toFixed(2));
+                currentSession.lastDailyRewardClaimedAt = nowTs;
+                currentSession.lastActiveAt = nowTs;
+                await saveCurrentSessionToDatabase();
+                updateUI();
+                alert(`Rs ${rewardAmt.toFixed(2)} daily reward added to your wallet.`);
+            } catch (e) {
+                console.error(e);
+                alert("Failed to claim daily reward.");
+            } finally {
+                isClaimingDailyReward = false;
+                renderDailyRewardHomeUI();
+            }
+        }
+
+        async function openAdminDailyRewardsPage() {
+            if (!currentSession || !isAdminAccount(currentSession.phone)) return;
+            await loadDailyRewardConfig(true);
+            hideAllViews();
+            document.getElementById('adminDailyRewardsView').style.display = 'block';
+
+            document.getElementById('daily-reward-enabled-toggle').checked = Boolean(dailyRewardConfig.enabled);
+            document.getElementById('daily-reward-amount-input').value = dailyRewardConfig.amount;
+            document.getElementById('daily-reward-interval-input').value = dailyRewardConfig.intervalValue;
+            document.getElementById('daily-reward-unit-select').value = dailyRewardConfig.unit;
+        }
+
+        async function saveAdminDailyRewardSettings() {
+            if (!currentSession || !isAdminAccount(currentSession.phone)) return;
+            const enabled = Boolean(document.getElementById('daily-reward-enabled-toggle').checked);
+            const amount = parseFloat(document.getElementById('daily-reward-amount-input').value);
+            const intervalValue = parseInt(document.getElementById('daily-reward-interval-input').value, 10);
+            const unit = document.getElementById('daily-reward-unit-select').value === "minutes" ? "minutes" : "hours";
+
+            if (isNaN(amount) || amount < 0) {
+                alert("Please enter a valid daily reward amount.");
+                return;
+            }
+            if (isNaN(intervalValue) || intervalValue < 1) {
+                alert("Please enter a valid time interval (at least 1).");
+                return;
+            }
+
+            try {
+                dailyRewardConfig = { enabled, amount, intervalValue, unit };
+                lastDailyRewardConfigFetchAt = Date.now();
+                await setDoc(doc(db, "dailyRewards", "config"), dailyRewardConfig, { merge: true });
+                renderDailyRewardHomeUI();
+                alert(`Daily Reward settings saved (${enabled ? "ON" : "OFF"}).`);
+                switchView('adminPanelView');
+            } catch (e) {
+                console.error(e);
+                alert("Failed to save daily reward settings.");
+            }
+        }
 
         // ================= ACCOUNT LIFECYCLE, LAST OPENED TRACKING & AUTO-CLEANUP =================
         function hasUserActivePaidPlan(userObj) {
@@ -1860,7 +2214,6 @@
                 };
             }
 
-            // Paid user: warn after 12 days of inactivity (3 days before 15-day auto-delete)
             const lastActivityTs = getUserLastActivityTimestamp(userObj);
             const daysInactive = (now - lastActivityTs) / DAY_MS;
             return {
@@ -1983,14 +2336,14 @@
                 <div class="review-feed-card">
                     <div class="review-feed-top">
                         <div>
-                            <span class="review-author-name">${rev.name}</span>
-                            <span class="review-author-id">${rev.userId}</span>
+                            <span class="review-author-name">${escapeHTML(rev.name)}</span>
+                            <span class="review-author-id">${escapeHTML(rev.userId)}</span>
                         </div>
                         <span class="review-verified-badge"><i class="fa-solid fa-circle-check"></i> Verified</span>
                     </div>
-                    <div class="review-stars-row">${formatStarIcons(rev.stars)} <span style="color:#64748b; font-size:0.74rem; font-weight:800;">(${rev.stars}/5)</span></div>
-                    <div class="review-message-text">${rev.text}</div>
-                    <div class="review-time-text"><i class="fa-regular fa-clock"></i> ${rev.timeLabel || "Just now"}</div>
+                    <div class="review-stars-row">${formatStarIcons(rev.stars)} <span style="color:#64748b; font-size:0.74rem; font-weight:800;">(${Number(rev.stars)}/5)</span></div>
+                    <div class="review-message-text">${escapeHTML(rev.text)}</div>
+                    <div class="review-time-text"><i class="fa-regular fa-clock"></i> ${escapeHTML(rev.timeLabel || "Just now")}</div>
                 </div>
             `).join("");
         }
@@ -2167,18 +2520,18 @@
                         <div class="admin-card" style="border-left: 4px solid #f59e0b;">
                             <div class="admin-user-header">
                                 <div>
-                                    <div class="admin-user-title">${item.name || 'Member'} <span class="user-index-badge">${item.userId || ''}</span></div>
-                                    <div style="color:#f59e0b; font-size:0.85rem; margin-top:3px;">${formatStarIcons(item.stars)} (${item.stars}/5)</div>
+                                    <div class="admin-user-title">${escapeHTML(item.name || 'Member')} <span class="user-index-badge">${escapeHTML(item.userId || '')}</span></div>
+                                    <div style="color:#f59e0b; font-size:0.85rem; margin-top:3px;">${formatStarIcons(item.stars)} (${Number(item.stars)}/5)</div>
                                 </div>
                             </div>
                             <div style="font-size:0.86rem; color:#1e293b; font-weight:600; margin-top:8px; background:#f8fafc; padding:10px 12px; border-radius:12px;">
-                                "${item.text || ''}"
+                                "${escapeHTML(item.text || '')}"
                             </div>
                             <div class="admin-action-row">
-                                <button type="button" class="admin-btn-action admin-btn-success" onclick="adminProcessFeedbackReview('${item.id}', 'approved')">
+                                <button type="button" class="admin-btn-action admin-btn-success" onclick="adminProcessFeedbackReview('${escapeHTML(item.id)}', 'approved')">
                                     <i class="fa-solid fa-check"></i> Accept & Make Live
                                 </button>
-                                <button type="button" class="admin-btn-action admin-btn-danger" onclick="adminProcessFeedbackReview('${item.id}', 'rejected')">
+                                <button type="button" class="admin-btn-action admin-btn-danger" onclick="adminProcessFeedbackReview('${escapeHTML(item.id)}', 'rejected')">
                                     <i class="fa-solid fa-trash"></i> Reject & Delete
                                 </button>
                             </div>
@@ -2193,15 +2546,15 @@
                         <div class="admin-card" style="border-left: 4px solid #10b981;">
                             <div class="admin-user-header">
                                 <div>
-                                    <div class="admin-user-title">${item.name || 'Member'} <span class="user-index-badge">${item.userId || ''}</span></div>
-                                    <div style="color:#f59e0b; font-size:0.85rem; margin-top:3px;">${formatStarIcons(item.stars)} (${item.stars}/5)</div>
+                                    <div class="admin-user-title">${escapeHTML(item.name || 'Member')} <span class="user-index-badge">${escapeHTML(item.userId || '')}</span></div>
+                                    <div style="color:#f59e0b; font-size:0.85rem; margin-top:3px;">${formatStarIcons(item.stars)} (${Number(item.stars)}/5)</div>
                                 </div>
-                                <button type="button" class="delete-user-btn" onclick="adminProcessFeedbackReview('${item.id}', 'rejected')">
+                                <button type="button" class="delete-user-btn" onclick="adminProcessFeedbackReview('${escapeHTML(item.id)}', 'rejected')">
                                     <i class="fa-solid fa-trash"></i> Remove
                                 </button>
                             </div>
                             <div style="font-size:0.84rem; color:#334155; font-weight:600; margin-top:8px;">
-                                "${item.text || ''}"
+                                "${escapeHTML(item.text || '')}"
                             </div>
                         </div>
                     `).join("");
@@ -2463,6 +2816,7 @@
                     loadPlansConfigFromDB(false),
                     loadDepositConfigFromDB(false),
                     loadReferralBonusConfig(false),
+                    loadDailyRewardConfig(false),
                     refreshUserPendingFlags()
                 ]);
                 enterAppDashboard();
@@ -2521,12 +2875,12 @@
                             <div>
                                 <div class="admin-user-title">
                                     <i class="fa-solid fa-mobile-screen-button" style="color:#4f46e5;"></i>
-                                    ${sess.deviceLabel || "Device"}
+                                    ${escapeHTML(sess.deviceLabel || "Device")}
                                     ${isCurrent ? `<span style="background:#dcfce7; color:#059669; font-size:0.68rem; padding:2px 7px; border-radius:6px; margin-left:4px;">THIS DEVICE</span>` : ''}
                                 </div>
-                                <div style="font-size:0.74rem; color:#64748b; margin-top:3px;">ID: ${sess.deviceId} • Last Active: ${timeStr}</div>
+                                <div style="font-size:0.74rem; color:#64748b; margin-top:3px;">ID: ${escapeHTML(sess.deviceId)} • Last Active: ${escapeHTML(timeStr)}</div>
                             </div>
-                            <button type="button" class="delete-user-btn" onclick="revokeAdminDeviceSession('${sess.deviceId}')">
+                            <button type="button" class="delete-user-btn" onclick="revokeAdminDeviceSession('${escapeHTML(sess.deviceId)}')">
                                 <i class="fa-solid fa-trash"></i> Delete
                             </button>
                         </div>
@@ -2677,14 +3031,27 @@
                 return;
             }
             try {
-                const pendingDepSnap = await getDoc(doc(db, "deposits", getPendingDepositDocId(currentSession.phone)));
+                const [pendingDepSnap, witSnap] = await Promise.all([
+                    getDoc(doc(db, "deposits", getPendingDepositDocId(currentSession.phone))),
+                    getDocs(collection(db, "withdrawals"))
+                ]);
+
                 hasPendingDepositOrFee = Boolean(
                     pendingDepSnap.exists() &&
                     pendingDepSnap.data() &&
                     pendingDepSnap.data().status === "pending"
                 );
+
+                let foundPendingWit = false;
+                witSnap.forEach(d => {
+                    const wd = d.data();
+                    if (wd && wd.userPhone === currentSession.phone && wd.status === "pending") {
+                        foundPendingWit = true;
+                    }
+                });
+                hasPendingWithdrawal = foundPendingWit;
             } catch (e) {
-                console.error("Failed to check pending deposit:", e);
+                console.error("Failed to check pending flags:", e);
             }
             applyPendingStateLocks();
         }
@@ -2701,8 +3068,8 @@
             if (selectorEl) {
                 selectorEl.innerHTML = depositAccountsList.map((acc, idx) => `
                     <button type="button" class="wallet-choice-btn ${idx === selectedCheckoutWalletIndex ? 'selected' : ''}" onclick="selectCheckoutWallet(${idx})">
-                        <div class="wallet-choice-name"><i class="fa-solid fa-wallet"></i> ${acc.walletName}</div>
-                        <div class="wallet-choice-num">${acc.accountNumber}</div>
+                        <div class="wallet-choice-name"><i class="fa-solid fa-wallet"></i> ${escapeHTML(acc.walletName)}</div>
+                        <div class="wallet-choice-num">${escapeHTML(acc.accountNumber)}</div>
                     </button>
                 `).join("");
             }
@@ -2713,7 +3080,7 @@
             const titleEl = document.getElementById('checkout-account-title');
             const numEl = document.getElementById('checkout-account-number');
 
-            if (badgeEl) badgeEl.innerHTML = `<i class="fa-solid fa-building-columns"></i> ${activeAcc.walletName}`;
+            if (badgeEl) badgeEl.innerHTML = `<i class="fa-solid fa-building-columns"></i> ${escapeHTML(activeAcc.walletName)}`;
             if (walletEl) walletEl.innerText = activeAcc.walletName;
             if (titleEl) titleEl.innerText = activeAcc.accountTitle;
             if (numEl) numEl.innerText = activeAcc.accountNumber;
@@ -2850,12 +3217,14 @@
             container.innerHTML = plansConfig.map(plan => {
                 const hasOffer = plan.offerActive && Number(plan.offerPercent) > 0;
                 const effectivePrice = getEffectivePlanPrice(plan);
+                const safePlanName = escapeHTML(plan.name);
+                const jsPlanName = String(plan.name || "").replace(/'/g, "\\'");
 
                 return `
-                    <div class="plan-card" id="${plan.id}">
+                    <div class="plan-card" id="${escapeHTML(plan.id)}">
                         <div class="plan-header">
                             <div>
-                                <div class="plan-title">${plan.name}</div>
+                                <div class="plan-title">${safePlanName}</div>
                                 ${hasOffer ? `<span class="plan-offer-tag"><i class="fa-solid fa-bolt"></i> ${Number(plan.offerPercent)}% OFFER APPLIED</span>` : ''}
                             </div>
                             <div class="plan-price-box">
@@ -2865,11 +3234,11 @@
                         </div>
                         <div class="plan-details">
                             <div class="plan-row"><p class="p-label">24h Earning</p><p class="p-val">Rs ${Number(plan.dailyEarning).toLocaleString()}</p></div>
-                            <div class="plan-row"><p class="p-label">24h Videos</p><p class="p-val">${plan.videosCount} Videos</p></div>
+                            <div class="plan-row"><p class="p-label">24h Videos</p><p class="p-val">${Number(plan.videosCount)} Videos</p></div>
                             <div class="plan-row"><p class="p-label">Per Video Reward</p><p class="p-val">Rs ${Number(plan.perVideoReward).toFixed(2)}</p></div>
-                            <div class="plan-row"><p class="p-label">Plan Duration</p><p class="p-val">${plan.durationDays} Days</p></div>
+                            <div class="plan-row"><p class="p-label">Plan Duration</p><p class="p-val">${Number(plan.durationDays)} Days</p></div>
                         </div>
-                        <button class="buy-plan-btn" onclick="openCheckoutGateway('${plan.name}', ${effectivePrice}, ${plan.videosCount}, ${plan.perVideoReward}, ${plan.dailyEarning})">BUY PLAN</button>
+                        <button class="buy-plan-btn" onclick="openCheckoutGateway('${jsPlanName}', ${effectivePrice}, ${Number(plan.videosCount)}, ${Number(plan.perVideoReward)}, ${Number(plan.dailyEarning)})">BUY PLAN</button>
                     </div>
                 `;
             }).join("");
@@ -2883,6 +3252,7 @@
             document.getElementById('active-plans').innerText = currentSession.activePlanName ? currentSession.activePlanName : "None";
             document.getElementById('total-withdraw').innerText = Number(currentSession.total_withdraw || 0).toFixed(2);
             updateWithdrawLimitUI();
+            renderDailyRewardHomeUI();
 
             const refLinkEl = document.getElementById('user-referral-link-text');
             if (refLinkEl) {
@@ -2893,7 +3263,6 @@
                 refBadgeEl.innerText = `Bonus: Rs ${Number(referralBonusAmount).toLocaleString()}`;
             }
 
-            // Show 3-day advance inactivity warning banner if paid user is inactive 12-14 days
             const inactivityBanner = document.getElementById('dashboard-inactivity-banner');
             const inactivityText = document.getElementById('inactivity-warning-text');
             const retentionState = evaluateAccountRetentionStatus(currentSession);
@@ -2985,12 +3354,12 @@
                 const itemHTML = `
                     <div class="feed-item">
                         <div class="feed-user-details">
-                            <h5>${randomName} (${randomPhone})</h5>
-                            <p><i class="fa-regular fa-clock"></i> ${timeString}</p>
+                            <h5>${escapeHTML(randomName)} (${escapeHTML(randomPhone)})</h5>
+                            <p><i class="fa-regular fa-clock"></i> ${escapeHTML(timeString)}</p>
                         </div>
                         <div class="feed-amount-details">
                             <div class="feed-amount-pkr">Rs ${randomAmount.toLocaleString()}</div>
-                            <span class="feed-gateway-badge ${selectedMethod === 'JazzCash' ? 'badge-jc' : 'badge-ep'}">${selectedMethod}</span>
+                            <span class="feed-gateway-badge ${selectedMethod === 'JazzCash' ? 'badge-jc' : 'badge-ep'}">${escapeHTML(selectedMethod)}</span>
                         </div>
                     </div>
                 `;
@@ -3032,8 +3401,10 @@
                     total_withdraw: 0, total_deposit: 0,
                     isLocked: false, lockReason: "", lockFee: 0,
                     lastTaskCompletedAt: 0, lastTaskPlanName: "",
+                    lastDailyRewardClaimedAt: 0,
                     referredBy: referredByPhone,
                     referralBonusAwarded: false,
+                    txLogs: [],
                     createdAt: nowTs,
                     lastActiveAt: nowTs
                 };
@@ -3048,6 +3419,7 @@
                     loadPlansConfigFromDB(false),
                     loadDepositConfigFromDB(false),
                     loadReferralBonusConfig(false),
+                    loadDailyRewardConfig(false),
                     refreshUserPendingFlags()
                 ]);
                 enterAppDashboard();
@@ -3068,7 +3440,6 @@
                 }
                 const loadedData = userSnap.data();
 
-                // Check auto-deletion rules (10 days unpaid / 15 days inactive paid)
                 const retention = evaluateAccountRetentionStatus(loadedData);
                 if (retention.shouldDelete) {
                     await deleteDoc(userRef);
@@ -3080,8 +3451,6 @@
                 currentSession = loadedData;
                 savePersistentSession(phone);
 
-                // For paid users in the 12-14 day warning window, keep old timestamp until they do a task or dismiss via activity,
-                // while still recording login metadata if not in warning window.
                 if (!retention.showInactivityWarning) {
                     await updateUserLastOpenedTimestamp(currentSession, phone, true);
                 }
@@ -3093,6 +3462,7 @@
                     loadPlansConfigFromDB(false),
                     loadDepositConfigFromDB(false),
                     loadReferralBonusConfig(false),
+                    loadDailyRewardConfig(false),
                     refreshUserPendingFlags()
                 ]);
                 enterAppDashboard();
@@ -3136,6 +3506,7 @@
                     loadPlansConfigFromDB(false),
                     loadDepositConfigFromDB(false),
                     loadReferralBonusConfig(false),
+                    loadDailyRewardConfig(false),
                     refreshUserPendingFlags()
                 ]);
 
@@ -3164,6 +3535,7 @@
             clearPersistentSession();
             stop24HourCountdown();
             stopLiveFeedbackStream();
+            stopDailyRewardCountdown();
             currentSession = null;
             hasPendingDepositOrFee = false;
             hasPendingWithdrawal = false;
@@ -3174,6 +3546,9 @@
             document.getElementById('tasksView').style.display = 'none';
             document.getElementById('withdrawView').style.display = 'none';
             document.getElementById('adminPanelView').style.display = 'none';
+            document.getElementById('adminDailyRewardsView').style.display = 'none';
+            document.getElementById('adminPlanRequestsView').style.display = 'none';
+            document.getElementById('adminPayoutRequestsView').style.display = 'none';
             document.getElementById('adminFeedbackView').style.display = 'none';
             document.getElementById('adminSecurityView').style.display = 'none';
             document.getElementById('adminDepositSettingsView').style.display = 'none';
@@ -3193,12 +3568,16 @@
         function hideAllViews() {
             stop24HourCountdown();
             stopLiveFeedbackStream();
+            stopDailyRewardCountdown();
             document.getElementById('homeView').style.display = 'none';
             document.getElementById('feedbackView').style.display = 'none';
             document.getElementById('plansView').style.display = 'none';
             document.getElementById('tasksView').style.display = 'none';
             document.getElementById('withdrawView').style.display = 'none';
             document.getElementById('adminPanelView').style.display = 'none';
+            document.getElementById('adminDailyRewardsView').style.display = 'none';
+            document.getElementById('adminPlanRequestsView').style.display = 'none';
+            document.getElementById('adminPayoutRequestsView').style.display = 'none';
             document.getElementById('adminFeedbackView').style.display = 'none';
             document.getElementById('adminSecurityView').style.display = 'none';
             document.getElementById('adminDepositSettingsView').style.display = 'none';
@@ -3221,6 +3600,7 @@
                     loadPlansConfigFromDB(false),
                     loadDepositConfigFromDB(false),
                     loadReferralBonusConfig(false),
+                    loadDailyRewardConfig(false),
                     refreshUserPendingFlags()
                 ]);
                 updateUI();
@@ -3246,7 +3626,10 @@
             }
             if(viewId === 'adminPanelView') {
                 document.getElementById('nav-admin-link').classList.add('active');
-                await loadReferralBonusConfig(false);
+                await Promise.all([
+                    loadReferralBonusConfig(false),
+                    loadDailyRewardConfig(false)
+                ]);
                 loadAdminMasterDashboard();
             }
         }
@@ -3474,10 +3857,13 @@
 
                 const chosenWallet = depositAccountsList[selectedCheckoutWalletIndex] || DEFAULT_DEPOSIT_ACCOUNTS[0];
                 const snapshotCheckout = { ...pendingCheckout };
+                const logId = `dep_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+                const createdAt = Date.now();
 
                 await setDoc(pendingRef, {
                     pendingDocId: pendingDocId,
-                    createdAt: Date.now(),
+                    userLogId: logId,
+                    createdAt: createdAt,
                     userPhone: currentSession.phone,
                     username: currentSession.username,
                     planName: snapshotCheckout.name,
@@ -3494,10 +3880,20 @@
                     status: "pending"
                 });
 
+                appendUserTransactionLog(currentSession, {
+                    id: logId,
+                    kind: "deposit",
+                    title: `${snapshotCheckout.name} (Plan Activation)`,
+                    amount: enteredAmount,
+                    status: "pending",
+                    createdAt: createdAt
+                });
+                await saveCurrentSessionToDatabase();
+
                 hasPendingDepositOrFee = true;
                 closeCheckoutGateway();
                 applyPendingStateLocks();
-                alert("Verification screenshot submitted. Your request is now pending review.");
+                alert("Verification screenshot submitted. Status: PENDING.");
                 await switchView('homeView');
             } catch (e) {
                 alert(e && e.message ? e.message : "Submission failed. Please try again.");
@@ -3770,15 +4166,24 @@
             if (withdrawBtn) withdrawBtn.disabled = true;
 
             const uniqueNonce = `wit_${currentSession.phone}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+            const createdAt = Date.now();
 
             try {
                 currentSession.balance = parseFloat((currentSession.balance - amount).toFixed(2));
-                currentSession.lastActiveAt = Date.now();
+                currentSession.lastActiveAt = createdAt;
+                appendUserTransactionLog(currentSession, {
+                    id: uniqueNonce,
+                    kind: "withdrawal",
+                    title: `Withdraw (${method})`,
+                    amount: amount,
+                    status: "pending",
+                    createdAt: createdAt
+                });
                 await saveCurrentSessionToDatabase();
 
                 await addDoc(collection(db, "withdrawals"), {
                     requestNonce: uniqueNonce,
-                    createdAt: Date.now(),
+                    createdAt: createdAt,
                     userPhone: currentSession.phone,
                     username: currentSession.username,
                     accountHolderName: holderName,
@@ -3791,7 +4196,7 @@
                 hasPendingWithdrawal = true;
                 applyPendingStateLocks();
                 updateWithdrawLimitUI();
-                alert(`Withdrawal request for Rs ${amount.toLocaleString()} submitted via ${method}.`);
+                alert(`Withdrawal request for Rs ${amount.toLocaleString()} submitted via ${method}. Status: PENDING.`);
                 document.getElementById('acc-holder-name').value = "";
                 document.getElementById('acc-num').value = "";
                 document.getElementById('amount').value = "";
@@ -3807,35 +4212,74 @@
         async function loadUserTransactionLogs() {
             const container = document.getElementById('user-history-logs-box');
             if (!container || !currentSession) return;
-            container.innerHTML = "";
+
+            const logsMap = new Map();
+
+            if (Array.isArray(currentSession.txLogs)) {
+                currentSession.txLogs.forEach(item => {
+                    if (item && item.id) {
+                        logsMap.set(item.id, { ...item });
+                    }
+                });
+            }
 
             try {
-                const pendingDepSnap = await getDoc(doc(db, "deposits", getPendingDepositDocId(currentSession.phone)));
-                const userLogs = [];
+                const [pendingDepSnap, witSnap] = await Promise.all([
+                    getDoc(doc(db, "deposits", getPendingDepositDocId(currentSession.phone))),
+                    getDocs(collection(db, "withdrawals"))
+                ]);
 
                 if (pendingDepSnap.exists() && pendingDepSnap.data() && pendingDepSnap.data().userPhone === currentSession.phone) {
-                    const data = pendingDepSnap.data();
-                    userLogs.push({
-                        id: pendingDepSnap.id,
-                        title: data.planName || "Plan Deposit",
-                        amount: data.amountSent ?? data.planPrice ?? 0,
-                        status: String(data.status || "pending").toLowerCase(),
-                        createdAt: Number(data.createdAt) || Date.now()
+                    const dd = pendingDepSnap.data();
+                    const logKey = dd.userLogId || pendingDepSnap.id;
+                    logsMap.set(logKey, {
+                        id: logKey,
+                        title: `${dd.planName || "Plan Deposit"} (Plan)`,
+                        amount: dd.amountSent ?? dd.planPrice ?? 0,
+                        status: String(dd.status || "pending").toLowerCase(),
+                        createdAt: Number(dd.createdAt) || Date.now()
                     });
                 }
 
-                if (!userLogs.length) {
-                    container.innerHTML = `<p style="font-size:0.8rem; color:#64748b; margin-top:6px;">No active pending deposit requests.</p>`;
-                    return;
-                }
-
-                container.innerHTML = userLogs.map(item => `
-                    <div class="log-item" data-log-id="${item.id}">
-                        <div><b>${item.title}</b><br><small>Rs ${item.amount}</small></div>
-                        <span class="status-badge status-${item.status}">${item.status.toUpperCase()}</span>
-                    </div>
-                `).join("");
+                witSnap.forEach(wDoc => {
+                    const wd = wDoc.data();
+                    if (wd && wd.userPhone === currentSession.phone) {
+                        const logKey = wd.requestNonce || wDoc.id;
+                        logsMap.set(logKey, {
+                            id: logKey,
+                            title: `Withdraw (${wd.method || "Wallet"})`,
+                            amount: wd.amount ?? 0,
+                            status: String(wd.status || "pending").toLowerCase(),
+                            createdAt: Number(wd.createdAt) || Date.now()
+                        });
+                    }
+                });
             } catch (err) {}
+
+            const sortedLogs = Array.from(logsMap.values())
+                .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0))
+                .slice(0, 15);
+
+            if (!sortedLogs.length) {
+                container.innerHTML = `<p style="font-size:0.8rem; color:#64748b; margin-top:6px;">No plan or withdrawal transactions yet.</p>`;
+                return;
+            }
+
+            container.innerHTML = sortedLogs.map(item => {
+                const st = ["pending", "approved", "rejected"].includes(item.status) ? item.status : "pending";
+                const dateLabel = item.createdAt
+                    ? new Date(Number(item.createdAt)).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+                    : "";
+                return `
+                    <div class="log-item" data-log-id="${escapeHTML(item.id)}">
+                        <div>
+                            <b>${escapeHTML(item.title)}</b><br>
+                            <small>Rs ${Number(item.amount || 0).toLocaleString()} ${dateLabel ? `• ${escapeHTML(dateLabel)}` : ""}</small>
+                        </div>
+                        <span class="status-badge status-${st}">${st.toUpperCase()}</span>
+                    </div>
+                `;
+            }).join("");
         }
 
         // ================= ADMIN WALLET, MULTI-ACCOUNT DEPOSIT & MIN WITHDRAWAL CONTROLLER =================
@@ -3886,8 +4330,8 @@
             listEl.innerHTML = depositAccountsList.map((acc, idx) => `
                 <div class="saved-wallet-card">
                     <div>
-                        <div class="admin-user-title"><i class="fa-solid fa-building-columns" style="color:#0d9488;"></i> ${acc.walletName}</div>
-                        <div style="font-size:0.8rem; color:#475569; margin-top:2px;">Title: <b>${acc.accountTitle}</b> • No: <b>${acc.accountNumber}</b></div>
+                        <div class="admin-user-title"><i class="fa-solid fa-building-columns" style="color:#0d9488;"></i> ${escapeHTML(acc.walletName)}</div>
+                        <div style="font-size:0.8rem; color:#475569; margin-top:2px;">Title: <b>${escapeHTML(acc.accountTitle)}</b> • No: <b>${escapeHTML(acc.accountNumber)}</b></div>
                     </div>
                     <button type="button" class="delete-plan-btn" onclick="removeDepositAccount(${idx})">
                         <i class="fa-solid fa-trash"></i>
@@ -3982,20 +4426,21 @@
             listEl.innerHTML = plansConfig.map(plan => {
                 const hasOffer = plan.offerActive && Number(plan.offerPercent) > 0;
                 const effectivePrice = getEffectivePlanPrice(plan);
+                const safePlanId = escapeHTML(plan.id);
 
                 return `
                     <div class="reward-plan-select-card">
-                        <div class="reward-plan-clickable" onclick="openPlanRewardEditor('${plan.id}')">
+                        <div class="reward-plan-clickable" onclick="openPlanRewardEditor('${safePlanId}')">
                             <div class="admin-user-title">
-                                ${plan.name}
+                                ${escapeHTML(plan.name)}
                                 <span style="color:#4f46e5; font-size:0.85rem;">(Price: Rs ${Number(effectivePrice).toLocaleString()})</span>
                                 ${hasOffer ? `<span class="plan-offer-tag">${Number(plan.offerPercent)}% OFF</span>` : ''}
                             </div>
                             <div style="font-size:0.78rem; color:#64748b; margin-top:4px;">
-                                Videos: <b>${plan.videosCount}</b> • Per Video: <b>Rs ${Number(plan.perVideoReward).toFixed(2)}</b> • 24h: <b>Rs ${Number(plan.dailyEarning).toLocaleString()}</b>
+                                Videos: <b>${Number(plan.videosCount)}</b> • Per Video: <b>Rs ${Number(plan.perVideoReward).toFixed(2)}</b> • 24h: <b>Rs ${Number(plan.dailyEarning).toLocaleString()}</b>
                             </div>
                         </div>
-                        <button class="delete-plan-btn" onclick="deletePlanItem('${plan.id}')">
+                        <button class="delete-plan-btn" onclick="deletePlanItem('${safePlanId}')">
                             <i class="fa-solid fa-trash"></i> Delete
                         </button>
                     </div>
@@ -4190,6 +4635,21 @@
             }
         }
 
+        // ================= SEPARATE ADMIN PAGES FOR PLAN & PAYOUT REQUESTS =================
+        async function openAdminPlanRequestsPage() {
+            if (!currentSession || !isAdminAccount(currentSession.phone)) return;
+            hideAllViews();
+            document.getElementById('adminPlanRequestsView').style.display = 'block';
+            await loadAdminMasterDashboard();
+        }
+
+        async function openAdminPayoutRequestsPage() {
+            if (!currentSession || !isAdminAccount(currentSession.phone)) return;
+            hideAllViews();
+            document.getElementById('adminPayoutRequestsView').style.display = 'block';
+            await loadAdminMasterDashboard();
+        }
+
         // ================= MASTER ARCHITECTURE ADMIN CORE ENGINE =================
         function setAdminUserFilter(filterKey) {
             selectedAdminUserFilter = filterKey;
@@ -4219,10 +4679,10 @@
 
             listContainer.innerHTML = filteredUsers.map((data, idx) => {
                 const lockStatusText = data.isLocked
-                    ? `<span style="color:red; font-weight:700;">[LOCKED: Fee Rs ${data.lockFee}]</span>`
+                    ? `<span style="color:red; font-weight:700;">[LOCKED: Fee Rs ${Number(data.lockFee || 0)}]</span>`
                     : `<span style="color:green;">[CLEAR]</span>`;
                 const planBadge = data.activePlanName && Number(data.activePlanPrice || 0) > 0
-                    ? `<span style="color:#4f46e5; font-weight:800;">${data.activePlanName}</span>`
+                    ? `<span style="color:#4f46e5; font-weight:800;">${escapeHTML(data.activePlanName)}</span>`
                     : `<span style="color:#64748b; font-weight:700;">No Plan</span>`;
 
                 const lastOpenedTs = getUserLastActivityTimestamp(data);
@@ -4232,24 +4692,28 @@
                     ? ` • Warning Active (${retention.daysRemaining}d left)`
                     : (!hasUserActivePaidPlan(data) ? ` • Auto-deletes in ${retention.daysRemaining}d if no plan` : '');
 
+                const safePhone = escapeHTML(data.phone);
+                const jsPhone = String(data.phone || "").replace(/'/g, "\\'");
+                const jsUsername = String(data.username || "").replace(/'/g, "\\'");
+
                 return `
                     <div class="admin-card">
                         <div class="admin-user-header">
                             <div>
-                                <div class="admin-user-title"><span class="user-index-badge">#${idx + 1}</span>${data.username} ${lockStatusText}</div>
-                                <div style="font-size:0.8rem; color:#64748b; margin-top:3px;">Account: ${data.phone} | Plan: ${planBadge} | Wallet: Rs ${data.balance}</div>
+                                <div class="admin-user-title"><span class="user-index-badge">#${idx + 1}</span>${escapeHTML(data.username)} ${lockStatusText}</div>
+                                <div style="font-size:0.8rem; color:#64748b; margin-top:3px;">Account: ${safePhone} | Plan: ${planBadge} | Wallet: Rs ${Number(data.balance || 0)}</div>
                                 <div class="last-opened-badge ${retention.showInactivityWarning ? 'warn' : ''}">
-                                    <i class="fa-regular fa-clock"></i> Last Opened: ${lastOpenedText}${warnLabel}
+                                    <i class="fa-regular fa-clock"></i> Last Opened: ${escapeHTML(lastOpenedText)}${escapeHTML(warnLabel)}
                                 </div>
                             </div>
-                            <button type="button" class="delete-user-btn" onclick="adminDeleteUserAccount('${data.phone}', '${String(data.username || "").replace(/'/g, "\\'")}')">
+                            <button type="button" class="delete-user-btn" onclick="adminDeleteUserAccount('${jsPhone}', '${jsUsername}')">
                                 <i class="fa-solid fa-trash"></i> Delete
                             </button>
                         </div>
                         <div class="admin-action-row">
-                            <input type="number" class="admin-input-small" id="input-balance-${data.phone}" placeholder="Update Balance">
-                            <button class="admin-btn-action" onclick="adminUpdateUserBalance('${data.phone}')">Save</button>
-                            ${data.isLocked ? `<button class="admin-btn-action admin-btn-success" onclick="adminClearUserRestriction('${data.phone}')">Direct Unblock</button>` : ''}
+                            <input type="number" class="admin-input-small" id="input-balance-${safePhone}" placeholder="Update Balance">
+                            <button class="admin-btn-action" onclick="adminUpdateUserBalance('${jsPhone}')">Save</button>
+                            ${data.isLocked ? `<button class="admin-btn-action admin-btn-success" onclick="adminClearUserRestriction('${jsPhone}')">Direct Unblock</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -4266,7 +4730,6 @@
                 getDocs(collection(db, "withdrawals"))
             ]);
 
-            // Auto-cleanup expired accounts (10 days unpaid / 15 days inactive paid)
             await runExpiredAccountsAutoCleanup(querySnapshot);
 
             let pendingFbCount = 0;
@@ -4292,53 +4755,59 @@
 
             const depContainer = document.getElementById('admin-deposits-queue');
             depContainer.innerHTML = "";
-            let highDepCheck = false;
+            let pendingPlanCount = 0;
             depSnapshot.forEach((docObj) => {
                 const data = docObj.data();
                 if(data.status === "pending") {
-                    highDepCheck = true;
+                    pendingPlanCount++;
                     const isFee = data.type === "unblock_fee";
+                    const safeId = escapeHTML(docObj.id);
                     depContainer.innerHTML += `
-                        <div class="admin-card" id="dep-card-${docObj.id}" style="border-left: 4px solid ${isFee ? '#6b21a8' : '#d97706'};">
+                        <div class="admin-card" id="dep-card-${safeId}" style="border-left: 4px solid ${isFee ? '#6b21a8' : '#d97706'};">
                             <div><span style="background:${isFee ? '#faf5ff' : '#fffbeb'}; color:${isFee ? '#6b21a8' : '#b45309'}; padding:2px 8px; font-size:0.75rem; font-weight:800; border-radius:4px;">${isFee ? 'RESTRICTION FEE' : 'PLAN DEPOSIT'}</span></div>
-                            <div style="margin-top:5px;"><b>User:</b> ${data.username} (${data.userPhone})</div>
-                            <div><b>Item/Title:</b> ${data.planName}</div>
-                            <div><b>Wallet Used:</b> ${data.walletName || 'Wallet'} (${data.accountNumber || ''})</div>
-                            <div><b>Sent Amount:</b> Rs ${data.amountSent}</div>
-                            <div><span class="view-proof-link" onclick="viewProofImage('${docObj.id}')"><i class="fa-solid fa-image"></i> View Screenshot Proof</span></div>
+                            <div style="margin-top:5px;"><b>User:</b> ${escapeHTML(data.username)} (${escapeHTML(data.userPhone)})</div>
+                            <div><b>Item/Title:</b> ${escapeHTML(data.planName)}</div>
+                            <div><b>Wallet Used:</b> ${escapeHTML(data.walletName || 'Wallet')} (${escapeHTML(data.accountNumber || '')})</div>
+                            <div><b>Sent Amount:</b> Rs ${Number(data.amountSent || 0)}</div>
+                            <div><span class="view-proof-link" onclick="viewProofImage('${safeId}')"><i class="fa-solid fa-image"></i> View Screenshot Proof</span></div>
                             <div class="admin-action-row">
-                                <button class="admin-btn-action admin-btn-success" id="dep-approve-${docObj.id}" onclick="adminProcessDeposit('${docObj.id}', 'approved')">Approve Once</button>
-                                <button class="admin-btn-action admin-btn-danger" id="dep-reject-${docObj.id}" onclick="adminProcessDeposit('${docObj.id}', 'rejected')">Reject Once</button>
+                                <button class="admin-btn-action admin-btn-success" id="dep-approve-${safeId}" onclick="adminProcessDeposit('${safeId}', 'approved')">Approve Once</button>
+                                <button class="admin-btn-action admin-btn-danger" id="dep-reject-${safeId}" onclick="adminProcessDeposit('${safeId}', 'rejected')">Reject Once</button>
                             </div>
-                            <div id="proof-container-${docObj.id}" style="display:none; margin-top:10px;"><img src="${data.screenshotData || ''}" style="width:100%; max-height:300px; border-radius:12px; object-fit:contain; border:1px solid #ccc;"/></div>
+                            <div id="proof-container-${safeId}" style="display:none; margin-top:10px;"><img src="${escapeHTML(data.screenshotData || '')}" style="width:100%; max-height:300px; border-radius:12px; object-fit:contain; border:1px solid #ccc;"/></div>
                         </div>
                     `;
                 }
             });
-            if(!highDepCheck) depContainer.innerHTML = "<p style='font-size:0.8rem; color:#64748b;'>No pending submissions.</p>";
+            const planBadgeEl = document.getElementById('admin-pending-plans-badge');
+            if (planBadgeEl) planBadgeEl.innerText = String(pendingPlanCount);
+            if(!pendingPlanCount) depContainer.innerHTML = "<p style='font-size:0.8rem; color:#64748b;'>No pending plan activation requests.</p>";
 
             const witContainer = document.getElementById('admin-withdrawals-queue');
             witContainer.innerHTML = "";
-            let highWitCheck = false;
+            let pendingPayoutCount = 0;
             witSnapshot.forEach((docObj) => {
                 const data = docObj.data();
                 if(data.status === "pending") {
-                    highWitCheck = true;
+                    pendingPayoutCount++;
+                    const safeId = escapeHTML(docObj.id);
                     witContainer.innerHTML += `
-                        <div class="admin-card" id="wit-card-${docObj.id}" style="border-left: 4px solid #ef4444;">
-                            <div><b>User:</b> ${data.username} (${data.userPhone})</div>
-                            <div><b>Holder Name:</b> ${data.accountHolderName || 'N/A'}</div>
-                            <div><b>Payout:</b> ${data.method} -> ${data.accountNumber}</div>
-                            <div><b>Amount:</b> Rs ${data.amount}</div>
+                        <div class="admin-card" id="wit-card-${safeId}" style="border-left: 4px solid #ef4444;">
+                            <div><b>User:</b> ${escapeHTML(data.username)} (${escapeHTML(data.userPhone)})</div>
+                            <div><b>Holder Name:</b> ${escapeHTML(data.accountHolderName || 'N/A')}</div>
+                            <div><b>Payout:</b> ${escapeHTML(data.method)} -> ${escapeHTML(data.accountNumber)}</div>
+                            <div><b>Amount:</b> Rs ${Number(data.amount || 0)}</div>
                             <div class="admin-action-row">
-                                <button class="admin-btn-action admin-btn-success" id="wit-approve-${docObj.id}" onclick="adminProcessWithdrawal('${docObj.id}', 'approved')">Approve Once</button>
-                                <button class="admin-btn-action admin-btn-danger" id="wit-reject-${docObj.id}" onclick="adminProcessWithdrawal('${docObj.id}', 'rejected')">Reject Once</button>
+                                <button class="admin-btn-action admin-btn-success" id="wit-approve-${safeId}" onclick="adminProcessWithdrawal('${safeId}', 'approved')">Approve Once</button>
+                                <button class="admin-btn-action admin-btn-danger" id="wit-reject-${safeId}" onclick="adminProcessWithdrawal('${safeId}', 'rejected')">Reject Once</button>
                             </div>
                         </div>
                     `;
                 }
             });
-            if(!highWitCheck) witContainer.innerHTML = "<p style='font-size:0.8rem; color:#64748b;'>No pending withdrawal requests.</p>";
+            const payoutBadgeEl = document.getElementById('admin-pending-payouts-badge');
+            if (payoutBadgeEl) payoutBadgeEl.innerText = String(pendingPayoutCount);
+            if(!pendingPayoutCount) witContainer.innerHTML = "<p style='font-size:0.8rem; color:#64748b;'>No pending withdrawal requests.</p>";
         }
 
         async function adminDeleteUserAccount(userPhoneId, usernameText) {
@@ -4357,7 +4826,7 @@
 
         function viewProofImage(id) {
             const el = document.getElementById(`proof-container-${id}`);
-            el.style.display = el.style.display === 'none' ? 'block' : 'none';
+            if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
         }
 
         async function adminProcessDeposit(id, actionStatus) {
@@ -4380,11 +4849,20 @@
                 const userSnap = await getDoc(userRef);
                 const userData = userSnap.exists() ? userSnap.data() : {};
 
+                updateUserTransactionLogStatus(
+                    userData,
+                    depData.userLogId || id,
+                    actionStatus,
+                    `${depData.planName || "Plan Deposit"} (Plan)`,
+                    depData.amountSent ?? depData.planPrice ?? 0
+                );
+
                 if(actionStatus === "approved") {
                     if(depData.type === "unblock_fee") {
                         await updateDoc(userRef, {
                             isLocked: false, lockReason: "", lockFee: 0,
                             total_deposit: (userData.total_deposit || 0) + depData.amountSent,
+                            txLogs: userData.txLogs,
                             lastActiveAt: Date.now()
                         });
                         alert("Restriction fee approved and account unlocked.");
@@ -4401,16 +4879,22 @@
                             perVideoReward: finalPerVideo,
                             dailyEarning: finalDaily,
                             total_deposit: (userData.total_deposit || 0) + depData.planPrice,
+                            txLogs: userData.txLogs,
                             lastActiveAt: Date.now()
                         });
                         await rewardReferrerOnPlanActivation(userData, depData.userPhone);
                         alert("Plan approved and activated.");
                     }
                 } else {
+                    await updateDoc(userRef, { txLogs: userData.txLogs });
                     alert("Submission rejected.");
                 }
 
                 await deleteDoc(depRef);
+                if (currentSession && currentSession.phone === depData.userPhone) {
+                    const refreshedUser = await getDoc(userRef);
+                    if (refreshedUser.exists()) currentSession = refreshedUser.data();
+                }
                 await refreshUserPendingFlags();
                 loadAdminMasterDashboard();
             } catch(e) {
@@ -4439,10 +4923,21 @@
 
                 const userRef = doc(db, "users", witData.userPhone);
                 const userSnap = await getDoc(userRef);
-                const userData = userSnap.data();
+                const userData = userSnap.data() || {};
+
+                updateUserTransactionLogStatus(
+                    userData,
+                    witData.requestNonce || id,
+                    actionStatus,
+                    `Withdraw (${witData.method || "Wallet"})`,
+                    witData.amount ?? 0
+                );
 
                 if(actionStatus === "approved") {
-                    await updateDoc(userRef, { total_withdraw: (userData.total_withdraw || 0) + witData.amount });
+                    await updateDoc(userRef, {
+                        total_withdraw: (userData.total_withdraw || 0) + witData.amount,
+                        txLogs: userData.txLogs
+                    });
                     alert("Withdrawal request approved.");
                 } else {
                     const reason = prompt("Enter decline reason for user notice:", "Verification failed or account details mismatch");
@@ -4453,9 +4948,15 @@
                         balance: (userData.balance || 0) + witData.amount,
                         isLocked: true,
                         lockReason: reason || "Declined by review team",
-                        lockFee: feeVal
+                        lockFee: feeVal,
+                        txLogs: userData.txLogs
                     });
                     alert("Withdrawal declined and balance returned to user wallet.");
+                }
+
+                if (currentSession && currentSession.phone === witData.userPhone) {
+                    const refreshedUser = await getDoc(userRef);
+                    if (refreshedUser.exists()) currentSession = refreshedUser.data();
                 }
                 await refreshUserPendingFlags();
                 loadAdminMasterDashboard();
@@ -4492,7 +4993,8 @@
                 loadSiteSecurityConfig(false),
                 loadPlansConfigFromDB(false),
                 loadDepositConfigFromDB(false),
-                loadReferralBonusConfig(false)
+                loadReferralBonusConfig(false),
+                loadDailyRewardConfig(false)
             ]);
             const savedPhone = getSavedSessionPhone();
             if (savedPhone) {
@@ -4502,7 +5004,6 @@
                     if (userSnap.exists()) {
                         const loadedData = userSnap.data();
 
-                        // Enforce 10-day unpaid & 15-day inactive paid auto-deletion
                         const retention = evaluateAccountRetentionStatus(loadedData);
                         if (retention.shouldDelete) {
                             await deleteDoc(userRef);
