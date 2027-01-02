@@ -55,40 +55,30 @@
         .app-view { display: none; }
         .app-view.active { display: block; }
 
-        /* --- PRIVATE SITE LOCK OVERLAY --- */
+        /* --- PURE 404 PRIVATE SITE LOCK OVERLAY --- */
         .private-site-lock-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: linear-gradient(145deg, #090d16 0%, #1e1b4b 55%, #0f172a 100%);
+            background: #ffffff;
             z-index: 20000;
-            color: #ffffff;
-            padding: 24px;
-            align-items: center;
-            justify-content: center;
-            overflow-y: auto;
+            color: #0f172a;
+            padding: 32px 20px;
+            align-items: flex-start;
+            justify-content: flex-start;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
-        .private-lock-card {
-            width: 100%;
-            max-width: 420px;
-            background: rgba(15, 23, 42, 0.92);
-            border: 1px solid rgba(129, 140, 248, 0.35);
-            border-radius: 28px;
-            padding: 26px 22px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
-            text-align: center;
+        .pure-404-text {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #0f172a;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
-        .private-lock-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 20px;
-            background: linear-gradient(135deg, #ef4444 0%, #f59e0b 100%);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 14px;
-            box-shadow: 0 12px 24px rgba(239, 68, 68, 0.35);
+        .admin-404-unlock-box {
+            display: none;
+            margin-top: 24px;
+            max-width: 340px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         /* --- AUTH STYLES --- */
@@ -1077,6 +1067,27 @@
             color: #b45309;
             border-color: #fcd34d;
         }
+        .admin-lock-detail-box {
+            margin-top: 8px;
+            background: #fef2f2;
+            border: 1.5px solid #fca5a5;
+            border-radius: 12px;
+            padding: 9px 11px;
+            font-size: 0.78rem;
+            color: #991b1b;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+        .admin-plan-reject-box {
+            margin-top: 7px;
+            background: #fff1f2;
+            border: 1.5px solid #fda4af;
+            border-radius: 12px;
+            padding: 8px 11px;
+            font-size: 0.76rem;
+            color: #9f1239;
+            font-weight: 700;
+        }
         .user-filter-bar {
             display: flex;
             flex-wrap: wrap;
@@ -1295,19 +1306,17 @@
 <body>
 
     <div class="private-site-lock-overlay" id="privateSiteLockOverlay">
-        <div class="private-lock-card">
-            <div class="private-lock-icon"><i class="fa-solid fa-lock"></i></div>
-            <h2 style="font-size:1.45rem; font-weight:800; margin-bottom:8px;">Private Mode Active</h2>
-            <p style="font-size:0.85rem; color:#cbd5e1; line-height:1.5; margin-bottom:18px;">
-                This website is currently set to private access. Direct links and standard user access are disabled until unlocked.
-            </p>
-            <div class="input-group" style="text-align:left;">
-                <label style="color:#cbd5e1;">ADMIN ACCESS KEY / PASSWORD</label>
-                <input type="password" id="private-unlock-pass" placeholder="Enter admin password to unlock">
+        <div>
+            <div class="pure-404-text">404 Not Found</div>
+            <div class="admin-404-unlock-box" id="admin404UnlockBox">
+                <div class="input-group" style="text-align:left; margin-bottom:10px;">
+                    <label>ADMIN ACCESS KEY / PASSWORD</label>
+                    <input type="password" id="private-unlock-pass" placeholder="Enter admin password to unlock">
+                </div>
+                <button type="button" class="submit-btn" onclick="unlockPrivateSiteWithAdmin()">
+                    <i class="fa-solid fa-shield-halved"></i> Unlock &amp; Access Admin Panel
+                </button>
             </div>
-            <button type="button" class="submit-btn" onclick="unlockPrivateSiteWithAdmin()">
-                <i class="fa-solid fa-shield-halved"></i> Unlock & Access Admin Panel
-            </button>
         </div>
     </div>
 
@@ -1443,7 +1452,7 @@
                 <div class="input-group"><label>REGISTERED MOBILE NUMBER OR EMAIL</label><input type="text" id="forgot-phone" placeholder="0300000000"></div>
                 <div class="input-group"><label>NEW PASSWORD</label><input type="password" id="forgot-new-pass" placeholder="Enter new password"></div>
                 <div class="input-group"><label>CONFIRM NEW PASSWORD</label><input type="password" id="forgot-confirm-pass" placeholder="Re-enter new password"></div>
-                <button class="submit-btn" onclick="handleResetPassword()">Update Password & Login</button>
+                <button class="submit-btn" onclick="handleResetPassword()">Update Password &amp; Login</button>
                 <div class="auth-toggle">Remembered your password? <span onclick="switchAuth('loginView')">Back to Login</span></div>
             </div>
         </div>
@@ -1462,7 +1471,7 @@
             </div>
 
             <div class="support-blink-grid" id="home-support-blink-bar">
-                <a class="support-blink-btn support-channel-btn" id="user-join-channel-btn" href="https://t.me/" target="_blank" rel="noopener noreferrer">
+                <a class="support-blink-btn support-channel-btn" id="user-join-channel-btn" href="https://whatsapp.com/channel/" target="_blank" rel="noopener noreferrer">
                     <i class="fa-solid fa-bullhorn"></i> Join Channel
                 </a>
                 <a class="support-blink-btn support-contact-btn" id="user-contact-us-btn" href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer">
@@ -1496,7 +1505,7 @@
                 <p id="lock-reason-text">Your previous withdrawal request was rejected. Please resolve the issue to continue.</p>
                 <div class="fee-highlight" id="lock-fee-text">Required Activation Fee: Rs 0.00</div>
                 <p style="margin-top:6px; font-size:0.85rem; color:#7f1d1d; font-weight:700;">Withdrawal remains locked until you solve this problem and pay the fee.</p>
-                <div class="click-instruction"><i class="fa-solid fa-hand-pointer"></i> Click here to solve problem & submit fee proof</div>
+                <div class="click-instruction"><i class="fa-solid fa-hand-pointer"></i> Click here to solve problem &amp; submit fee proof</div>
             </div>
 
             <div class="main-balance-wrapper">
@@ -1531,7 +1540,7 @@
                     </button>
                 </div>
                 <div class="referral-info-note">
-                    <strong>How & When You Get Bonus:</strong> Share your referral link with friends. You will receive your referral bonus in your main balance only after a member registers through your link and activates a paid plan. Creating an account without activating a plan does not trigger a bonus.
+                    <strong>How &amp; When You Get Bonus:</strong> Share your referral link with friends. You will receive your referral bonus in your main balance only after a member registers through your link and activates a paid plan. Creating an account without activating a plan does not trigger a bonus.
                 </div>
             </div>
 
@@ -1548,7 +1557,6 @@
             <div id="user-history-logs-box"></div>
         </div>
 
-        <!-- ================= FEEDBACK & LIVE REVIEWS PAGE ================= -->
         <div id="feedbackView" class="app-view">
             <div class="screen-header">
                 <button class="back-btn" onclick="switchView('homeView')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -1758,34 +1766,34 @@
                 <h1 class="screen-title" style="color: #4f46e5;"><i class="fa-solid fa-user-shield"></i> Master Panel</h1>
             </div>
 
-            <div class="admin-section-title"><i class="fa-solid fa-sliders"></i> Control & Requests Options</div>
+            <div class="admin-section-title"><i class="fa-solid fa-sliders"></i> Control &amp; Requests Options</div>
 
             <div class="admin-card" style="border-left: 4px solid #ec4899;">
-                <div class="admin-user-title"><i class="fa-solid fa-bullhorn" style="color:#ec4899;"></i> Blinking Support Buttons (Join Channel & Contact Us)</div>
+                <div class="admin-user-title"><i class="fa-solid fa-bullhorn" style="color:#ec4899;"></i> Blinking Support Buttons (Join Channel &amp; Contact Us)</div>
                 <div style="font-size:0.78rem; color:#64748b; margin-top:2px;">Separate links/numbers for both buttons + ON/OFF switch for users</div>
                 <div class="offer-toggle-box" style="margin-top:10px; margin-bottom:10px; padding:10px 12px;">
                     <label class="offer-toggle-label">
                         <input type="checkbox" id="admin-support-enabled-toggle" checked>
-                        <span>Show Blinking Join Channel & Contact Us Buttons to Users</span>
+                        <span>Show Blinking Join Channel &amp; Contact Us Buttons to Users</span>
                     </label>
                 </div>
                 <div class="input-group" style="margin-bottom:10px;">
-                    <label>JOIN CHANNEL LINK</label>
-                    <input type="text" id="admin-channel-link-input" placeholder="https://t.me/yourchannel">
+                    <label>WHATSAPP CHANNEL LINK</label>
+                    <input type="text" id="admin-channel-link-input" placeholder="https://whatsapp.com/channel/...">
                 </div>
                 <div class="input-group" style="margin-bottom:10px;">
                     <label>CONTACT US LINK OR WHATSAPP NUMBER</label>
                     <input type="text" id="admin-contact-link-input" placeholder="https://wa.me/923000000000 or 03000000000">
                 </div>
                 <button type="button" class="admin-btn-action admin-btn-purple" onclick="saveSupportButtonsSettings()">
-                    <i class="fa-solid fa-floppy-disk"></i> Save Channel & Contact Settings
+                    <i class="fa-solid fa-floppy-disk"></i> Save Channel &amp; Contact Settings
                 </button>
             </div>
 
             <div class="admin-card" style="border-left: 4px solid #6d28d9; display:flex; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
-                    <div class="admin-user-title">Daily Rewards (ON / OFF & Timer)</div>
-                    <div style="font-size:0.78rem; color:#64748b;" id="admin-daily-reward-summary">Status: ON • Reward & Time Interval</div>
+                    <div class="admin-user-title">Daily Rewards (ON / OFF &amp; Timer)</div>
+                    <div style="font-size:0.78rem; color:#64748b;" id="admin-daily-reward-summary">Status: ON • Reward &amp; Time Interval</div>
                 </div>
                 <button class="admin-btn-action admin-btn-purple" onclick="openAdminDailyRewardsPage()">
                     <i class="fa-solid fa-gift"></i> Daily Reward
@@ -1794,7 +1802,7 @@
 
             <div class="admin-card" style="border-left: 4px solid #7c3aed; display:flex; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
-                    <div class="admin-user-title">Plan Prizes, Rewards & Videos</div>
+                    <div class="admin-user-title">Plan Prizes, Rewards &amp; Videos</div>
                     <div style="font-size:0.78rem; color:#64748b;">Configure plan buy prices, 24h video counts, rewards, offers, and plans</div>
                 </div>
                 <button class="admin-btn-action admin-btn-purple" onclick="openRewardsPlansView()">
@@ -1804,7 +1812,7 @@
 
             <div class="admin-card" style="border-left: 4px solid #0d9488; display:flex; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
-                    <div class="admin-user-title">Wallet & Deposit Settings</div>
+                    <div class="admin-user-title">Wallet &amp; Deposit Settings</div>
                     <div style="font-size:0.78rem; color:#64748b;">Manage multiple deposit wallets and set minimum withdrawal amount</div>
                 </div>
                 <button class="admin-btn-action admin-btn-teal" onclick="openDepositSettingsPage()">
@@ -1815,7 +1823,7 @@
             <div class="admin-card" style="border-left: 4px solid #d97706; display:flex; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
                     <div class="admin-user-title">Plan Activation Requests</div>
-                    <div style="font-size:0.78rem; color:#64748b;">Separate queue for member plan activations & restriction fees</div>
+                    <div style="font-size:0.78rem; color:#64748b;">Separate queue for member plan activations &amp; restriction fees</div>
                 </div>
                 <button class="admin-btn-action admin-btn-amber" onclick="openAdminPlanRequestsPage()">
                     <i class="fa-solid fa-gem"></i> Plan Req <span id="admin-pending-plans-badge" style="background:rgba(255,255,255,0.22); padding:1px 6px; border-radius:6px; margin-left:3px;">0</span>
@@ -1825,7 +1833,7 @@
             <div class="admin-card" style="border-left: 4px solid #059669; display:flex; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
                     <div class="admin-user-title">Payout / Withdrawal Requests</div>
-                    <div style="font-size:0.78rem; color:#64748b;">Separate queue for member withdrawal & payout requests</div>
+                    <div style="font-size:0.78rem; color:#64748b;">Separate queue for member withdrawal &amp; payout requests</div>
                 </div>
                 <button class="admin-btn-action admin-btn-success" onclick="openAdminPayoutRequestsPage()">
                     <i class="fa-solid fa-money-bill-transfer"></i> Payout Req <span id="admin-pending-payouts-badge" style="background:rgba(255,255,255,0.22); padding:1px 6px; border-radius:6px; margin-left:3px;">0</span>
@@ -1835,7 +1843,7 @@
             <div class="admin-card" style="border-left: 4px solid #ea580c; display:flex; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
                     <div class="admin-user-title">Feedback Reviews Moderation</div>
-                    <div style="font-size:0.78rem; color:#64748b;">Approve user feedback to make it live or reject & delete it</div>
+                    <div style="font-size:0.78rem; color:#64748b;">Approve user feedback to make it live or reject &amp; delete it</div>
                 </div>
                 <button class="admin-btn-action admin-btn-amber" onclick="openAdminFeedbackPage()">
                     <i class="fa-solid fa-star"></i> Feedback <span id="admin-pending-feedback-badge" style="background:rgba(255,255,255,0.22); padding:1px 6px; border-radius:6px; margin-left:3px;">0</span>
@@ -1844,8 +1852,8 @@
 
             <div class="admin-card" style="border-left: 4px solid #0f172a; display:flex; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
-                    <div class="admin-user-title">Security, Active Devices & Private Lock</div>
-                    <div style="font-size:0.78rem; color:#64748b;">View active mobile sessions, remove devices, or lock website privately</div>
+                    <div class="admin-user-title">Security, Active Devices &amp; Private Lock</div>
+                    <div style="font-size:0.78rem; color:#64748b;">View active mobile sessions, remove devices, or lock website privately (404)</div>
                 </div>
                 <button class="admin-btn-action admin-btn-dark" onclick="openAdminSecurityPage()">
                     <i class="fa-solid fa-shield-halved"></i> Security
@@ -1875,7 +1883,6 @@
             <div id="admin-users-list-container"></div>
         </div>
 
-        <!-- Admin Separate Daily Rewards Page (Reward Amount, Time Interval & ON/OFF Switch) -->
         <div id="adminDailyRewardsView" class="app-view">
             <div class="screen-header">
                 <button class="back-btn" onclick="switchView('adminPanelView')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -1917,7 +1924,6 @@
             </div>
         </div>
 
-        <!-- Admin Separate Plan Activation Requests Page -->
         <div id="adminPlanRequestsView" class="app-view">
             <div class="screen-header">
                 <button class="back-btn" onclick="switchView('adminPanelView')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -1926,7 +1932,6 @@
             <div id="admin-deposits-queue"></div>
         </div>
 
-        <!-- Admin Separate Payout / Withdrawal Requests Page -->
         <div id="adminPayoutRequestsView" class="app-view">
             <div class="screen-header">
                 <button class="back-btn" onclick="switchView('adminPanelView')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -1935,7 +1940,6 @@
             <div id="admin-withdrawals-queue"></div>
         </div>
 
-        <!-- Admin Separate Feedback Moderation Page -->
         <div id="adminFeedbackView" class="app-view">
             <div class="screen-header">
                 <button class="back-btn" onclick="switchView('adminPanelView')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -1949,19 +1953,18 @@
             <div id="admin-approved-feedback-list"></div>
         </div>
 
-        <!-- Admin Security, Active Devices & Private Website Control Page -->
         <div id="adminSecurityView" class="app-view">
             <div class="screen-header">
                 <button class="back-btn" onclick="switchView('adminPanelView')"><i class="fa-solid fa-arrow-left"></i></button>
-                <h1 class="screen-title" style="color:#0f172a;">Security & Private Lock</h1>
+                <h1 class="screen-title" style="color:#0f172a;">Security &amp; Private Lock</h1>
             </div>
 
             <div class="security-settings-box">
                 <div class="private-mode-card">
                     <div>
-                        <div class="admin-user-title"><i class="fa-solid fa-lock" style="color:#ef4444;"></i> Private Website Lock</div>
+                        <div class="admin-user-title"><i class="fa-solid fa-lock" style="color:#ef4444;"></i> Private Website Lock (404)</div>
                         <div style="font-size:0.78rem; color:#64748b; margin-top:2px;">
-                            When ON, direct links and normal user access are blocked; only Master Panel access works.
+                            When ON, users see only 404 Not Found. Only Admin can access.
                         </div>
                     </div>
                     <button type="button" class="admin-btn-action admin-btn-danger" id="private-mode-toggle-btn" onclick="togglePrivateWebsiteMode()">
@@ -1974,11 +1977,10 @@
             <div id="admin-active-sessions-list"></div>
         </div>
 
-        <!-- Admin Multi-Account Deposit & Minimum Withdrawal Settings Page -->
         <div id="adminDepositSettingsView" class="app-view">
             <div class="screen-header">
                 <button class="back-btn" onclick="switchView('adminPanelView')"><i class="fa-solid fa-arrow-left"></i></button>
-                <h1 class="screen-title" style="color:#0d9488;">Wallet & Deposit Settings</h1>
+                <h1 class="screen-title" style="color:#0d9488;">Wallet &amp; Deposit Settings</h1>
             </div>
 
             <div class="deposit-settings-box">
@@ -2016,7 +2018,6 @@
             <div id="admin-saved-wallets-list"></div>
         </div>
 
-        <!-- Admin Rewards: Step 1 - All Plans List + Add New Plan -->
         <div id="adminRewardsPlansView" class="app-view">
             <div class="screen-header">
                 <button class="back-btn" onclick="switchView('adminPanelView')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -2029,7 +2030,6 @@
             </button>
         </div>
 
-        <!-- Admin Rewards: Step 2 - Selected Plan / New Plan Prize, Reward, Offer & Video Editor -->
         <div id="adminPlanRewardEditView" class="app-view">
             <div class="screen-header">
                 <button class="back-btn" onclick="openRewardsPlansView()"><i class="fa-solid fa-arrow-left"></i></button>
@@ -2074,7 +2074,7 @@
                 </div>
 
                 <button class="submit-btn" style="background:linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);" onclick="savePlanRewardSettings()">
-                    <i class="fa-solid fa-floppy-disk"></i> Save & Update Plan
+                    <i class="fa-solid fa-floppy-disk"></i> Save &amp; Update Plan
                 </button>
             </div>
         </div>
@@ -2143,7 +2143,7 @@
 
         let supportButtonsConfig = {
             enabled: true,
-            channelUrl: "https://t.me/",
+            channelUrl: "https://whatsapp.com/channel/",
             contactUrl: "https://wa.me/923000000000"
         };
         let lastSupportConfigFetchAt = 0;
@@ -2309,9 +2309,27 @@
         });
 
         // ================= SUPPORT BLINKING BUTTONS (CHANNEL & CONTACT US) =================
-        function normalizeSupportHref(rawVal, fallback) {
+        function normalizeSupportHref(rawVal, fallback, mode = "contact") {
             const val = String(rawVal || "").trim();
             if (!val) return fallback;
+            const withProtocol = /^https?:\/\//i.test(val) ? val : `https://${val}`;
+
+            if (mode === "channel") {
+                try {
+                    const parsed = new URL(withProtocol);
+                    const host = parsed.hostname.toLowerCase();
+                    if (
+                        host.includes("whatsapp.com") ||
+                        host.includes("chat.whatsapp.com") ||
+                        host.includes("t.me") ||
+                        host.includes("telegram.me")
+                    ) {
+                        return parsed.toString();
+                    }
+                } catch (e) {}
+                return withProtocol;
+            }
+
             if (/^https?:\/\//i.test(val)) return val;
             const digits = val.replace(/[^0-9]/g, "");
             if (digits.length >= 7) return `https://wa.me/${digits}`;
@@ -2329,7 +2347,7 @@
                     const d = snap.data();
                     supportButtonsConfig = {
                         enabled: typeof d.enabled === "boolean" ? d.enabled : true,
-                        channelUrl: String(d.channelUrl || "https://t.me/").trim(),
+                        channelUrl: String(d.channelUrl || "https://whatsapp.com/channel/").trim(),
                         contactUrl: String(d.contactUrl || "https://wa.me/923000000000").trim()
                     };
                 }
@@ -2349,10 +2367,10 @@
                 barEl.style.display = supportButtonsConfig.enabled ? 'grid' : 'none';
             }
             if (channelBtn) {
-                channelBtn.href = normalizeSupportHref(supportButtonsConfig.channelUrl, "https://t.me/");
+                channelBtn.href = normalizeSupportHref(supportButtonsConfig.channelUrl, "https://whatsapp.com/channel/", "channel");
             }
             if (contactBtn) {
-                contactBtn.href = normalizeSupportHref(supportButtonsConfig.contactUrl, "https://wa.me/923000000000");
+                contactBtn.href = normalizeSupportHref(supportButtonsConfig.contactUrl, "https://wa.me/923000000000", "contact");
             }
 
             const toggleEl = document.getElementById('admin-support-enabled-toggle');
@@ -2372,7 +2390,7 @@
             try {
                 supportButtonsConfig = {
                     enabled,
-                    channelUrl: channelUrl || "https://t.me/",
+                    channelUrl: channelUrl || "https://whatsapp.com/channel/",
                     contactUrl: contactUrl || "https://wa.me/923000000000"
                 };
                 lastSupportConfigFetchAt = Date.now();
@@ -2979,10 +2997,10 @@
                             </div>
                             <div class="admin-action-row">
                                 <button type="button" class="admin-btn-action admin-btn-success" onclick="adminProcessFeedbackReview('${escapeHTML(item.id)}', 'approved')">
-                                    <i class="fa-solid fa-check"></i> Accept & Make Live
+                                    <i class="fa-solid fa-check"></i> Accept &amp; Make Live
                                 </button>
                                 <button type="button" class="admin-btn-action admin-btn-danger" onclick="adminProcessFeedbackReview('${escapeHTML(item.id)}', 'rejected')">
-                                    <i class="fa-solid fa-trash"></i> Reject & Delete
+                                    <i class="fa-solid fa-trash"></i> Reject &amp; Delete
                                 </button>
                             </div>
                         </div>
@@ -3228,18 +3246,34 @@
             }
         }
 
+        function hasAdminUnlockHint() {
+            const q = new URLSearchParams(window.location.search);
+            return q.get("admin") === "1" || window.location.hash.toLowerCase() === "#admin";
+        }
+
         async function enforcePrivateModeGate() {
             await loadSiteSecurityConfig(false);
             const overlay = document.getElementById('privateSiteLockOverlay');
+            const unlockBox = document.getElementById('admin404UnlockBox');
             const isAdminUser = currentSession && isAdminAccount(currentSession.phone);
 
             if (isPrivateWebsiteMode && !isAdminUser) {
                 if (overlay) overlay.style.display = 'flex';
+                if (unlockBox) unlockBox.style.display = hasAdminUnlockHint() ? 'block' : 'none';
+                document.title = "404 Not Found";
                 return true;
             }
             if (overlay) overlay.style.display = 'none';
+            document.title = "ACM Global - Earning App";
             return false;
         }
+
+        window.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key).toLowerCase() === "a") {
+                const unlockBox = document.getElementById('admin404UnlockBox');
+                if (unlockBox) unlockBox.style.display = 'block';
+            }
+        });
 
         async function unlockPrivateSiteWithAdmin() {
             const passInput = document.getElementById('private-unlock-pass');
@@ -3262,6 +3296,7 @@
                 lastSecurityFetchAt = Date.now();
                 if (passInput) passInput.value = "";
                 document.getElementById('privateSiteLockOverlay').style.display = 'none';
+                document.title = "ACM Global - Earning App";
                 await Promise.all([
                     loadPlansConfigFromDB(false),
                     loadDepositConfigFromDB(false),
@@ -3379,7 +3414,7 @@
                     }
                 }
                 alert(isPrivateWebsiteMode
-                    ? "Private mode is now ON. Direct links and normal user access are locked."
+                    ? "Private mode is now ON. Users will only see 404 Not Found."
                     : "Private mode is now OFF. Website access is restored.");
             } catch (e) {
                 console.error(e);
@@ -5025,9 +5060,7 @@
             document.getElementById('adminPlanRewardEditView').style.display = 'block';
 
             document.getElementById('new-plan-name-group').style.display = 'none';
-            document.getElementById('plan-buy-price-group').style.display = 'block';
-
-            document.getElementById('reward-edit-plan-title').innerText = `${plan.name} Settings`;
+            document.getElementById('reward-edit-plan-title').innerText = `${plan.name} - Rewards & Prize`;
             document.getElementById('edit-plan-buy-price').value = plan.price;
             document.getElementById('edit-plan-offer-active').checked = Boolean(plan.offerActive);
             document.getElementById('edit-plan-offer-percent').value = plan.offerPercent || 0;
@@ -5045,15 +5078,13 @@
             document.getElementById('adminPlanRewardEditView').style.display = 'block';
 
             document.getElementById('new-plan-name-group').style.display = 'block';
-            document.getElementById('plan-buy-price-group').style.display = 'block';
-
             document.getElementById('reward-edit-plan-title').innerText = "Add New Plan";
             document.getElementById('edit-new-plan-name').value = "";
-            document.getElementById('edit-plan-buy-price').value = 2500;
+            document.getElementById('edit-plan-buy-price').value = 5000;
             document.getElementById('edit-plan-offer-active').checked = false;
             document.getElementById('edit-plan-offer-percent').value = 0;
-            document.getElementById('edit-plan-videos').value = 20;
-            document.getElementById('edit-per-video-reward').value = 50;
+            document.getElementById('edit-plan-videos').value = 10;
+            document.getElementById('edit-per-video-reward').value = 100;
             document.getElementById('edit-per-day-reward').value = 1000;
         }
 
@@ -5064,30 +5095,39 @@
         }
 
         async function savePlanRewardSettings() {
-            if(!editingPlanId) return;
+            if(!isAdminAccount(currentSession.phone) || !editingPlanId) return;
 
             const buyPrice = parseFloat(document.getElementById('edit-plan-buy-price').value);
             const offerActive = document.getElementById('edit-plan-offer-active').checked;
             const offerPercent = parseFloat(document.getElementById('edit-plan-offer-percent').value) || 0;
             const videosCount = parseInt(document.getElementById('edit-plan-videos').value, 10);
             const perVideoReward = parseFloat(document.getElementById('edit-per-video-reward').value);
-            const dailyEarning = parseFloat(document.getElementById('edit-per-day-reward').value);
+            const perDayRewardInput = parseFloat(document.getElementById('edit-per-day-reward').value);
+
+            if(isNaN(buyPrice) || buyPrice < 0 || isNaN(videosCount) || videosCount < 1 || isNaN(perVideoReward) || perVideoReward < 0) {
+                alert("Please enter valid plan price, video count, and reward values.");
+                return;
+            }
+            if(offerActive && (offerPercent < 0 || offerPercent > 100)) {
+                alert("Offer percentage must be between 0 and 100.");
+                return;
+            }
+
+            const finalDailyEarning = !isNaN(perDayRewardInput) && perDayRewardInput > 0
+                ? perDayRewardInput
+                : (videosCount * perVideoReward);
 
             let planName = "";
             if (isAddingNewPlan) {
                 planName = document.getElementById('edit-new-plan-name').value.trim();
-                if (!planName) { alert("Please enter a plan name."); return; }
+                if (!planName) {
+                    alert("Please enter a name for the new plan.");
+                    return;
+                }
             } else {
                 const existing = plansConfig.find(p => p.id === editingPlanId);
                 planName = existing ? existing.name : editingPlanId;
             }
-
-            if (isNaN(buyPrice) || buyPrice < 0 || isNaN(videosCount) || videosCount <= 0 || isNaN(perVideoReward) || perVideoReward < 0) {
-                alert("Please enter valid plan price, videos count, and per-video reward.");
-                return;
-            }
-
-            const computedDaily = isNaN(dailyEarning) ? (videosCount * perVideoReward) : dailyEarning;
 
             try {
                 await setDoc(doc(db, "planRewards", editingPlanId), {
@@ -5098,14 +5138,33 @@
                     offerPercent: offerActive ? offerPercent : 0,
                     videosCount: videosCount,
                     perVideoReward: perVideoReward,
-                    dailyEarning: computedDaily,
+                    dailyEarning: finalDailyEarning,
                     durationDays: 30,
                     deleted: false
                 }, { merge: true });
 
-                lastPlansFetchAt = 0;
-                await loadPlansConfigFromDB(true);
-                alert(`${planName} saved successfully.`);
+                const idx = plansConfig.findIndex(p => p.id === editingPlanId);
+                const updatedObj = {
+                    id: editingPlanId,
+                    name: planName,
+                    price: buyPrice,
+                    offerActive: offerActive,
+                    offerPercent: offerActive ? offerPercent : 0,
+                    videosCount: videosCount,
+                    perVideoReward: perVideoReward,
+                    dailyEarning: finalDailyEarning,
+                    durationDays: 30
+                };
+                if (idx !== -1) {
+                    plansConfig[idx] = updatedObj;
+                } else {
+                    plansConfig.push(updatedObj);
+                }
+
+                lastPlansFetchAt = Date.now();
+                renderPlansCatalog();
+                renderPlansHighlight();
+                alert(`${planName} saved and updated across the app.`);
                 openRewardsPlansView();
             } catch (e) {
                 console.error(e);
@@ -5116,9 +5175,12 @@
         async function deletePlanItem(planId) {
             if(!isAdminAccount(currentSession.phone)) return;
             const plan = plansConfig.find(p => p.id === planId);
-            if (!plan) return;
-
-            if (!confirm(`Delete ${plan.name}? It will be removed from the Investment Plans list.`)) return;
+            if(!plan) return;
+            if(plansConfig.length <= 1) {
+                alert("At least one plan must remain active.");
+                return;
+            }
+            if(!confirm(`Are you sure you want to delete ${plan.name}?`)) return;
 
             try {
                 await setDoc(doc(db, "planRewards", planId), {
@@ -5127,29 +5189,130 @@
                     deleted: true
                 }, { merge: true });
 
-                lastPlansFetchAt = 0;
-                await loadPlansConfigFromDB(true);
-                openRewardsPlansView();
+                plansConfig = plansConfig.filter(p => p.id !== planId);
+                lastPlansFetchAt = Date.now();
+                renderPlansCatalog();
+                renderPlansHighlight();
                 alert(`${plan.name} deleted.`);
+                openRewardsPlansView();
             } catch (e) {
                 console.error(e);
                 alert("Failed to delete plan.");
             }
         }
 
-        // ================= ADMIN DASHBOARD & SEPARATE REQUEST QUEUES =================
+        // ================= SEPARATE ADMIN REQUEST PAGES =================
         async function openAdminPlanRequestsPage() {
-            if (!currentSession || !isAdminAccount(currentSession.phone)) return;
+            if(!isAdminAccount(currentSession.phone)) return;
             hideAllViews();
             document.getElementById('adminPlanRequestsView').style.display = 'block';
-            await renderAdminDepositsQueue();
+            await loadAdminPlanRequestsQueue();
         }
 
         async function openAdminPayoutRequestsPage() {
-            if (!currentSession || !isAdminAccount(currentSession.phone)) return;
+            if(!isAdminAccount(currentSession.phone)) return;
             hideAllViews();
             document.getElementById('adminPayoutRequestsView').style.display = 'block';
-            await renderAdminWithdrawalsQueue();
+            await loadAdminPayoutRequestsQueue();
+        }
+
+        async function loadAdminPlanRequestsQueue() {
+            const depQueue = document.getElementById('admin-deposits-queue');
+            if (!depQueue) return;
+            depQueue.innerHTML = "";
+            let pendingCount = 0;
+
+            try {
+                const depSnap = await getDocs(collection(db, "deposits"));
+                const items = [];
+                depSnap.forEach(d => {
+                    const data = d.data();
+                    if(data.status === "pending") {
+                        pendingCount++;
+                        items.push({ id: d.id, ...data });
+                    }
+                });
+                items.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+
+                const badge = document.getElementById('admin-pending-plans-badge');
+                if (badge) badge.innerText = String(pendingCount);
+
+                if (items.length === 0) {
+                    depQueue.innerHTML = `<div class="admin-card"><div style="font-size:0.84rem; color:#64748b;">No pending plan activation requests.</div></div>`;
+                    return;
+                }
+
+                items.forEach(data => {
+                    const isFee = data.type === "unblock_fee";
+                    const safeDocId = escapeHTML(data.id);
+                    const safePhone = escapeHTML(data.userPhone);
+                    const jsDocId = String(data.id || "").replace(/'/g, "\\'");
+                    const jsPhone = String(data.userPhone || "").replace(/'/g, "\\'");
+
+                    depQueue.innerHTML += `
+                        <div class="admin-card" style="border-left: 4px solid ${isFee ? '#ef4444' : '#f59e0b'};">
+                            <div class="admin-user-title">${escapeHTML(data.username)} (${safePhone}) - <span style="color:#4f46e5;">${escapeHTML(data.planName)}</span></div>
+                            <div style="font-size:0.85rem; margin-top:4px;">Sent Amount: <b>Rs ${Number(data.amountSent).toLocaleString()}</b> • Wallet: <b>${escapeHTML(data.walletName || 'Official')}</b> (${escapeHTML(data.accountNumber || '')})</div>
+                            <div style="font-size:0.78rem; color:#64748b;">Videos: ${Number(data.videosCount || 0)} • Per Video: Rs ${Number(data.perVideoReward || 0)} • Type: ${escapeHTML(data.type || 'plan')}</div>
+                            <span class="view-proof-link" onclick="viewProofImage('${jsDocId}')"><i class="fa-solid fa-image"></i> View Proof Screenshot</span>
+                            <div class="admin-action-row">
+                                <button class="admin-btn-action admin-btn-success" onclick="adminProcessDeposit('${jsDocId}', '${jsPhone}', 'approve')"><i class="fa-solid fa-check"></i> Approve</button>
+                                <button class="admin-btn-action admin-btn-danger" onclick="adminProcessDeposit('${jsDocId}', '${jsPhone}', 'reject')"><i class="fa-solid fa-xmark"></i> Reject</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function loadAdminPayoutRequestsQueue() {
+            const witQueue = document.getElementById('admin-withdrawals-queue');
+            if (!witQueue) return;
+            witQueue.innerHTML = "";
+            let pendingCount = 0;
+
+            try {
+                const witSnap = await getDocs(collection(db, "withdrawals"));
+                const items = [];
+                witSnap.forEach(d => {
+                    const data = d.data();
+                    if(data.status === "pending") {
+                        pendingCount++;
+                        items.push({ id: d.id, ...data });
+                    }
+                });
+                items.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+
+                const badge = document.getElementById('admin-pending-payouts-badge');
+                if (badge) badge.innerText = String(pendingCount);
+
+                if (items.length === 0) {
+                    witQueue.innerHTML = `<div class="admin-card"><div style="font-size:0.84rem; color:#64748b;">No pending payout / withdrawal requests.</div></div>`;
+                    return;
+                }
+
+                items.forEach(data => {
+                    const safeDocId = escapeHTML(data.id);
+                    const safePhone = escapeHTML(data.userPhone);
+                    const jsDocId = String(data.id || "").replace(/'/g, "\\'");
+                    const jsPhone = String(data.userPhone || "").replace(/'/g, "\\'");
+
+                    witQueue.innerHTML += `
+                        <div class="admin-card" style="border-left: 4px solid #10b981;">
+                            <div class="admin-user-title">${escapeHTML(data.username)} (${safePhone}) - <span style="color:#059669;">Rs ${Number(data.amount).toLocaleString()}</span></div>
+                            <div style="font-size:0.85rem; margin-top:4px;">Method: <b>${escapeHTML(data.method)}</b> • Holder: <b>${escapeHTML(data.accountHolderName || 'N/A')}</b> • Account: <b>${escapeHTML(data.accountNumber)}</b></div>
+                            <div class="admin-action-row">
+                                <button class="admin-btn-action admin-btn-success" onclick="adminProcessWithdrawal('${jsDocId}', '${jsPhone}', 'approve', ${Number(data.amount)})"><i class="fa-solid fa-check"></i> Approve Payout</button>
+                                <button class="admin-btn-action admin-btn-danger" onclick="adminProcessWithdrawal('${jsDocId}', '${jsPhone}', 'reject', ${Number(data.amount)})"><i class="fa-solid fa-xmark"></i> Reject &amp; Lock</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (e) {
+                console.error(e);
+            }
         }
 
         function setAdminUserFilter(filterKey) {
@@ -5174,16 +5337,19 @@
             });
 
             if (!filteredUsers.length) {
-                usersListEl.innerHTML = `<div class="admin-card"><div style="font-size:0.84rem; color:#64748b;">No users match this plan filter.</div></div>`;
+                usersListEl.innerHTML = `<div class="admin-card"><div style="font-size:0.84rem; color:#64748b;">No users found for this filter.</div></div>`;
                 return;
             }
 
             usersListEl.innerHTML = filteredUsers.map(u => {
-                const isLockedUser = u.isLocked === true;
                 const safePhone = escapeHTML(u.phone);
                 const jsPhone = String(u.phone || "").replace(/'/g, "\\'");
                 const retention = evaluateAccountRetentionStatus(u);
-                const lastOpenedStr = formatLastOpenedSummary(getUserLastActivityTimestamp(u));
+                const lastOpenedLabel = formatLastOpenedSummary(u.lastActiveAt || u.createdAt);
+                const isLockedUser = u.isLocked === true;
+                const lockReason = String(u.lockReason || "Not specified").trim();
+                const lockFee = Number(u.lockFee || 0).toFixed(2);
+                const hasPlanReject = Boolean(u.planRejectReason) && Number(u.planRejectExpiresAt || 0) > Date.now();
 
                 return `
                     <div class="admin-card">
@@ -5192,8 +5358,21 @@
                                 <div class="admin-user-title"><span class="user-index-badge">#${u.userNumber}</span>${escapeHTML(u.username)} <small style="color:#64748b;">(${safePhone})</small></div>
                                 <div style="font-size:0.85rem; margin-top:4px;">Balance: <b>Rs ${Number(u.balance || 0).toFixed(2)}</b> • Plan: <b>${escapeHTML(u.activePlanName || 'None')}</b></div>
                                 <div class="last-opened-badge ${retention.showInactivityWarning ? 'warn' : ''}">
-                                    <i class="fa-regular fa-clock"></i> Last Opened: ${escapeHTML(lastOpenedStr)}
+                                    <i class="fa-regular fa-clock"></i> Last Opened: ${escapeHTML(lastOpenedLabel)}
+                                    ${retention.showInactivityWarning ? ` • Inactive ${retention.daysInactive}d (Warned)` : ''}
                                 </div>
+                                ${isLockedUser ? `
+                                    <div class="admin-lock-detail-box">
+                                        <i class="fa-solid fa-lock"></i> <b>Withdrawal Locked</b><br>
+                                        Reason: ${escapeHTML(lockReason)}<br>
+                                        Fee: <b>Rs ${escapeHTML(lockFee)}</b>
+                                    </div>
+                                ` : ''}
+                                ${hasPlanReject ? `
+                                    <div class="admin-plan-reject-box">
+                                        <i class="fa-solid fa-ban"></i> <b>Plan Rejected Warning Active</b>: ${escapeHTML(u.planRejectReason)}
+                                    </div>
+                                ` : ''}
                             </div>
                             <button class="delete-user-btn" onclick="adminDeleteUserAccount('${jsPhone}')">
                                 <i class="fa-solid fa-trash"></i> Delete
@@ -5210,364 +5389,213 @@
         }
 
         async function loadAdminMasterDashboard() {
-            const [usersSnap, depSnap, witSnap, fbSnap] = await Promise.all([
-                getDocs(collection(db, "users")),
-                getDocs(collection(db, "deposits")),
-                getDocs(collection(db, "withdrawals")),
-                getDocs(collection(db, "feedbacks"))
-            ]);
+            if(!isAdminAccount(currentSession.phone)) { alert("Access restricted to Master Panel only."); switchView('homeView'); return; }
+            await loadPlansConfigFromDB(false);
 
+            const usersSnap = await getDocs(collection(db, "users"));
             await runExpiredAccountsAutoCleanup(usersSnap);
 
-            const usersListEl = document.getElementById('admin-users-list-container');
-            usersListEl.innerHTML = "";
-            allAdminUsersCache = [];
-            let userCounter = 0;
-
+            const usersList = [];
+            let indexCounter = 1;
             usersSnap.forEach(userDoc => {
                 const u = userDoc.data();
-                if (isAdminAccount(u.phone)) return;
+                if (!u || isAdminAccount(u.phone)) return;
                 const retention = evaluateAccountRetentionStatus(u);
                 if (retention.shouldDelete) return;
-                userCounter += 1;
-                allAdminUsersCache.push({ ...u, userNumber: userCounter });
+                usersList.push({
+                    userNumber: indexCounter++,
+                    ...u
+                });
             });
+
+            allAdminUsersCache = usersList;
             renderAdminUsersList();
 
-            let pendingDepCount = 0;
-            depSnap.forEach(d => {
-                const data = d.data();
-                if (data.status === "pending") pendingDepCount += 1;
-            });
+            try {
+                const [depSnap, witSnap, fbSnap] = await Promise.all([
+                    getDocs(collection(db, "deposits")),
+                    getDocs(collection(db, "withdrawals")),
+                    getDocs(collection(db, "feedbacks"))
+                ]);
 
-            let pendingWitCount = 0;
-            witSnap.forEach(d => {
-                const data = d.data();
-                if (data.status === "pending") pendingWitCount += 1;
-            });
+                let pendingPlans = 0;
+                depSnap.forEach(d => { if (d.data().status === "pending") pendingPlans++; });
 
-            let pendingFbCount = 0;
-            fbSnap.forEach(d => {
-                const data = d.data();
-                if (data.status === "pending") pendingFbCount += 1;
-            });
+                let pendingPayouts = 0;
+                witSnap.forEach(d => { if (d.data().status === "pending") pendingPayouts++; });
 
-            const depBadge = document.getElementById('admin-pending-plans-badge');
-            const witBadge = document.getElementById('admin-pending-payouts-badge');
-            const fbBadge = document.getElementById('admin-pending-feedback-badge');
-            if (depBadge) depBadge.innerText = String(pendingDepCount);
-            if (witBadge) witBadge.innerText = String(pendingWitCount);
-            if (fbBadge) fbBadge.innerText = String(pendingFbCount);
+                let pendingFeedback = 0;
+                fbSnap.forEach(d => { if (d.data().status === "pending") pendingFeedback++; });
+
+                const pBadge = document.getElementById('admin-pending-plans-badge');
+                const wBadge = document.getElementById('admin-pending-payouts-badge');
+                const fBadge = document.getElementById('admin-pending-feedback-badge');
+                if (pBadge) pBadge.innerText = String(pendingPlans);
+                if (wBadge) wBadge.innerText = String(pendingPayouts);
+                if (fBadge) fBadge.innerText = String(pendingFeedback);
+            } catch (e) {}
         }
 
-        async function renderAdminDepositsQueue() {
-            const depContainer = document.getElementById('admin-deposits-queue');
-            if (!depContainer) return;
-            depContainer.innerHTML = "";
-            const depSnap = await getDocs(collection(db, "deposits"));
-            let count = 0;
-
-            depSnap.forEach(docSnap => {
-                const data = docSnap.data();
-                if(data.status === "pending") {
-                    count++;
-                    const safeDocId = escapeHTML(docSnap.id);
-                    const jsDocId = String(docSnap.id || "").replace(/'/g, "\\'");
-                    const jsUserPhone = String(data.userPhone || "").replace(/'/g, "\\'");
-                    const safePhone = escapeHTML(data.userPhone);
-                    const safePlanName = escapeHTML(data.planName);
-                    const safeType = escapeHTML(data.type);
-
-                    depContainer.innerHTML += `
-                        <div class="admin-card" style="border-left: 4px solid #f59e0b;">
-                            <div style="font-weight:800;">${escapeHTML(data.username)} (${safePhone})</div>
-                            <div style="font-size:0.85rem;">Requested: <b>${safePlanName}</b> • Paid: <b>Rs ${Number(data.amountSent).toLocaleString()}</b> • Type: <b>${safeType}</b></div>
-                            ${data.walletName ? `<div style="font-size:0.78rem; color:#475569;">Wallet: <b>${escapeHTML(data.walletName)}</b> (${escapeHTML(data.accountNumber || '')})</div>` : ''}
-                            <div class="view-proof-link" onclick="viewProofImage('${jsDocId}')"><i class="fa-solid fa-image"></i> View Screenshot Proof</div>
-                            <div class="admin-action-row">
-                                <button class="admin-btn-action admin-btn-success" onclick="adminProcessDeposit('${jsDocId}', '${jsUserPhone}', 'approved')">Approve</button>
-                                <button class="admin-btn-action admin-btn-danger" onclick="adminProcessDeposit('${jsDocId}', '${jsUserPhone}', 'rejected')">Reject</button>
-                            </div>
-                        </div>
-                    `;
-                }
-            });
-            if(count === 0) depContainer.innerHTML = `<p style="font-size:0.85rem; color:#64748b;">No pending plan activation requests.</p>`;
-        }
-
-        async function renderAdminWithdrawalsQueue() {
-            const witContainer = document.getElementById('admin-withdrawals-queue');
-            if (!witContainer) return;
-            witContainer.innerHTML = "";
-            const witSnap = await getDocs(collection(db, "withdrawals"));
-            let count = 0;
-
-            witSnap.forEach(docSnap => {
-                const data = docSnap.data();
-                if(data.status === "pending") {
-                    count++;
-                    const jsDocId = String(docSnap.id || "").replace(/'/g, "\\'");
-                    const jsUserPhone = String(data.userPhone || "").replace(/'/g, "\\'");
-                    const safePhone = escapeHTML(data.userPhone);
-                    const safeHolder = escapeHTML(data.accountHolderName || 'N/A');
-
-                    witContainer.innerHTML += `
-                        <div class="admin-card" style="border-left: 4px solid #10b981;">
-                            <div style="font-weight:800;">${escapeHTML(data.username)} (${safePhone})</div>
-                            <div style="font-size:0.85rem;">Account Holder: <b>${safeHolder}</b></div>
-                            <div style="font-size:0.85rem;">Amount: <b>Rs ${Number(data.amount).toLocaleString()}</b> • Method: <b>${escapeHTML(data.method)}</b> • Acc: <b>${escapeHTML(data.accountNumber)}</b></div>
-                            <div class="admin-action-row">
-                                <button class="admin-btn-action admin-btn-success" onclick="adminProcessWithdrawal('${jsDocId}', '${jsUserPhone}', 'approved')">Approve</button>
-                                <button class="admin-btn-action admin-btn-danger" onclick="adminProcessWithdrawal('${jsDocId}', '${jsUserPhone}', 'rejected')">Reject & Lock</button>
-                            </div>
-                        </div>
-                    `;
-                }
-            });
-            if(count === 0) witContainer.innerHTML = `<p style="font-size:0.85rem; color:#64748b;">No pending payout requests.</p>`;
-        }
-
-        async function viewProofImage(docId) {
-            const snap = await getDoc(doc(db, "deposits", docId));
-            if(snap.exists() && snap.data().screenshotData) {
-                const w = window.open("");
-                const safeImg = escapeHTML(snap.data().screenshotData);
-                w.document.write(`<img src="${safeImg}" style="max-width:100%;">`);
+        async function adminDeleteUserAccount(phone) {
+            if (!isAdminAccount(currentSession.phone)) return;
+            if (!confirm(`Are you sure you want to permanently delete user ${phone}?`)) return;
+            try {
+                await deleteDoc(doc(db, "users", phone));
+                allAdminUsersCache = allAdminUsersCache.filter(u => u.phone !== phone);
+                renderAdminUsersList();
+                alert(`User ${phone} deleted.`);
+            } catch (e) {
+                console.error(e);
+                alert("Failed to delete user account.");
             }
-        }
-
-        async function adminProcessDeposit(docId, userPhone, status) {
-            const depRef = doc(db, "deposits", docId);
-            const depSnap = await getDoc(depRef);
-            if(!depSnap.exists()) return;
-            const depData = depSnap.data();
-            if (depData.status !== "pending") {
-                alert("This request has already been processed.");
-                await renderAdminDepositsQueue();
-                return;
-            }
-
-            const userRef = doc(db, "users", userPhone);
-            const userSnap = await getDoc(userRef);
-            const userData = userSnap.exists() ? userSnap.data() : null;
-
-            if(status === "approved") {
-                if(depData.type === "plan") {
-                    const matchedPlan = plansConfig.find(p => p.name === depData.planName);
-                    const videosCount = matchedPlan ? matchedPlan.videosCount : (depData.videosCount || 30);
-                    const perVideoReward = matchedPlan ? matchedPlan.perVideoReward : (depData.perVideoReward || 50);
-                    const dailyEarning = matchedPlan ? matchedPlan.dailyEarning : (depData.dailyEarning || (videosCount * perVideoReward));
-
-                    const updatePayload = {
-                        activePlanPrice: depData.planPrice,
-                        activePlanName: depData.planName,
-                        dailyVideosLimit: videosCount,
-                        perVideoReward: perVideoReward,
-                        dailyEarning: dailyEarning,
-                        total_deposit: (userData ? (userData.total_deposit || 0) : 0) + depData.amountSent,
-                        planRejectReason: "",
-                        planRejectExpiresAt: 0
-                    };
-                    if (userData) {
-                        updateUserTransactionLogStatus(
-                            userData,
-                            depData.userLogId || docId,
-                            "approved",
-                            `${depData.planName} (Plan Activation)`,
-                            depData.amountSent
-                        );
-                        updatePayload.txLogs = userData.txLogs;
-                    }
-                    await updateDoc(userRef, updatePayload);
-                    await rewardReferrerOnPlanActivation(userData, userPhone);
-                } else if(depData.type === "unblock_fee") {
-                    const updatePayload = { isLocked: false, lockReason: "", lockFee: 0 };
-                    if (userData) {
-                        updateUserTransactionLogStatus(
-                            userData,
-                            depData.userLogId || docId,
-                            "approved",
-                            `Unlock Activation Fee`,
-                            depData.amountSent
-                        );
-                        updatePayload.txLogs = userData.txLogs;
-                    }
-                    await updateDoc(userRef, updatePayload);
-                }
-                await updateDoc(depRef, { status: "approved", processedAt: Date.now() });
-                alert(`Plan request approved for ${userPhone}.`);
-            } else {
-                const reason = prompt("Plan kis wajah se reject karna hai? (User ke dashboard par nazar aayegi):");
-                if (reason === null || !String(reason).trim()) {
-                    alert("Rejection reason likhna zaroori hai.");
-                    return;
-                }
-                const cleanReason = String(reason).trim();
-                const rejectExpiresAt = Date.now() + TWO_HOURS_MS;
-
-                if (userData) {
-                    updateUserTransactionLogStatus(
-                        userData,
-                        depData.userLogId || docId,
-                        "rejected",
-                        `${depData.planName} (Plan Activation)`,
-                        depData.amountSent
-                    );
-                    await updateDoc(userRef, {
-                        planRejectReason: cleanReason,
-                        planRejectExpiresAt: rejectExpiresAt,
-                        txLogs: userData.txLogs
-                    });
-                }
-                await updateDoc(depRef, {
-                    status: "rejected",
-                    rejectReason: cleanReason,
-                    rejectExpiresAt: rejectExpiresAt,
-                    processedAt: Date.now()
-                });
-                alert(`Plan rejected. Reason user ke dashboard par 2 ghante tak nazar aayegi.`);
-            }
-
-            if(currentSession && currentSession.phone === userPhone) {
-                const updatedUser = await getDoc(userRef);
-                if (updatedUser.exists()) {
-                    currentSession = updatedUser.data();
-                    updateUI();
-                }
-                await refreshUserPendingFlags();
-            }
-            await renderAdminDepositsQueue();
-        }
-
-        async function adminProcessWithdrawal(docId, userPhone, status) {
-            const witRef = doc(db, "withdrawals", docId);
-            const witSnap = await getDoc(witRef);
-            if(!witSnap.exists()) return;
-            const witData = witSnap.data();
-            if (witData.status !== "pending") {
-                alert("This withdrawal request has already been processed.");
-                await renderAdminWithdrawalsQueue();
-                return;
-            }
-
-            const userRef = doc(db, "users", userPhone);
-            const userSnap = await getDoc(userRef);
-            const userData = userSnap.exists() ? userSnap.data() : null;
-
-            if(status === "approved") {
-                if(userData) {
-                    updateUserTransactionLogStatus(
-                        userData,
-                        witData.requestNonce || docId,
-                        "approved",
-                        `Withdraw (${witData.method || "Wallet"})`,
-                        witData.amount
-                    );
-                    await updateDoc(userRef, {
-                        total_withdraw: (userData.total_withdraw || 0) + witData.amount,
-                        txLogs: userData.txLogs
-                    });
-                }
-                await updateDoc(witRef, { status: "approved", processedAt: Date.now() });
-                alert(`Withdrawal approved for ${userPhone}.`);
-            } else {
-                const reason = prompt("Withdrawal kis wajah se reject karna hai?");
-                if (reason === null || !String(reason).trim()) {
-                    alert("Rejection reason likhna zaroori hai.");
-                    return;
-                }
-                const feeInput = prompt("Withdrawal lock khulwane ke liye fee kitni hai? (PKR):");
-                const feeNum = parseFloat(feeInput);
-                if (feeInput === null || isNaN(feeNum) || feeNum < 0) {
-                    alert("Valid fee amount likhna zaroori hai.");
-                    return;
-                }
-                const cleanReason = String(reason).trim();
-
-                if(userData) {
-                    updateUserTransactionLogStatus(
-                        userData,
-                        witData.requestNonce || docId,
-                        "rejected",
-                        `Withdraw (${witData.method || "Wallet"})`,
-                        witData.amount
-                    );
-                    await updateDoc(userRef, {
-                        balance: (userData.balance || 0) + witData.amount,
-                        isLocked: true,
-                        lockReason: cleanReason,
-                        lockFee: feeNum,
-                        txLogs: userData.txLogs
-                    });
-                }
-                await updateDoc(witRef, {
-                    status: "rejected",
-                    rejectReason: cleanReason,
-                    lockFee: feeNum,
-                    processedAt: Date.now()
-                });
-                alert(`Withdrawal rejected & user locked. Balance refunded & lock fee set to Rs ${feeNum}.`);
-            }
-
-            if(currentSession && currentSession.phone === userPhone) {
-                const updatedUser = await getDoc(userRef);
-                if (updatedUser.exists()) {
-                    currentSession = updatedUser.data();
-                    updateUI();
-                }
-                await refreshUserPendingFlags();
-            }
-            await renderAdminWithdrawalsQueue();
         }
 
         async function adminUpdateUserBalance(phone) {
             const val = parseFloat(document.getElementById(`bal-edit-${phone}`).value);
-            if(isNaN(val)) return;
+            if(isNaN(val)) { alert("Enter valid balance."); return; }
             await updateDoc(doc(db, "users", phone), { balance: val });
-            if(currentSession && currentSession.phone === phone) {
-                currentSession.balance = val;
-                updateUI();
-            }
-            alert(`Balance updated for ${phone}`);
-            loadAdminMasterDashboard();
+            const idx = allAdminUsersCache.findIndex(u => u.phone === phone);
+            if (idx !== -1) allAdminUsersCache[idx].balance = val;
+            renderAdminUsersList();
+            alert("Balance updated.");
         }
 
-        async function adminDeleteUserAccount(phone) {
-            if (!phone || isAdminAccount(phone)) return;
-            if (!confirm(`Delete user account ${phone}? This action cannot be undone.`)) return;
+        function viewProofImage(docId) {
+            getDoc(doc(db, "deposits", docId)).then(snap => {
+                if(snap.exists() && snap.data().screenshotData) {
+                    const win = window.open();
+                    win.document.write(`<img src="${snap.data().screenshotData}" style="max-width:100%; height:auto;">`);
+                } else {
+                    alert("Proof screenshot not found.");
+                }
+            });
+        }
 
-            try {
-                await deleteDoc(doc(db, "users", phone));
-                try {
-                    await deleteDoc(doc(db, "deposits", getPendingDepositDocId(phone)));
-                } catch (e) {}
-                alert(`Account ${phone} deleted.`);
-                loadAdminMasterDashboard();
-            } catch (e) {
-                alert("Failed to delete account.");
+        async function adminProcessDeposit(docId, userPhone, action) {
+            const depRef = doc(db, "deposits", docId);
+            const depSnap = await getDoc(depRef);
+            if(!depSnap.exists()) return;
+            const depData = depSnap.data();
+
+            const userRef = doc(db, "users", userPhone);
+            const userSnap = await getDoc(userRef);
+            if(!userSnap.exists()) return;
+            const userData = userSnap.data();
+
+            if(action === 'approve') {
+                if(depData.type === 'unblock_fee') {
+                    userData.isLocked = false;
+                    userData.lockReason = "";
+                    userData.lockFee = 0;
+                    updateUserTransactionLogStatus(userData, depData.userLogId || docId, "approved", "Account Unlock Fee", depData.amountSent);
+                    await updateDoc(userRef, {
+                        isLocked: false,
+                        lockReason: "",
+                        lockFee: 0,
+                        txLogs: userData.txLogs,
+                        lastActiveAt: Date.now()
+                    });
+                } else {
+                    const videosCount = Number(depData.videosCount || 30);
+                    const perVideoReward = Number(depData.perVideoReward || 50);
+                    const dailyEarning = Number(depData.dailyEarning || (videosCount * perVideoReward));
+                    const planPrice = Number(depData.planPrice || depData.amountSent || 0);
+
+                    userData.activePlanName = depData.planName;
+                    userData.activePlanPrice = planPrice;
+                    userData.dailyVideosLimit = videosCount;
+                    userData.perVideoReward = perVideoReward;
+                    userData.dailyEarning = dailyEarning;
+                    userData.total_deposit = (userData.total_deposit || 0) + Number(depData.amountSent || 0);
+                    userData.planRejectReason = "";
+                    userData.planRejectExpiresAt = 0;
+                    userData.lastActiveAt = Date.now();
+                    updateUserTransactionLogStatus(userData, depData.userLogId || docId, "approved", `${depData.planName} (Plan Activation)`, depData.amountSent);
+
+                    await updateDoc(userRef, {
+                        activePlanName: userData.activePlanName,
+                        activePlanPrice: userData.activePlanPrice,
+                        dailyVideosLimit: userData.dailyVideosLimit,
+                        perVideoReward: userData.perVideoReward,
+                        dailyEarning: userData.dailyEarning,
+                        total_deposit: userData.total_deposit,
+                        planRejectReason: "",
+                        planRejectExpiresAt: 0,
+                        lastActiveAt: userData.lastActiveAt,
+                        txLogs: userData.txLogs
+                    });
+
+                    await rewardReferrerOnPlanActivation(userData, userPhone);
+                }
+                await updateDoc(depRef, { status: 'approved' });
+                alert("Approved.");
+            } else {
+                const rejectReason = prompt("Enter reason for rejecting this plan request:") || "Plan verification rejected by admin.";
+                const rejectExpiresAt = Date.now() + TWO_HOURS_MS;
+                userData.planRejectReason = rejectReason;
+                userData.planRejectExpiresAt = rejectExpiresAt;
+                updateUserTransactionLogStatus(userData, depData.userLogId || docId, "rejected", `${depData.planName} (Plan Activation)`, depData.amountSent);
+                await updateDoc(userRef, {
+                    planRejectReason: rejectReason,
+                    planRejectExpiresAt: rejectExpiresAt,
+                    txLogs: userData.txLogs
+                });
+                await updateDoc(depRef, { status: 'rejected' });
+                alert("Rejected. User will see the warning banner for 2 hours.");
             }
+            loadAdminPlanRequestsQueue();
+        }
+
+        async function adminProcessWithdrawal(docId, userPhone, action, amount) {
+            const witRef = doc(db, "withdrawals", docId);
+            const witSnap = await getDoc(witRef);
+            const witData = witSnap.exists() ? witSnap.data() : {};
+
+            const userRef = doc(db, "users", userPhone);
+            const userSnap = await getDoc(userRef);
+            if(!userSnap.exists()) return;
+            const userData = userSnap.data();
+
+            if(action === 'approve') {
+                userData.total_withdraw = (userData.total_withdraw || 0) + Number(amount);
+                updateUserTransactionLogStatus(userData, witData.requestNonce || docId, "approved", `Withdraw (${witData.method || 'Wallet'})`, amount);
+                await updateDoc(userRef, { total_withdraw: userData.total_withdraw, txLogs: userData.txLogs });
+                await updateDoc(witRef, { status: 'approved' });
+                alert("Withdrawal approved.");
+            } else {
+                const reason = prompt("Enter lock reason (e.g. Tax verification required):");
+                const fee = parseFloat(prompt("Enter required activation fee (PKR):")) || 0;
+                userData.balance = parseFloat((parseFloat(userData.balance || 0) + Number(amount)).toFixed(2));
+                userData.isLocked = true;
+                userData.lockReason = reason || "Verification required";
+                userData.lockFee = fee;
+                updateUserTransactionLogStatus(userData, witData.requestNonce || docId, "rejected", `Withdraw (${witData.method || 'Wallet'})`, amount);
+                await updateDoc(userRef, {
+                    balance: userData.balance,
+                    isLocked: true,
+                    lockReason: userData.lockReason,
+                    lockFee: fee,
+                    txLogs: userData.txLogs
+                });
+                await updateDoc(witRef, { status: 'rejected' });
+                alert("Withdrawal rejected and account locked.");
+            }
+            loadAdminPayoutRequestsQueue();
         }
 
         async function adminClearUserRestriction(phone) {
             await updateDoc(doc(db, "users", phone), { isLocked: false, lockReason: "", lockFee: 0 });
-            if(currentSession && currentSession.phone === phone) {
-                currentSession.isLocked = false;
-                currentSession.lockReason = "";
-                currentSession.lockFee = 0;
-                updateUI();
+            const idx = allAdminUsersCache.findIndex(u => u.phone === phone);
+            if (idx !== -1) {
+                allAdminUsersCache[idx].isLocked = false;
+                allAdminUsersCache[idx].lockReason = "";
+                allAdminUsersCache[idx].lockFee = 0;
             }
-            alert(`User ${phone} unlocked.`);
-            loadAdminMasterDashboard();
+            renderAdminUsersList();
+            alert(`Restriction cleared for ${phone}.`);
         }
 
-        function setAdminDefaultViewState() {
-            document.getElementById('registerView').style.display = 'none';
-            document.getElementById('loginView').style.display = 'none';
-            document.getElementById('forgotPasswordView').style.display = 'none';
-            document.getElementById('appNavigation').style.display = 'none';
-        }
-
-        async function initAppBootstrap() {
+        (async function bootstrapApp() {
             applyReferralParamFromURL();
             updateVoiceBannerUI();
 
@@ -5584,12 +5612,14 @@
                             clearPersistentSession();
                         } else {
                             currentSession = loadedData;
+
                             if (!retention.showInactivityWarning) {
                                 await updateUserLastOpenedTimestamp(currentSession, savedPhone, false);
                             }
+
                             if (isAdminAccount(savedPhone)) {
-                                const allowed = await isCurrentDeviceStillAllowedAdminSession();
-                                if (!allowed) {
+                                const stillAllowed = await isCurrentDeviceStillAllowedAdminSession();
+                                if (!stillAllowed) {
                                     clearPersistentSession();
                                     currentSession = null;
                                 }
@@ -5599,47 +5629,28 @@
                         clearPersistentSession();
                     }
                 } catch (e) {
-                    console.error("Session restore error:", e);
+                    console.error("Session restore failed:", e);
                 }
             }
 
             const lockedOut = await enforcePrivateModeGate();
             if (lockedOut) {
-                setAdminDefaultViewState();
                 return;
             }
 
+            await Promise.all([
+                loadPlansConfigFromDB(false),
+                loadDepositConfigFromDB(false),
+                loadReferralBonusConfig(false),
+                loadDailyRewardConfig(false),
+                loadSupportButtonsConfig(false),
+                refreshUserPendingFlags()
+            ]);
+
             if (currentSession) {
-                await Promise.all([
-                    loadPlansConfigFromDB(false),
-                    loadDepositConfigFromDB(false),
-                    loadReferralBonusConfig(false),
-                    loadDailyRewardConfig(false),
-                    loadSupportButtonsConfig(false),
-                    refreshUserPendingFlags()
-                ]);
                 enterAppDashboard();
-            } else {
-                document.getElementById('registerView').style.display = 'block';
-                document.getElementById('loginView').style.display = 'none';
-                document.getElementById('forgotPasswordView').style.display = 'none';
-                document.getElementById('appNavigation').style.display = 'none';
             }
-        }
-
-        initAppBootstrap();
-    </script>
-
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').then((registration) => {
-                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
-                }, (err) => {
-                    console.log('ServiceWorker registration failed: ', err);
-                });
-            });
-        }
+        })();
     </script>
 </body>
 </html>
